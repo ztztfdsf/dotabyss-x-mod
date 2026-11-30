@@ -1,5 +1,5 @@
 {
- "hash": "3fb1db91729cc228c337988c77bf8fe1",
+ "hash": "56f557fcea5249c406f11415998e66af",
  "names": "d86807ba83df1218178dce17abb581bd",
  "novels": {
   "evs_10200010101": "a6b029057bc445487f47cb109ceb113e",
@@ -1469,6 +1469,6 @@
   "Button_Party_On.png": "a2c2ab637db5a37e29da4a3504b89a73",
   "manifest.json": "16872b930fc87b08278be46ee48e618b"
  },
- "static": "9284501ba8387ea656ee3e6d401212d6",
- "ui_texts": "dc9345c0b19e31a6d8893264eb3e5cd8"
+ "static": "1003d9d11af61532019dea49def84a31",
+ "ui_texts": "2edf27c370232de6c567dcb223cc8fe5"
 }
