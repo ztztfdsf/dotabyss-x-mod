@@ -5120,8 +5120,17 @@
  "ButtonSet/Button_Management/RootUI/Parts/Text": {
   "運営情報": "经营情报"
  },
+ "ButtonSet/Button_PointCharge/RootUI/Parts/Text": {
+  "<cspace=-0.1em>ポイントチャージ</cspace>": "<cspace=-0.1em>点数充值</cspace>"
+ },
+ "ButtonSet/Button_PurchasePointDetail/RootUI/Parts/Text": {
+  "<cspace=-0.1em>アビスジェム</cspace>詳細": "<cspace=-0.1em>深渊宝石</cspace>详情"
+ },
  "ButtonSet/Button_Ranking/RootUI/Parts/Text": {
   "ランキング": "排行榜"
+ },
+ "ButtonSet/Button_SubscriptionContractPage/RootUI/Parts/Text": {
+  "定期購入一覧": "定期购买列表"
  },
  "ButtonSet/Button_UnitReset/RootUI/Parts/Text": {
   "一括撤去": "一键拆除"
@@ -5264,6 +5273,86 @@
  "Button_XPullGacha/Button_PositiveValue/RootUI/Parts/Text": {
   "10回引く": "抽10次"
  },
+ "CastRegist/CastRegistResult/Anim/Bar/Text": {
+  "[キャラクター名]はスタッフとしておしごとできるようになりました": "[角色名]已可以作为员工工作了"
+ },
+ "CastRegistRoom/L/None/Text": {
+  "キャラクターを選択してください。": "请选择一名角色"
+ },
+ "CastRegistRoom/R/ButtonSet2/Popup_ButtonSet2/Button_Cancel/RootUI/Parts/Text": {
+  "キャンセル": "取消"
+ },
+ "CastRegistRoom/R/ButtonSet2/Popup_ButtonSet2/Button_Confirm/RootUI/Parts/Text": {
+  "決定": "确定"
+ },
+ "CastRegistRoom/R/UnitList/Head/FilterSortSet/Button_Sort/RootUI/Parts/Text": {
+  "Lv": "等级",
+  "ソート": "排序",
+  "レアリティ": "稀有度",
+  "所属勢力": "所属阵营",
+  "絆Lv": "好感度等级"
+ },
+ "CastRegistRoom/R/UnitList/Head/FilterSortSet/Button_Sort_On/RootUI/Parts/Text": {
+  "ソート": "排序",
+  "レアリティ": "稀有度"
+ },
+ "CastRegistRoom/R/UnitList/Head/Layout/TextWork": {
+  "フロア1": "底层1",
+  "フロア2": "底层2",
+  "フロア3": "底层3",
+  "ラウンジ1": "休息室1",
+  "ラウンジ2": "休息室2",
+  "個室1": "包厢1",
+  "個室2": "包厢2",
+  "個室3": "包厢3"
+ },
+ "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView(Clone)/Thumbnail_Cast (1)/Waiting/Button/RootUI/Fixed/Sort/Text": {
+  "絆Lv: {0}": "好感度Lv: {0}"
+ },
+ "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView(Clone)/Thumbnail_Cast*/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
+  "フロア1<br>に配置": "底层1<br>已配置",
+  "フロア2<br>に配置": "底层2<br>已配置",
+  "フロア3<br>に配置": "底层3<br>已配置",
+  "ラウンジ1<br>に配置": "休息室1<br>已配置",
+  "ラウンジ2<br>に配置": "休息室2<br>已配置",
+  "個室1<br>に配置": "包厢1<br>已配置",
+  "個室2<br>に配置": "包厢2<br>已配置",
+  "個室3<br>に配置": "包厢3<br>已配置"
+ },
+ "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView(Clone)/Thumbnail_Cast*/Waiting/Button/RootUI/Fade/State/Select/Label/Text": {
+  "選択中": "选择中"
+ },
+ "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast (1)/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
+  "{0}<br>に配置": "楼层3<br>已配置"
+ },
+ "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast (1)/Waiting/Button/RootUI/Fixed/Sort/Text": {
+  "絆Lv: {0}": "好感度Lv: {0}"
+ },
+ "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast (2)/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
+  "{0}<br>に配置": "包间2<br>已配置"
+ },
+ "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast (3)/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
+  "{0}<br>に配置": "VIP<br>已配置"
+ },
+ "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast (4)/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
+  "{0}<br>に配置": "休息厅2<br>已配置"
+ },
+ "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast*/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
+  "フロア1<br>に配置": "底层1<br>已配置",
+  "フロア2<br>に配置": "底层2<br>已配置",
+  "フロア3<br>に配置": "底层3<br>已配置",
+  "ラウンジ1<br>に配置": "休息室1<br>已配置",
+  "ラウンジ2<br>に配置": "休息室2<br>已配置",
+  "個室1<br>に配置": "包厢1<br>已配置",
+  "個室2<br>に配置": "包厢2<br>已配置",
+  "個室3<br>に配置": "包厢3<br>已配置"
+ },
+ "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast*/Waiting/Button/RootUI/Fade/State/Select/Label/Text": {
+  "選択中": "选择中"
+ },
+ "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
+  "{0}<br>に配置": "包间3<br>已配置"
+ },
  "CellView(Clone)/List_ExpeditionEventStory/Button_Select/RootUI/Parts/Text": {
   "読む": "阅读"
  },
@@ -5374,6 +5463,664 @@
  },
  "CharaStand499900000/Dummy": {
   "IDを入力しておく": "预先输入ID"
+ },
+ "CharacterDetail/ButtonSet/Button_Love/Button/RootUI/Parts/Text": {
+  "交流": "交流"
+ },
+ "CharacterDetail/ButtonSet/Button_Love/Lock/Anim/Base/Text": {
+  "交流": "交流"
+ },
+ "CharacterDetail/ButtonSet/Button_Mastery/RootUI/Parts/Active/Box/TextTitle2": {
+  "所持": "持有"
+ },
+ "CharacterDetail/ButtonSet/Button_Mastery/RootUI/Parts/Active/Text": {
+  "能力強化": "能力强化"
+ },
+ "CharacterDetail/ButtonSet/Button_Mastery/RootUI/Parts/Active/TextTitle1": {
+  "覚醒Pt": "觉醒点数"
+ },
+ "CharacterDetail/ButtonSet/Button_Skin/RootUI/Parts/Text": {
+  "コスチューム": "服装"
+ },
+ "CharacterDetail/Left/Card/Button_Card/RootUI/Parts/Text": {
+  "娼館衣装＆提案カード": "娼馆服装＆提案卡片"
+ },
+ "CharacterDetail/Left/CharaDetailNameTag/InfoR/CharaInfoFrame/TextAnotherName": {
+  "二つ名二つ名二つ名二つ名二つ名": "别名别名别名别名别名"
+ },
+ "CharacterDetail/Left/CharaDetailNameTag/TextName": {
+  "名前は最大表示十五文字表示可能": "名称最多可显示十五字"
+ },
+ "CharacterDetail/Left/Detail/NameTag/Button_Memorial/RootUI/Parts/Text": {
+  "ストーリー回想": "剧情回顾"
+ },
+ "CharacterDetail/Left/Detail/NameTag/InfoR/CharaInfoFrame/IconSet/ManaType/SpriteManaType_M/TextLabel": {
+  "情熱": "热情",
+  "衝撃": "冲击"
+ },
+ "CharacterDetail/Left/Detail/NameTag/InfoR/CharaInfoFrame/IconSet/ObjectPositionSet/ObjectPosition_Text/ObjectPosition/Assist/Color/Text": {
+  "アシスト": "辅助"
+ },
+ "CharacterDetail/Left/Detail/NameTag/InfoR/CharaInfoFrame/IconSet/ObjectPositionSet/ObjectPosition_Text/ObjectPosition/Back/Color/Text": {
+  "バック": "后排"
+ },
+ "CharacterDetail/Left/Detail/NameTag/InfoR/CharaInfoFrame/IconSet/ObjectPositionSet/ObjectPosition_Text/ObjectPosition/Forward/Color/Text": {
+  "フロント": "前排"
+ },
+ "CharacterDetail/Left/Detail/NameTag/InfoR/CharaInfoFrame/TextAnotherName": {
+  "二つ名二つ名二つ名二つ名二つ名": "别名别名别名别名别名"
+ },
+ "CharacterDetail/Left/Detail/NameTag/InfoR/CharaInfoFrame/Union/UnionName/Text": {
+  "エルドラーナ": "埃尔多拉纳"
+ },
+ "CharacterDetail/Left/Detail/NameTag/TextName": {
+  "名前は最大表示十五文字表示可能": "名称最多可显示十五字"
+ },
+ "CharacterDetail/Right/Info/Box/Status/PlayerInfo/Amount_Folloers/Box/Text": {
+  "999/999人": "999/999人"
+ },
+ "CharacterDetail/Right/Info/Box/Status/PlayerInfo/Amount_Folloers/H3/TextTitle": {
+  "フォロワー数": "关注者数"
+ },
+ "CharacterDetail/Right/Info/Box/Status/PlayerInfo/Amount_Follow/Box/Text": {
+  "999/999人": "999/999人"
+ },
+ "CharacterDetail/Right/Info/Box/Status/PlayerInfo/Amount_Follow/H3/TextTitle": {
+  "フォロー数": "关注数"
+ },
+ "CharacterDetail/Right/Info/Box/Status/PlayerInfo/Amount_Login/Box/Text": {
+  "999/999人": "999/999人"
+ },
+ "CharacterDetail/Right/Info/Box/Status/PlayerInfo/Amount_Login/H3/TextTitle": {
+  "最終ログイン": "最后登录"
+ },
+ "CharacterDetail/Right/Info/Box/Status/PlayerName/Text": {
+  "プレイヤー名プレイヤー名": "玩家名玩家名"
+ },
+ "CharacterDetail/Right/Info/Box/Status/TitleTags/Text_Input": {
+  "新たな冒険者": "新冒险者"
+ },
+ "CharacterDetail/Right/Popup_ButtonSet2/Button_Cancel/RootUI/Parts/Text": {
+  "フォロー解除": "取消关注"
+ },
+ "CharacterDetail/Right/Popup_ButtonSet2/Button_Confirm/RootUI/Parts/Text": {
+  "フォロー": "关注"
+ },
+ "CharacterDetail/Right/Status/PlayerInfo/Amount_Folloers/Box/Text": {
+  "999/999人": "999/999人"
+ },
+ "CharacterDetail/Right/Status/PlayerInfo/Amount_Folloers/H3/TextTitle": {
+  "フォロワー数": "关注者数"
+ },
+ "CharacterDetail/Right/Status/PlayerInfo/Amount_Follow/Box/Text": {
+  "999/999人": "999/999人"
+ },
+ "CharacterDetail/Right/Status/PlayerInfo/Amount_Follow/H3/TextTitle": {
+  "フォロー数": "关注数"
+ },
+ "CharacterDetail/Right/Status/PlayerInfo/Amount_Login/Box/Text": {
+  "999/999人": "999/999人"
+ },
+ "CharacterDetail/Right/Status/PlayerInfo/Amount_Login/H3/TextTitle": {
+  "最終ログイン": "最后登录"
+ },
+ "CharacterDetail/Right/Status/PlayerName/Text": {
+  "プレイヤー名プレイヤー名": "玩家名玩家名"
+ },
+ "CharacterDetail/Right/Status/TitleTags/Text_Input": {
+  "新たな冒険者": "新冒险者"
+ },
+ "CharacterDetail/TabRoot/Tab/Ability/Ability_01/Detail/Lock/Button_Release/RootUI/Parts/Text": {
+  "解放": "解锁"
+ },
+ "CharacterDetail/TabRoot/Tab/Ability/Ability_01/Detail/Lock/TextLock": {
+  "解放条件": "解锁条件"
+ },
+ "CharacterDetail/TabRoot/Tab/Ability/Ability_01/Detail/SimpleScroller/ScrollView/Viewport/Content/TextDescription": {
+  "本文\nWWW\nWWW\nWWW\n": "正文\nWWW\nWWW\nWWW\n"
+ },
+ "CharacterDetail/TabRoot/Tab/Ability/Ability_01/Detail/TextTitle": {
+  "アビリティ名": "能力名"
+ },
+ "CharacterDetail/TabRoot/Tab/Ability/Ability_02/Detail/Lock/Button_Release/RootUI/Parts/Text": {
+  "解放": "解锁"
+ },
+ "CharacterDetail/TabRoot/Tab/Ability/Ability_02/Detail/Lock/TextLock": {
+  "解放条件": "解锁条件"
+ },
+ "CharacterDetail/TabRoot/Tab/Ability/Ability_02/Detail/SimpleScroller/ScrollView/Viewport/Content/TextDescription": {
+  "本文\nWWW\nWWW\nWWW\n": "正文\nWWW\nWWW\nWWW\n"
+ },
+ "CharacterDetail/TabRoot/Tab/Ability/Ability_02/Detail/TextTitle": {
+  "アビリティ名": "能力名"
+ },
+ "CharacterDetail/TabRoot/Tab/Ability/Ability_03/Detail/Lock/Button_Release/RootUI/Parts/Text": {
+  "解放": "解锁"
+ },
+ "CharacterDetail/TabRoot/Tab/Ability/Ability_03/Detail/Lock/TextLock": {
+  "「交流」で絆Lvを5以上にすると<br>アビリティの解放が可能になります。": "在「交流」中将羁绊Lv提升到5以上<br>即可解锁能力。",
+  "解放条件": "解锁条件"
+ },
+ "CharacterDetail/TabRoot/Tab/Ability/Ability_03/Detail/SimpleScroller/ScrollView/Viewport/Content/TextDescription": {
+  "本文\nWWW\nWWW\nWWW\n": "正文\nWWW\nWWW\nWWW\n"
+ },
+ "CharacterDetail/TabRoot/Tab/Ability/Ability_03/Detail/TextTitle": {
+  "アビリティ名": "能力名"
+ },
+ "CharacterDetail/TabRoot/Tab/Ability/ButtonSet/Tools/Button_LvUp/RootUI/Parts/Text": {
+  "強化": "强化"
+ },
+ "CharacterDetail/TabRoot/Tab/Ability/ButtonSet/Tools/Gold/TextTitle": {
+  "消費": "消耗"
+ },
+ "CharacterDetail/TabRoot/Tab/Ability/ButtonSet/Tools/Shortage/Badge_Shortage/Text": {
+  "素材が足りません": "材料不足"
+ },
+ "CharacterDetail/TabRoot/Tab/Ability/PowerUpItem/TextTitle": {
+  "消費素材リスト": "消耗材料列表"
+ },
+ "CharacterDetail/TabRoot/Tab/Bottom/Text": {
+  "育成最大": "培养最大"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Ability/Ability_01/Detail/Lock/Button_Release/RootUI/Parts/Text": {
+  "解放": "解锁"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Ability/Ability_01/Detail/Lock/TextLock": {
+  "解放条件": "解锁条件"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Ability/Ability_01/Detail/SimpleScroller/ScrollView/Viewport/Content/TextDescription": {
+  "本文\nWWW\nWWW\nWWW\n": "正文\nWWW\nWWW\nWWW\n"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Ability/Ability_01/Detail/TextTitle": {
+  "アビリティ名": "能力名"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Ability/Ability_02/Detail/Lock/Button_Release/RootUI/Parts/Text": {
+  "解放": "解锁"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Ability/Ability_02/Detail/Lock/TextLock": {
+  "解放条件": "解锁条件"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Ability/Ability_02/Detail/SimpleScroller/ScrollView/Viewport/Content/TextDescription": {
+  "本文\nWWW\nWWW\nWWW\n": "正文\nWWW\nWWW\nWWW\n"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Ability/Ability_02/Detail/TextTitle": {
+  "アビリティ名": "能力名"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Ability/Ability_03/Detail/Lock/Button_Release/RootUI/Parts/Text": {
+  "解放": "解锁"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Ability/Ability_03/Detail/Lock/TextLock": {
+  "「交流」で絆Lvを5以上にすると<br>アビリティの解放が可能になります。": "在「交流」中将羁绊Lv提升到5以上<br>即可解锁能力。",
+  "解放条件": "解锁条件"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Ability/Ability_03/Detail/SimpleScroller/ScrollView/Viewport/Content/TextDescription": {
+  "本文\nWWW\nWWW\nWWW\n": "正文\nWWW\nWWW\nWWW\n"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Ability/Ability_03/Detail/TextTitle": {
+  "アビリティ名": "能力名"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Ability/ButtonSet/Tools/Button_LvUp/RootUI/Parts/Text": {
+  "強化": "强化"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Ability/ButtonSet/Tools/Gold/TextTitle": {
+  "消費": "消耗"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Ability/ButtonSet/Tools/Shortage/Badge_Shortage/Text": {
+  "素材が足りません": "材料不足"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Ability/PowerUpItem/TextTitle": {
+  "消費素材リスト": "消耗材料列表"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/ButtonSet/Tools/Button_LvUp/RootUI/Parts/Text": {
+  "限界突破": "突破"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/ButtonSet/Tools/Gold/TextTitle": {
+  "消費": "消耗"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/ButtonSet/Tools/Shortage/Badge_Shortage/Text": {
+  "素材が足りません": "材料不足"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/Layout/List_Ability/Content/1/Button_Ability_Comparison/RootUI/Base/Active/Content/After/Thumbnail_Skill/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/Layout/List_Ability/Content/1/Button_Ability_Comparison/RootUI/Base/Active/Content/Thumbnail_Skill_Before/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/Layout/List_Ability/Content/1/Button_Ability_Comparison/RootUI/Base/Active/Text": {
+  "アビリティ名は最大十三文字": "能力名最多十三个字"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/Layout/List_Ability/Content/2/Button_Ability_Comparison/RootUI/Base/Active/Content/After/Thumbnail_Skill/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/Layout/List_Ability/Content/2/Button_Ability_Comparison/RootUI/Base/Active/Content/Thumbnail_Skill_Before/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/Layout/List_Ability/Content/2/Button_Ability_Comparison/RootUI/Base/Active/Text": {
+  "アビリティ名は最大十三文字": "能力名最多十三个字"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/Layout/List_Ability/Content/3/Button_Ability_Comparison/RootUI/Base/Active/Content/After/Thumbnail_Skill/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/Layout/List_Ability/Content/3/Button_Ability_Comparison/RootUI/Base/Active/Content/Thumbnail_Skill_Before/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/Layout/List_Ability/Content/3/Button_Ability_Comparison/RootUI/Base/Active/Text": {
+  "アビリティ名は最大十三文字": "能力名最多十三个字"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/Layout/Skill/H3/Set_NameLv/TextSkill": {
+  "スキル名は十五文字まででででで": "技能名最多十五个字字字字"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/Layout/Skill/H3/SkillCharge/ChargeLabel": {
+  "チャージ": "充能"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/Layout/Skill/H3/SkillLabel /Label01/Text": {
+  "スキル": "技能"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/Layout/Skill/H3/TextTitle": {
+  "スキル：": "技能："
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/Layout/Skill/SimpleScroller/ScrollView/Viewport/Content/Text": {
+  "本文の入力\n<color=#4cf37b>強調</color>はタグで対応\n": "正文的输入\n<color=#4cf37b>强调</color>由标签对应\n"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/Layout/Skill/SimpleScroller/ScrollView/Viewport/Content/TextAdd": {
+  "対象のやけど耐性を<color=#4cf37b>３秒間</color>、<color=#4cf37b>2000</color>低下させる。対象のやけど耐性を３秒間、2000低下させる。\n": "使对象的灼伤抗性<color=#4cf37b>3秒</color>内降低<color=#4cf37b>2000</color>。使对象的灼伤抗性3秒内降低2000。\n"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/Layout/Skill/SimpleScroller/ScrollView/Viewport/Content/TextTitle": {
+  "[フォースチェイン追加効果]": "[ForceChain附加效果]"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/Layout/Top/Set_LimitBreak_Help/TextTitle": {
+  "限界突破\nボーナス": "突破\n奖励"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/PowerUpItem/Set_Item_CorePt/CorePt/Box/TextTitle": {
+  "覚醒pt": "觉醒点数"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/PowerUpItem/TextComplete": {
+  "\rこれ以上〇〇〇(新しい文言)できません。": "\r已无法进行更多〇〇〇(新文案)。"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/PowerUpItem/TextTitle": {
+  "+ボタンを押下すると必要な素材が表示されます": "点选+按钮即可显示所需材料"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Default/ButtonSet/Tools/Button_LvUp/RootUI/Parts/Text": {
+  "レベルアップ": "等级提升"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Default/ButtonSet/Tools/Gold/TextTitle": {
+  "消費": "消耗"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Default/ButtonSet/Tools/Shortage/Badge_Shortage/Text": {
+  "素材が足りません": "材料不足"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Default/Reset/Button_LvReset/RootUI/Base/Active/Back/Text": {
+  "レベルリセット": "等级重置"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Default/SetContent/Content/EXP/Amount/TextTitle": {
+  "所持": "持有"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Default/SetContent/Content/EXP/Consume/TextTitle": {
+  "消費": "消耗"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Default/SetContent/Content/Gold/Amount/TextTitle": {
+  "所持": "持有"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Default/SetContent/Content/Gold/Consume/TextTitle": {
+  "消費": "消耗"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Default/SetContent/Content/Memory/Amount/TextTitle": {
+  "所持": "持有"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Default/SetContent/Content/Memory/Consume/TextTitle": {
+  "消費": "消耗"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Default/Status/ATK/H5/TextTitle": {
+  "攻撃力": "攻击力"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Default/Status/DEF/H5/TextTitle": {
+  "防御力": "防御力"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Synchro/Button_Synchro/RootUI/Parts/Text": {
+  "シンクロレベル\n強化へ": "前往同步等级\n强化"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Synchro/SetContent/Text_Synchro": {
+  "レベルシンクロで\nレベルを共有しています。": "正在通过等级同步\n共享等级。"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Synchro/Status/ATK/H5/TextTitle": {
+  "攻撃力": "攻击力"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Synchro/Status/DEF/H5/TextTitle": {
+  "防御力": "防御力"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/Ability/Button_Ability_1/RootUI/Base/Active/Thumbnail_Ability_CharaDetail/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/Ability/Button_Ability_1/RootUI/Base/Active/Thumbnail_Ability_CharaDetail/Lock/Text_Lv": {
+  "未解放": "未解锁"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/Ability/Button_Ability_2/RootUI/Base/Active/Thumbnail_Ability_CharaDetail/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/Ability/Button_Ability_2/RootUI/Base/Active/Thumbnail_Ability_CharaDetail/Lock/Text_Lv": {
+  "未解放": "未解锁"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/Ability/Button_Ability_3/RootUI/Base/Active/Thumbnail_Ability_CharaDetail/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/Ability/Button_Ability_3/RootUI/Base/Active/Thumbnail_Ability_CharaDetail/Lock/Text_Lv": {
+  "未解放": "未解锁"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/Ability/H2/TextTitle": {
+  "アビリティ": "能力"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/CharaLv/BondPt/H3/TextTitle": {
+  "所持": "持有",
+  "絆pt": "好感点数"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/CharaLv/CorePt/H3/TextTitle": {
+  "所持": "持有",
+  "覚醒pt": "觉醒点数"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/CharaLv/Set_Lv_LimitBreak/LimitBreak/TextTitle": {
+  "限界突破": "突破"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/Parameter/ATK/H5/TextTitle": {
+  "攻撃力": "攻击力"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/Parameter/DEF/H5/TextTitle": {
+  "防御力": "防御力"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/Parameter/H3/TextTitle": {
+  "パラメータ": "角色参数"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/Skill/Skill/H3/Set_NameLv/TextSkill": {
+  "スキル名は十五文字まででででで": "技能名最多十五个字字字字"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/Skill/Skill/H3/SkillCharge/ChargeLabel": {
+  "チャージ": "充能"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/Skill/Skill/H3/SkillLabel /Label01/Text": {
+  "スキル": "技能"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/Skill/Skill/H3/TextTitle": {
+  "スキル：": "技能："
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/Skill/Skill/SimpleScroller/ScrollView/Viewport/Content/Text": {
+  "本文の入力\n<color=#4cf37b>強調</color>はタグで対応\n": "正文的输入\n<color=#4cf37b>强调</color>由标签对应\n"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/Skill/Skill/SimpleScroller/ScrollView/Viewport/Content/TextAdd": {
+  "対象のやけど耐性を<color=#4cf37b>３秒間</color>、<color=#4cf37b>2000</color>低下させる。対象のやけど耐性を３秒間、2000低下させる。\n": "使对象的灼伤抗性<color=#4cf37b>3秒</color>内降低<color=#4cf37b>2000</color>。使对象的灼伤抗性3秒内降低2000。\n"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/Box/Paramater/Skill/Skill/SimpleScroller/ScrollView/Viewport/Content/TextTitle": {
+  "[フォースチェイン追加効果]": "[ForceChain附加效果]"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/TabH_Four/Tab1/Button_Tab/RootUI/Parts/Text": {
+  "基本情報": "基本资讯"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/TabH_Four/Tab1/Selected_Tab/Text": {
+  "基本情報": "基本资讯"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/TabH_Four/Tab2/Button_Tab/RootUI/Parts/Text": {
+  "レベルアップ": "等级提升"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/TabH_Four/Tab2/Selected_Tab/Text": {
+  "レベルアップ": "等级提升"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/TabH_Four/Tab3/Button_Tab/RootUI/Parts/Text": {
+  "限界突破": "突破"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/TabH_Four/Tab3/Selected_Tab/Text": {
+  "限界突破": "突破"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/TabH_Four/Tab4/Button_Tab/RootUI/Parts/Text": {
+  "アビリティ強化": "能力强化"
+ },
+ "CharacterDetail/TabRoot/Tab/Info/TabH_Four/Tab4/Selected_Tab/Text": {
+  "アビリティ強化": "能力强化"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/ButtonSet/Tools/Button_LvUp/RootUI/Parts/Text": {
+  "限界突破": "突破"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/ButtonSet/Tools/Gold/TextTitle": {
+  "消費": "消耗"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/ButtonSet/Tools/Shortage/Badge_Shortage/Text": {
+  "素材が足りません": "材料不足"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/Layout/List_Ability/Content/1/Button_Ability_Comparison/RootUI/Base/Active/Content/After/Thumbnail_Skill/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/Layout/List_Ability/Content/1/Button_Ability_Comparison/RootUI/Base/Active/Content/Thumbnail_Skill_Before/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/Layout/List_Ability/Content/1/Button_Ability_Comparison/RootUI/Base/Active/Text": {
+  "アビリティ名は最大十三文字": "能力名最多十三个字"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/Layout/List_Ability/Content/2/Button_Ability_Comparison/RootUI/Base/Active/Content/After/Thumbnail_Skill/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/Layout/List_Ability/Content/2/Button_Ability_Comparison/RootUI/Base/Active/Content/Thumbnail_Skill_Before/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/Layout/List_Ability/Content/2/Button_Ability_Comparison/RootUI/Base/Active/Text": {
+  "アビリティ名は最大十三文字": "能力名最多十三个字"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/Layout/List_Ability/Content/3/Button_Ability_Comparison/RootUI/Base/Active/Content/After/Thumbnail_Skill/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/Layout/List_Ability/Content/3/Button_Ability_Comparison/RootUI/Base/Active/Content/Thumbnail_Skill_Before/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/Layout/List_Ability/Content/3/Button_Ability_Comparison/RootUI/Base/Active/Text": {
+  "アビリティ名は最大十三文字": "能力名最多十三个字"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/Layout/Skill/H3/Set_NameLv/TextSkill": {
+  "スキル名は十五文字まででででで": "技能名最多十五个字字字字"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/Layout/Skill/H3/SkillCharge/ChargeLabel": {
+  "チャージ": "充能"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/Layout/Skill/H3/SkillLabel /Label01/Text": {
+  "スキル": "技能"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/Layout/Skill/H3/TextTitle": {
+  "スキル：": "技能："
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/Layout/Skill/SimpleScroller/ScrollView/Viewport/Content/Text": {
+  "本文の入力\n<color=#4cf37b>強調</color>はタグで対応\n": "正文的输入\n<color=#4cf37b>强调</color>由标签对应\n"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/Layout/Skill/SimpleScroller/ScrollView/Viewport/Content/TextAdd": {
+  "対象のやけど耐性を<color=#4cf37b>３秒間</color>、<color=#4cf37b>2000</color>低下させる。対象のやけど耐性を３秒間、2000低下させる。\n": "使对象的灼伤抗性<color=#4cf37b>3秒</color>内降低<color=#4cf37b>2000</color>。使对象的灼伤抗性3秒内降低2000。\n"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/Layout/Skill/SimpleScroller/ScrollView/Viewport/Content/TextTitle": {
+  "[フォースチェイン追加効果]": "[ForceChain附加效果]"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/Layout/Top/Set_LimitBreak_Help/TextTitle": {
+  "限界突破\nボーナス": "突破\n奖励"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/PowerUpItem/Set_Item_CorePt/CorePt/Box/TextTitle": {
+  "覚醒pt": "觉醒点数"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/PowerUpItem/TextComplete": {
+  "\rこれ以上〇〇〇(新しい文言)できません。": "\r已无法进行更多〇〇〇(新文案)。"
+ },
+ "CharacterDetail/TabRoot/Tab/LimitBreak/PowerUpItem/TextTitle": {
+  "+ボタンを押下すると必要な素材が表示されます": "点选+按钮即可显示所需材料"
+ },
+ "CharacterDetail/TabRoot/Tab/LvUp/Default/ButtonSet/Tools/Button_LvUp/RootUI/Parts/Text": {
+  "レベルアップ": "等级提升"
+ },
+ "CharacterDetail/TabRoot/Tab/LvUp/Default/ButtonSet/Tools/Gold/TextTitle": {
+  "消費": "消耗"
+ },
+ "CharacterDetail/TabRoot/Tab/LvUp/Default/ButtonSet/Tools/Shortage/Badge_Shortage/Text": {
+  "素材が足りません": "材料不足"
+ },
+ "CharacterDetail/TabRoot/Tab/LvUp/Default/Reset/Button_LvReset/RootUI/Base/Active/Back/Text": {
+  "レベルリセット": "等级重置"
+ },
+ "CharacterDetail/TabRoot/Tab/LvUp/Default/SetContent/Content/EXP/Amount/TextTitle": {
+  "所持": "持有"
+ },
+ "CharacterDetail/TabRoot/Tab/LvUp/Default/SetContent/Content/EXP/Consume/TextTitle": {
+  "消費": "消耗"
+ },
+ "CharacterDetail/TabRoot/Tab/LvUp/Default/SetContent/Content/Gold/Amount/TextTitle": {
+  "所持": "持有"
+ },
+ "CharacterDetail/TabRoot/Tab/LvUp/Default/SetContent/Content/Gold/Consume/TextTitle": {
+  "消費": "消耗"
+ },
+ "CharacterDetail/TabRoot/Tab/LvUp/Default/SetContent/Content/Memory/Amount/TextTitle": {
+  "所持": "持有"
+ },
+ "CharacterDetail/TabRoot/Tab/LvUp/Default/SetContent/Content/Memory/Consume/TextTitle": {
+  "消費": "消耗"
+ },
+ "CharacterDetail/TabRoot/Tab/LvUp/Default/Status/ATK/H5/TextTitle": {
+  "攻撃力": "攻击力"
+ },
+ "CharacterDetail/TabRoot/Tab/LvUp/Default/Status/DEF/H5/TextTitle": {
+  "防御力": "防御力"
+ },
+ "CharacterDetail/TabRoot/Tab/LvUp/Synchro/Button_Synchro/RootUI/Parts/Text": {
+  "シンクロレベル\n強化へ": "前往同步等级\n强化"
+ },
+ "CharacterDetail/TabRoot/Tab/LvUp/Synchro/SetContent/Text_Synchro": {
+  "レベルシンクロで\nレベルを共有しています。": "正在通过等级同步\n共享等级。"
+ },
+ "CharacterDetail/TabRoot/Tab/LvUp/Synchro/Status/ATK/H5/TextTitle": {
+  "攻撃力": "攻击力"
+ },
+ "CharacterDetail/TabRoot/Tab/LvUp/Synchro/Status/DEF/H5/TextTitle": {
+  "防御力": "防御力"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/Box/Anim/Mastery/List/List_Mastery01/Info/TextMasteryName": {
+  "エクストラドロップ率増加": "额外掉落率提升"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/Box/Anim/Mastery/List/List_Mastery02/Info/TextMasteryName": {
+  "エクストラドロップ率増加": "额外掉落率提升"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/Box/Anim/Mastery/List/List_Mastery03/Info/TextMasteryName": {
+  "エクストラドロップ率増加": "额外掉落率提升"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/Box/Anim/Mastery/List/List_Mastery04/Info/TextMasteryName": {
+  "エクストラドロップ率増加": "额外掉落率提升"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/Box/Anim/Mastery/Point/Amount/Text": {
+  "所持絆pt": "持有好感点数"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/Box/Anim/Mastery/Point/Button_Add/RootUI/Parts/Text": {
+  "絆pt増加": "增加好感点数"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/Box/Anim/Mastery/Point/Consume/Text": {
+  "消費絆pt": "消耗好感点数"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/Box/Anim/Resist/Anim/Condition/List_Resistance1/Right/Text": {
+  "炎上耐性": "燃烧抗性"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/Box/Anim/Resist/Anim/Condition/List_Resistance2/Right/Text": {
+  "凍結耐性": "冻结抗性"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/Box/Anim/Resist/Anim/Condition/List_Resistance3/Right/Text": {
+  "石化耐性": "石化抗性"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/Box/Anim/Resist/Anim/Condition/List_Resistance4/Right/Text": {
+  "麻痺耐性": "麻痺抗性"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/Box/Anim/Resist/Anim/Condition/List_Resistance5/Right/Text": {
+  "魅了耐性": "魅惑抗性"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/Box/Anim/Resist/Anim/Condition/List_Resistance6/Right/Text": {
+  "喪失耐性": "丧失抗性"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/Box/Anim/Resist/Point/Amount/Text": {
+  "所持覚醒pt": "持有觉醒点数"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/Box/Anim/Resist/Point/Consume/Text": {
+  "消費覚醒pt": "消耗觉醒点数"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/ButtonSet/Button_Enhance/RootUI/Parts/Text": {
+  "強化": "强化"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/ButtonSet/Button_FactoryReset/RootUI/Parts/Text": {
+  "強化初期化": "重置强化"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/ButtonSet/Button_Reset/RootUI/Parts/Text": {
+  "リセット": "重置"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/ButtonSet/Shortage/Badge_Shortage/Text": {
+  "ポイントが足りません": "点数不足"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/TabH_Two/Tab1/Button_Tab/RootUI/Parts/Text": {
+  "絆強化": "好感强化"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/TabH_Two/Tab1/Selected_Tab/Text": {
+  "絆強化": "好感强化"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/TabH_Two/Tab2/Button_Tab/RootUI/Parts/Text": {
+  "覚醒強化": "觉醒强化"
+ },
+ "CharacterDetail/TabRoot/Tab/Mastery/TabH_Two/Tab2/Selected_Tab/Text": {
+  "覚醒強化": "觉醒强化"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/Ability/Button_Ability_1/RootUI/Base/Active/Thumbnail_Ability_CharaDetail/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/Ability/Button_Ability_1/RootUI/Base/Active/Thumbnail_Ability_CharaDetail/Lock/Text_Lv": {
+  "未解放": "未解锁"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/Ability/Button_Ability_2/RootUI/Base/Active/Thumbnail_Ability_CharaDetail/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/Ability/Button_Ability_2/RootUI/Base/Active/Thumbnail_Ability_CharaDetail/Lock/Text_Lv": {
+  "未解放": "未解锁"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/Ability/Button_Ability_3/RootUI/Base/Active/Thumbnail_Ability_CharaDetail/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/Ability/Button_Ability_3/RootUI/Base/Active/Thumbnail_Ability_CharaDetail/Lock/Text_Lv": {
+  "未解放": "未解锁"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/Ability/H2/TextTitle": {
+  "アビリティ": "能力"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/CharaLv/BondPt/H3/TextTitle": {
+  "所持": "持有",
+  "絆pt": "好感点数"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/CharaLv/CorePt/H3/TextTitle": {
+  "所持": "持有",
+  "覚醒pt": "觉醒点数"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/CharaLv/Set_Lv_LimitBreak/LimitBreak/TextTitle": {
+  "限界突破": "突破"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/Parameter/ATK/H5/TextTitle": {
+  "攻撃力": "攻击力"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/Parameter/DEF/H5/TextTitle": {
+  "防御力": "防御力"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/Parameter/H3/TextTitle": {
+  "パラメータ": "角色参数"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/Skill/Skill/H3/Set_NameLv/TextSkill": {
+  "スキル名は十五文字まででででで": "技能名最多十五个字字字字"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/Skill/Skill/H3/SkillCharge/ChargeLabel": {
+  "チャージ": "充能"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/Skill/Skill/H3/SkillLabel /Label01/Text": {
+  "スキル": "技能"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/Skill/Skill/H3/TextTitle": {
+  "スキル：": "技能："
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/Skill/Skill/SimpleScroller/ScrollView/Viewport/Content/Text": {
+  "本文の入力\n<color=#4cf37b>強調</color>はタグで対応\n": "正文的输入\n<color=#4cf37b>强调</color>由标签对应\n"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/Skill/Skill/SimpleScroller/ScrollView/Viewport/Content/TextAdd": {
+  "対象のやけど耐性を<color=#4cf37b>３秒間</color>、<color=#4cf37b>2000</color>低下させる。対象のやけど耐性を３秒間、2000低下させる。\n": "使对象的灼伤抗性<color=#4cf37b>3秒</color>内降低<color=#4cf37b>2000</color>。使对象的灼伤抗性3秒内降低2000。\n"
+ },
+ "CharacterDetail/TabRoot/Tab/Paramater/Skill/Skill/SimpleScroller/ScrollView/Viewport/Content/TextTitle": {
+  "[フォースチェイン追加効果]": "[ForceChain附加效果]"
  },
  "CharacterDetail/UICanvas/RootUI/UIGroup/CharacterDetail/Left/Detail/NameTag/InfoR/CharaInfoFrame/TextAnotherName": {
   "二つ名二つ名二つ名二つ名二つ名": "别名别名别名别名别名"
@@ -5488,6 +6235,15 @@
  },
  "CharacterDetailLeft/Detail/NameTag/TextName": {
   "名前は最大表示十五文字表示可能": "名称最多可显示十五字"
+ },
+ "CharacterTop/List_Character/ButtonSet/Button_Resonance/RootUI/Parts/Text": {
+  "共鳴リンク": "共鸣链接"
+ },
+ "CharacterTop/List_Character/ButtonSet_Favorite/Button_Favorite/RootUI/Parts/Text": {
+  "お気に入り登録": "收藏"
+ },
+ "CharacterTop/List_Character/ButtonSet_Favorite/Button_FavoriteDone/RootUI/Parts/Text_FavoriteMode": {
+  "登録完了": "登记完成"
  },
  "CharacterTop/UICanvas/RootUI/UIGroup/CharacterDetail/ButtonSet/Button_Love/Button/RootUI/Parts/Text": {
   "交流": "交流"
@@ -7405,6 +8161,106 @@
  "DictionarySimpleProfile/Profile/SimpleScroller/ScrollView/Viewport/Content/Text": {
   "プロフィール250文字プロフィール250文字プロフィール250文字プロフィール250文字プロフィール250文字プロフィール250文字プロフィール250文字プロフィール250文字プロフィール250文字プロフィール250文字プロフィール250文字プロフィール250文字プロフィール250文字プロフィール250文字プロフィール250文字プロフィール250文字プロフィール250文字プロフィール250文字": "个人资料250字个人资料250字个人资料250字个人资料250字个人资料250字个人资料250字个人资料250字个人资料250字个人资料250字个人资料250字个人资料250字个人资料250字个人资料250字个人资料250字个人资料250字个人资料250字个人资料250字个人资料250字"
  },
+ "Disassembly/Left/Head/ButtonGroup_AllSelect/Button_AllSelect/RootUI/Parts/Text": {
+  "すべて選択": "全选"
+ },
+ "Disassembly/Left/Head/FilterSortSet/Button_Sort/RootUI/Parts/Text": {
+  "会心ダメージ": "暴击伤害",
+  "会心率": "暴击率",
+  "凍結耐性": "冻结抗性",
+  "喪失耐性": "丧失抗性",
+  "回避率": "闪避率",
+  "戦力": "战斗力",
+  "攻撃力": "攻击力",
+  "炎上耐性": "燃烧抗性",
+  "石化耐性": "石化抗性",
+  "連撃率": "连击率",
+  "魅了耐性": "魅惑抗性",
+  "麻痺耐性": "麻痺抗性"
+ },
+ "Disassembly/Left/Head/FilterSortSet/Button_Sort_On/RootUI/Parts/Text": {
+  "ソート": "排序",
+  "戦力": "战斗力"
+ },
+ "Disassembly/Left/Head/Text": {
+  "設定した内容の装備が選択されます": "将选择符合设定条件的装备"
+ },
+ "Disassembly/Left/List/ScrollerV/Container/CellView(Clone)/Thumbnail_Equipment_174*/Thumbnail_Equipment/Waiting/Button/RootUI/Fixed/Sort/Text": {
+  "会心率: {0}": "暴击率: {0}",
+  "会心ﾀﾞﾒ: {0}": "暴击伤害: {0}",
+  "凍結耐性: {0}": "冻结抗性: {0}",
+  "喪失耐性: {0}": "丧失抗性: {0}",
+  "回避率: {0}": "闪避率: {0}",
+  "戦力: {0}": "战斗力: {0}",
+  "攻撃力: {0}": "攻击力: {0}",
+  "炎上耐性: {0}": "燃烧抗性: {0}",
+  "石化耐性: {0}": "石化抗性: {0}",
+  "連撃率: {0}": "连击率: {0}",
+  "魅了耐性: {0}": "魅惑抗性: {0}",
+  "麻痺耐性: {0}": "麻痺抗性: {0}"
+ },
+ "Disassembly/Left/List/ScrollerV/Container/CellView/Thumbnail_Equipment_174*/Thumbnail_Equipment/Waiting/Button/RootUI/Fixed/Sort/Text": {
+  "会心率: {0}": "暴击率: {0}",
+  "会心ﾀﾞﾒ: {0}": "暴击伤害: {0}",
+  "凍結耐性: {0}": "冻结抗性: {0}",
+  "喪失耐性: {0}": "丧失抗性: {0}",
+  "回避率: {0}": "闪避率: {0}",
+  "戦力: {0}": "战斗力: {0}",
+  "攻撃力: {0}": "攻击力: {0}",
+  "炎上耐性: {0}": "燃烧抗性: {0}",
+  "石化耐性: {0}": "石化抗性: {0}",
+  "連撃率: {0}": "连击率: {0}",
+  "魅了耐性: {0}": "魅惑抗性: {0}",
+  "麻痺耐性: {0}": "麻痺抗性: {0}"
+ },
+ "Disassembly/Left/Mileage/Button_MileageDetail/RootUI/Parts/Text": {
+  "報酬": "奖励"
+ },
+ "Disassembly/Left/Mileage/Gauge/Accessary/Head/Lv/TextTitle": {
+  "アクセサリ Lv": "饰品 Lv"
+ },
+ "Disassembly/Left/Mileage/Gauge/Accessary/NextRewards/Text": {
+  "報酬まで": "距奖励还需"
+ },
+ "Disassembly/Left/Mileage/Gauge/Armor/Head/Lv/TextTitle": {
+  "防具 Lv": "防具 Lv"
+ },
+ "Disassembly/Left/Mileage/Gauge/Armor/NextRewards/Text": {
+  "報酬まで": "距奖励还需"
+ },
+ "Disassembly/Left/Mileage/Gauge/Weapon/Head/Lv/TextTitle": {
+  "武器 Lv": "武器 Lv"
+ },
+ "Disassembly/Left/Mileage/Gauge/Weapon/NextRewards/Text": {
+  "報酬まで": "距奖励还需"
+ },
+ "Disassembly/Left/Mileage/TextTitle": {
+  "マイレージ": "里程"
+ },
+ "Disassembly/Right/ButtonGroup/Total/TextTitle": {
+  "分解総数：": "分解总数："
+ },
+ "Disassembly/Right/Filter/PullDownEquipmentRank/Button/RootUI/Parts/NameSet/Text": {
+  "ランク{0}以下": "级别{0}以下"
+ },
+ "Disassembly/Right/Filter/PullDownEquipmentRank/PullDown/ScrollerV/Container/CellView(Clone)/List_PullDown/RootUI/Text": {
+  "ランク{0}以下": "级别{0}以下"
+ },
+ "Disassembly/Right/Filter/PullDownEquipmentRank/PullDown/ScrollerV/Container/CellView/List_PullDown/RootUI/Text": {
+  "ランク{0}以下": "级别{0}以下"
+ },
+ "Disassembly/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/Category/Accessary/RootUI/Parts/Text": {
+  "アクセサリ": "饰品"
+ },
+ "Disassembly/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/ManaType/Impact/RootUI/Parts/Text": {
+  "衝撃": "冲击"
+ },
+ "Disassembly/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/ManaType/NoMana/RootUI/Parts/Text": {
+  "紋章なし": "无纹章"
+ },
+ "Disassembly/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/ManaType/Zeal/RootUI/Parts/Text": {
+  "情熱": "热情"
+ },
  "Disaster/UICanvas/UIExplore_ActiveSkillList/Anim/PoolTransform/ActiveSkillWindow/All/Bg/SkillName": {
   "神恩光華衝": "神恩光华冲"
  },
@@ -7626,6 +8482,16 @@
  "DisasterStand/Label/Sp/Power/TextLabel": {
   "推奨戦力": "推荐战力"
  },
+ "DisasterTop/ContentsL/SleeperDeta/Lv/Text": {
+  "厄災Lv": "灾厄Lv"
+ },
+ "DisasterTop/ContentsR/SpDisasterArea/Disaster/Label/Sp/Lv/TextTitle": {
+  "大厄災出現中": "大灾厄出现中"
+ },
+ "DisasterTop/ContentsR/TimeLabel/Label/None/Lv/TextValue": {
+  "{0}まで受付中": "{0}前受理中",
+  "依頼の更新まで": "距委托更新"
+ },
  "DisasterTop/UICanvas/RootUI/UIGroup/DisasterTop/ContentsL/SleeperDeta/Lv/Text": {
   "厄災Lv": "灾厄Lv"
  },
@@ -7650,6 +8516,9 @@
  },
  "Empty_Status/Text": {
   "文言": "文案"
+ },
+ "EncounterQuest/Box/ScrollerH/Container/CellView(Clone)/EncounterQuestList/Tag/Text": {
+  "キャンペーン": "活动"
  },
  "EnemyInfo/Button_EnemyDetail/RootUI/Parts/Text": {
   "出現エネミー": "出现敌人"
@@ -10496,6 +11365,12 @@
  "Exploration/UICanvas/UIQuest_CutIn/UIQuestStart/BG/QuestName/Text": {
   "戦闘開始！": "战斗开始！"
  },
+ "ExplorationPartyTop/ContentsR/TeamPower/H2/TextTitle": {
+  "チーム探索力": "队伍探索力"
+ },
+ "ExplorationPartyTop/ContentsR/Title/Text": {
+  "リーダー設定": "队长设置"
+ },
  "ExplorationPower/Text": {
   "探索力": "探索力"
  },
@@ -10831,6 +11706,21 @@
  },
  "GachaTitle/Layout/Deco/Text": {
   "2024/05/05～2024/05/08<br>23:59まで": "2024/05/05～2024/05/08<br>23:59截止"
+ },
+ "GachaTop/GachaList/List/Contents/MultiScrollerV/Container/CellView1(Clone)/Gacha_Banner/RootUI/Badge/Text": {
+  "{0}まで受付中": "{0}前受理中"
+ },
+ "GachaTop/GachaList/List/Contents/MultiScrollerV/Container/CellView1/Gacha_Banner/RootUI/Badge/Text": {
+  "{0}まで受付中": "{0}前受理中"
+ },
+ "GachaTop/GachaList/List/Contents/MultiScrollerV/Container/CellView2(Clone)/Gacha_Banner_Select/RootUI/Badge/Text": {
+  "{0}まで受付中": "{0}前受理中"
+ },
+ "GachaTop/GachaList/List/Contents/MultiScrollerV/Container/CellView2/Gacha_Banner_Select/RootUI/Badge/Text": {
+  "{0}まで受付中": "{0}前受理中"
+ },
+ "GachaTop/GachaTitle/Layout/Deco/Text": {
+  "{0}まで受付中": "{0}前受理中"
  },
  "GachaTopNameTag/Text": {
   "二つ名がはいります": "输入别名"
@@ -11693,6 +12583,15 @@
  "Left/List/ScrollerV/DevContent/CellView/Thumbnail_Equipment_174/Thumbnail_Equipment/Waiting/Button/RootUI/Fixed/Sort/Text": {
   "攻撃：9999": "攻击：9999"
  },
+ "LeftContents/Info/Balloon_SerifTap/Text": {
+  "最高ダメージ記録更新です！\nやりましたねっ、司令官！": "最高伤害记录刷新！\n做到了呢，司令官！"
+ },
+ "LeftContents/Info/Name/NameText": {
+  "一二三四五六七": "一二三四五六七"
+ },
+ "LeftContents/Ranking/Button_Ranking/RootUI/Parts/Text": {
+  "リザルト": "结算"
+ },
  "LevelBar/Button_LevelPurchase/RootUI/Text": {
   "レベル購入": "购买等级"
  },
@@ -11732,6 +12631,22 @@
  "List/5/List_Mov/List_Mov_7/Content/RootUI/List_Research_Building_1/H1/TextTitle": {
   "施設名は最大\n十二文字まで": "设施名最多\n十二字"
  },
+ "List/Left/Default/Info/Status/ManaType/SpriteManaType_M/TextLabel": {
+  "情熱": "热情",
+  "衝撃": "冲击"
+ },
+ "List/Left/Default/Info/Status/Parameter/H5/TextTitle": {
+  "凍結耐性": "冻结抗性",
+  "喪失耐性": "丧失抗性",
+  "攻撃力": "攻击力",
+  "炎上耐性": "燃烧抗性",
+  "石化耐性": "石化抗性",
+  "魅了耐性": "魅惑抗性",
+  "麻痺耐性": "麻痺抗性"
+ },
+ "List/Left/None/Text": {
+  "選択されていません": "未选择"
+ },
  "List/MultiScrollerV/DevContent/CellView1/List_LibraryStoryChapter/StoryTitle/RootUI/Text": {
   "第1章": "第1章"
  },
@@ -11743,6 +12658,74 @@
  },
  "List/MultiScrollerV/DevContent/CellView2/List_LibraryStoryEpisode/RootUI/Num/Text": {
   "1話": "第1话"
+ },
+ "List/Right/Anim/Head/Button_BulkDisassembly/RootUI/Parts/Text": {
+  "一括分解へ": "批次分解"
+ },
+ "List/Right/Anim/Head/Button_BulkLock/RootUI/Parts/Text": {
+  "一括ロック": "批次锁定"
+ },
+ "List/Right/Anim/Head/FilterSortSet/Button_DisplaySwitching/RootUI/Parts/Text": {
+  "表示切替": "显示切换"
+ },
+ "List/Right/Anim/Head/FilterSortSet/Button_Sort/RootUI/Parts/Text": {
+  "ランク": "级别",
+  "レアリティ": "稀有度",
+  "会心ダメージ": "暴击伤害",
+  "会心率": "暴击率",
+  "入手": "获得时间",
+  "凍結耐性": "冻结抗性",
+  "喪失耐性": "丧失抗性",
+  "回避率": "闪避率",
+  "戦力": "战斗力",
+  "攻撃力": "攻击力",
+  "未鑑定": "未鉴定",
+  "炎上耐性": "燃烧抗性",
+  "石化耐性": "石化抗性",
+  "連撃率": "连击率",
+  "魅了耐性": "魅惑抗性",
+  "麻痺耐性": "麻痺抗性"
+ },
+ "List/Right/Anim/Head/FilterSortSet/Button_Sort_On/RootUI/Parts/Text": {
+  "ソート": "排序",
+  "戦力": "战斗力"
+ },
+ "List/Right/Anim/List/ScrollerV/Container/CellView(Clone)/Thumbnail_Equipment_174*/Thumbnail_Equipment/Waiting/Button/RootUI/Fixed/Sort/Text": {
+  "会心率: {0}": "暴击率: {0}",
+  "会心ﾀﾞﾒ: {0}": "暴击伤害: {0}",
+  "凍結耐性: {0}": "冻结抗性: {0}",
+  "喪失耐性: {0}": "丧失抗性: {0}",
+  "回避率: {0}": "闪避率: {0}",
+  "戦力: {0}": "战斗力: {0}",
+  "攻撃力: {0}": "攻击力: {0}",
+  "炎上耐性: {0}": "燃烧抗性: {0}",
+  "石化耐性: {0}": "石化抗性: {0}",
+  "連撃率: {0}": "连击率: {0}",
+  "魅了耐性: {0}": "魅惑抗性: {0}",
+  "麻痺耐性: {0}": "麻痺抗性: {0}"
+ },
+ "List/Right/Anim/List/ScrollerV/Container/CellView/Thumbnail_Equipment_174*/Thumbnail_Equipment/Waiting/Button/RootUI/Fixed/Sort/Text": {
+  "会心率: {0}": "暴击率: {0}",
+  "会心ﾀﾞﾒ: {0}": "暴击伤害: {0}",
+  "凍結耐性: {0}": "冻结抗性: {0}",
+  "喪失耐性: {0}": "丧失抗性: {0}",
+  "回避率: {0}": "闪避率: {0}",
+  "戦力: {0}": "战斗力: {0}",
+  "攻撃力: {0}": "攻击力: {0}",
+  "炎上耐性: {0}": "燃烧抗性: {0}",
+  "石化耐性: {0}": "石化抗性: {0}",
+  "連撃率: {0}": "连击率: {0}",
+  "魅了耐性: {0}": "魅惑抗性: {0}",
+  "麻痺耐性: {0}": "麻痺抗性: {0}"
+ },
+ "List/Right/TabH_Three/Tab1/Selected_Tab/Text": {
+  "武器": "武器"
+ },
+ "List/Right/TabH_Three/Tab2/Button_Tab/RootUI/Parts/Text": {
+  "防具": "防具"
+ },
+ "List/Right/TabH_Three/Tab3/Button_Tab/RootUI/Parts/Text": {
+  "アクセサリ": "饰品"
  },
  "ListLock/Text": {
   "メインストーリー00章クリアで解放": "通关主线剧情00章后解锁"
@@ -13687,6 +14670,9 @@
  "Mode_Game/SelectCardArea/Frame/ButtonTurnEndSet/Button_Return/RootUI/Parts/Text": {
   "戻る": "返回"
  },
+ "Mode_Management/NaviChara/Balloon_SerifTap/Text": {
+  "順調、順調♪<br>もっと可愛い女の子を紹介して頂戴♪": "不错、不错♪<br>请再多给我介绍些可爱的女孩子吧♪"
+ },
  "Mode_Management/RightContents/Research/Button_Research/RootUI/Parts/Text": {
   "施設詳細": "设施详情"
  },
@@ -13696,8 +14682,20 @@
  "Mode_Management/RightContents/Score/Button_Ranking/RootUI/Parts/Text": {
   "ランキング": "排行榜"
  },
+ "Mode_Management/RightContents/Score/List_Evaluation/H5_TavernCol/TextTitle": {
+  "満足度評価": "满意度评价"
+ },
+ "Mode_Management/RightContents/Score/List_Satisfaction/H5_TavernCol/TextTitle": {
+  "最高満足度": "最高满意度"
+ },
+ "Mode_Management/RightContents/Store_Info/List_Cast/H5/TextTitle": {
+  "スタッフ数": "员工数量"
+ },
  "Mode_Management/RightContents/Store_Info/List_Cast/Value": {
   "99人": "99人"
+ },
+ "Mode_Management/RightContents/Store_Info/List_LevelName/H5/TextTitle": {
+  "規模": "规模"
  },
  "Mode_Management/RightContents/Store_Info/List_LevelName/Value": {
   "立派なお店六七八九十": "气派的店铺六七八九十"
@@ -13929,6 +14927,27 @@
  },
  "NetherTop/UICanvas/RootUI/UIGroup/Scene_NetherTop/Button_GateStart/Button_Start/RootUI/Parts/Label_Ticket/Layout/Text": {
   "消費": "消耗"
+ },
+ "NormalLogin/BonusItem01/Frame/Text": {
+  "1日目": "第1天"
+ },
+ "NormalLogin/BonusItem02/Frame/Text": {
+  "2日目": "第2天"
+ },
+ "NormalLogin/BonusItem03/Frame/Text": {
+  "3日目": "第3天"
+ },
+ "NormalLogin/BonusItem04/Frame/Text": {
+  "4日目": "第4天"
+ },
+ "NormalLogin/BonusItem05/Frame/Text": {
+  "5日目": "第5天"
+ },
+ "NormalLogin/BonusItem06/Frame/Text": {
+  "6日目": "第6天"
+ },
+ "NormalLogin/BonusItem07/Frame/Text": {
+  "7日目": "第7天"
  },
  "NovelChoice/Box/Button_NovelChoice/RootUI/Parts/Text": {
   "文言": "文案"
@@ -14513,8 +15532,347 @@
  "PartyChara_Select/Button/Button_PositionChange/RootUI/Parts/Text": {
   "ポジション入替": "位置替换"
  },
+ "PartyCharacterSelect/Left/Contents/Set/Basic/Info/ArmorParts/H5/TextTitle": {
+  "防具タイプ": "防具类型"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/Basic/Info/ArmorParts/Text": {
+  "マント": "披风",
+  "作業着": "工作服",
+  "鎧": "铠甲"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/Basic/Info/Element/Text": {
+  "無": "无",
+  "闇": "暗"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/Basic/Info/Job/H5/TextTitle": {
+  "武器タイプ": "武器类型"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/Basic/Info/Job/Text": {
+  "ピッケル": "镐",
+  "大剣": "大剑",
+  "拳": "拳套",
+  "杖": "法杖",
+  "片手剣": "单手剑",
+  "銃": "枪",
+  "魔導書": "魔导书"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/Basic/Name/ManaType/SpriteManaType_M/TextLabel": {
+  "情熱": "热情",
+  "衝撃": "冲击"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/Basic/Name/ObjectPosition_Party/Assist/Text": {
+  "アシスト": "辅助"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/Basic/Name/ObjectPosition_Party/Back/Text": {
+  "バック": "后排"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/Basic/Name/ObjectPosition_Party/Forward/Text": {
+  "フロント": "前排"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabContents/Anim/Ability/List_AbilityButton/Button_Thumbnail/RootUI/Base/Active/Thumbnail_Skill/Lock/Text": {
+  "未取得": "未获得"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabContents/Anim/Ability/List_AbilityButton/Detail/Lock/TextLock": {
+  "「交流」で絆Lvを5以上にすると<br>アビリティの解放が可能になります。": "在「交流」中将羁绊Lv提升至5以上后<br>即可解锁能力。",
+  "アイテムを消費してアビリティを解放": "消耗道具解锁能力"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/ConditionResistance/H3/TextTitle": {
+  "状態異常耐性": "状态异常抗性"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/ConditionResistance/List/ConditionResistanceList/Resist_Burnt/TextLabel": {
+  "炎上": "燃烧"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/ConditionResistance/List/ConditionResistanceList/Resist_Charmed/TextLabel": {
+  "魅了": "魅惑"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/ConditionResistance/List/ConditionResistanceList/Resist_Frozen/TextLabel": {
+  "凍結": "冻结"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/ConditionResistance/List/ConditionResistanceList/Resist_Loss/TextLabel": {
+  "喪失": "丧失"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/ConditionResistance/List/ConditionResistanceList/Resist_Paralysis/TextLabel": {
+  "麻痺": "麻痺"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/Detail/ATK/H5/TextTitle": {
+  "攻撃力": "攻击力"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/Detail/AttackContinuousProbability/H5/TextTitle": {
+  "連撃率": "连击率"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/Detail/CriticalDamageRate/H5/TextTitle": {
+  "会心ダメ": "暴击伤害"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/Detail/CriticalProbability/H5/TextTitle": {
+  "会心率": "暴击率"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabContents/Anim/Skill/Skill/H3/RollLabel/Label01/Text": {
+  "攻撃": "攻击"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabContents/Anim/Skill/Skill/H3/SkillCharge/ChargeLabel": {
+  "スキルチャージ：": "技能充能时间："
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabContents/Anim/Skill/Skill/SimpleScroller/ScrollView/Viewport/Content/TextTitle": {
+  "[フォースチェイン追加効果]": "[ForceChain附加效果]"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabH_Three/SubTab1/Button_Tab/RootUI/Parts/Text": {
+  "パラメータ": "角色参数"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabH_Three/SubTab1/Selected_Tab/Text": {
+  "パラメータ": "角色参数"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabH_Three/SubTab2/Button_Tab/RootUI/Parts/Text": {
+  "スキル": "技能"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabH_Three/SubTab2/Selected_Tab/Text": {
+  "スキル": "技能"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabH_Three/SubTab3/Button_Tab/RootUI/Parts/Text": {
+  "アビリティ": "能力"
+ },
+ "PartyCharacterSelect/Left/Contents/Set/SubTabH_Three/SubTab3/Selected_Tab/Text": {
+  "アビリティ": "能力"
+ },
+ "PartyCharacterSelect/Left/Contents/SpecialEffectSwitchButton/ButtonSpecialEffect1/RootUI/Parts/Frame_Select/Label/Text": {
+  "表示中": "显示中"
+ },
+ "PartyCharacterSelect/Left/Contents/SpecialEffectSwitchButton/H4_Line/TextTitle": {
+  "特効": "特效"
+ },
+ "PartyCharacterSelect/Right/Frame_EquipmentList/ButtonSet/Popup_ButtonSet3/Button_Cancel/RootUI/Parts/Text": {
+  "キャンセル": "取消"
+ },
+ "PartyCharacterSelect/Right/Frame_EquipmentList/ButtonSet/Popup_ButtonSet3/Button_Ok/RootUI/Parts/Text": {
+  "決定": "确定"
+ },
+ "PartyCharacterSelect/Right/Frame_EquipmentList/ButtonSet/Popup_ButtonSet3/Button_Quick/RootUI/Parts/Text": {
+  "クイック選択": "快速选择"
+ },
+ "PartyCharacterSelect/Right/Frame_EquipmentList/Default/Head/FilterSortSet/Button_DisplaySwitching/RootUI/Parts/Text": {
+  "表示切替": "显示切换"
+ },
+ "PartyCharacterSelect/Right/Frame_EquipmentList/Default/Head/FilterSortSet/Button_Sort/RootUI/Parts/Text": {
+  "特効": "特效"
+ },
+ "PartyCharacterSelect/Right/Frame_EquipmentList/Default/Head/FilterSortSet/Button_Sort_On/RootUI/Parts/Text": {
+  "特効": "特效"
+ },
+ "PartyCharacterSelect/Right/Frame_EquipmentList/Default/Head/ObjectPosition/Assist/Text": {
+  "アシスト": "辅助"
+ },
+ "PartyCharacterSelect/Right/Frame_EquipmentList/Default/Head/ObjectPosition/Back/Text": {
+  "バック": "后排"
+ },
+ "PartyCharacterSelect/Right/Frame_EquipmentList/Default/Head/ObjectPosition/Forward/Text": {
+  "フロント": "前排"
+ },
+ "PartyCharacterSelect/Right/Frame_EquipmentList/Default/Head/TextTitle": {
+  "キャラクター": "角色"
+ },
+ "PartyCharacterSelect/Right/Frame_EquipmentList/Default/List/ScrollerV/Container/CellView(Clone)/Thumbnail_Chara_Party*/Waiting/Button/RootUI/Fade/State/Entry/Text": {
+  "編成中": "编队中"
+ },
+ "PartyCharacterSelect/Right/Frame_EquipmentList/Default/List/ScrollerV/Container/CellView(Clone)/Thumbnail_Chara_Party*/Waiting/Button/RootUI/Fade/State/SpecialEffect/Text": {
+  "特効": "特效"
+ },
+ "PartyCharacterSelect/Right/Frame_EquipmentList/Default/List/ScrollerV/Container/CellView/Thumbnail_Chara_Party*/Waiting/Button/RootUI/Fade/State/Entry/Text": {
+  "編成中": "编队中"
+ },
+ "PartyCharacterSelect/Right/Frame_EquipmentList/Default/List/ScrollerV/Container/CellView/Thumbnail_Chara_Party*/Waiting/Button/RootUI/Fade/State/SpecialEffect/Text": {
+  "特効": "特效"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/Basic/Info/ArmorParts/H5/TextTitle": {
+  "防具タイプ": "防具类型"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/Basic/Info/ArmorParts/Text": {
+  "マント": "披风",
+  "作業着": "工作服",
+  "鎧": "铠甲"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/Basic/Info/Element/Text": {
+  "火": "火"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/Basic/Info/Job/H5/TextTitle": {
+  "武器タイプ": "武器类型"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/Basic/Info/Job/Text": {
+  "ピッケル": "镐",
+  "大剣": "大剑",
+  "拳": "拳套",
+  "杖": "法杖",
+  "片手剣": "单手剑",
+  "銃": "枪",
+  "魔導書": "魔导书"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/Basic/Info/Union/Text": {
+  "千国联合": "千国联合"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/Basic/Name/ManaType/SpriteManaType_M/TextLabel": {
+  "情熱": "热情"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/Basic/Name/ObjectPosition_Party/Assist/Text": {
+  "アシスト": "辅助",
+  "バック": "后排",
+  "フロント": "前排"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/Basic/Name/ObjectPosition_Party/Back/Text": {
+  "バック": "后排"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/Basic/Name/ObjectPosition_Party/Forward/Text": {
+  "フロント": "前排"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabContents/Anim/Ability/List_AbilityButton/Detail/Lock/TextLock": {
+  "「交流」で絆Lvを5以上にすると<br>アビリティの解放が可能になります。": "在「交流」中将羁绊Lv提升到5以上<br>即可解锁能力。"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/ConditionResistance/H3/TextTitle": {
+  "状態異常耐性": "状态异常抗性"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/ConditionResistance/List/ConditionResistanceList/Resist_Burnt/TextLabel": {
+  "炎上": "燃烧"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/ConditionResistance/List/ConditionResistanceList/Resist_Charmed/TextLabel": {
+  "魅了": "魅惑"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/ConditionResistance/List/ConditionResistanceList/Resist_Frozen/TextLabel": {
+  "凍結": "冻结"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/ConditionResistance/List/ConditionResistanceList/Resist_Loss/TextLabel": {
+  "喪失": "丧失"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/ConditionResistance/List/ConditionResistanceList/Resist_Paralysis/TextLabel": {
+  "麻痺": "麻痺"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/ConditionResistance/List/ConditionResistanceList/Resist_Stoned/TextLabel": {
+  "石化": "石化"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/Detail/ATK/H5/TextTitle": {
+  "攻撃力": "攻击力"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/Detail/AttackContinuousProbability/H5/TextTitle": {
+  "連撃率": "连击率"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/Detail/CriticalDamageRate/H5/TextTitle": {
+  "会心ダメ": "暴击伤害"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/Detail/CriticalProbability/H5/TextTitle": {
+  "会心率": "暴击率"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/Detail/DEF/H5/TextTitle": {
+  "防御力": "防御力"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabContents/Anim/Paramater/Detail/ElementAdvantageCorrection/H5/TextTitle": {
+  "属性特攻": "属性特攻"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabContents/Anim/Skill/Skill/H3/RollLabel/Label04/Text": {
+  "バフ": "增益"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabContents/Anim/Skill/Skill/H3/SkillCharge/ChargeLabel": {
+  "スキルチャージ：": "技能充能时间："
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabContents/Anim/Skill/Skill/SimpleScroller/ScrollView/Viewport/Content/TextTitle": {
+  "[フォースチェイン追加効果]": "[ForceChain附加效果]"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabH_Three/SubTab1/Button_Tab/RootUI/Parts/Text": {
+  "パラメータ": "角色参数"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabH_Three/SubTab1/Selected_Tab/Text": {
+  "パラメータ": "角色参数"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabH_Three/SubTab2/Button_Tab/RootUI/Parts/Text": {
+  "スキル": "技能"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabH_Three/SubTab2/Selected_Tab/Text": {
+  "スキル": "技能"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabH_Three/SubTab3/Button_Tab/RootUI/Parts/Text": {
+  "アビリティ": "能力"
+ },
+ "PartyEquipmentSelect/Left/Contents/Set/SubTabH_Three/SubTab3/Selected_Tab/Text": {
+  "アビリティ": "能力"
+ },
+ "PartyEquipmentSelect/Right/Category/Anim/Thumbnail_Category_Accessory/Waiting/Button/RootUI/Fixed/State/Sort/Text": {
+  "戦力: {0}": "战斗力: {0}"
+ },
+ "PartyEquipmentSelect/Right/Category/Anim/Thumbnail_Category_Accessory/Waiting/Button/RootUI/Fixed/State/TextCategoryName": {
+  "アクセサリ": "饰品"
+ },
+ "PartyEquipmentSelect/Right/Category/Anim/Thumbnail_Category_Armor/Waiting/Button/RootUI/Fixed/State/Sort/Text": {
+  "戦力: {0}": "战斗力: {0}"
+ },
+ "PartyEquipmentSelect/Right/Category/Anim/Thumbnail_Category_Weapon/Waiting/Button/RootUI/Fixed/State/Sort/Text": {
+  "戦力: {0}": "战斗力: {0}",
+  "攻撃力: {0}": "攻击力: {0}"
+ },
+ "PartyEquipmentSelect/Right/Frame_EquipmentList/ButtonSet/Popup_ButtonSet4/Button_AllCancel/RootUI/Parts/Text": {
+  "すべて外す": "全部卸下"
+ },
+ "PartyEquipmentSelect/Right/Frame_EquipmentList/ButtonSet/Popup_ButtonSet4/Button_Auto/RootUI/Parts/Text": {
+  "おまかせ": "自动搭配"
+ },
+ "PartyEquipmentSelect/Right/Frame_EquipmentList/ButtonSet/Popup_ButtonSet4/Button_Cancel/RootUI/Parts/Text": {
+  "キャンセル": "取消"
+ },
+ "PartyEquipmentSelect/Right/Frame_EquipmentList/ButtonSet/Popup_ButtonSet4/Button_Ok/RootUI/Parts/Text": {
+  "決定": "确定"
+ },
+ "PartyEquipmentSelect/Right/Frame_EquipmentList/Default/Head/FilterSortSet/Button_DisplaySwitching/RootUI/Parts/Text": {
+  "表示切替": "显示切换"
+ },
+ "PartyEquipmentSelect/Right/Frame_EquipmentList/Default/Head/FilterSortSet/Button_Sort/RootUI/Parts/Text": {
+  "ランク": "级别",
+  "レアリティ": "稀有度",
+  "会心ダメージ": "暴击伤害",
+  "会心率": "暴击率",
+  "入手": "获得时间",
+  "凍結耐性": "冻结抗性",
+  "喪失耐性": "丧失抗性",
+  "回避率": "闪避率",
+  "戦力": "战斗力",
+  "攻撃力": "攻击力",
+  "未鑑定": "未鉴定",
+  "炎上耐性": "燃烧抗性",
+  "石化耐性": "石化抗性",
+  "連撃率": "连击率",
+  "魅了耐性": "魅惑抗性",
+  "麻痺耐性": "麻痺抗性"
+ },
+ "PartyEquipmentSelect/Right/Frame_EquipmentList/Default/Head/TextTitle": {
+  "アクセサリ": "饰品"
+ },
+ "PartyEquipmentSelect/Right/Frame_EquipmentList/Default/List/ScrollerV/Container/CellView(Clone)/Thumbnail_PartyEquipmentSelect/Thumbnail_Equipment_174/Thumbnail_Equipment/Waiting/Button/RootUI/Fixed/Sort/Text": {
+  "凍結耐性: {0}": "冻结抗性: {0}",
+  "喪失耐性: {0}": "丧失抗性: {0}",
+  "戦力: {0}": "战斗力: {0}",
+  "攻撃力: {0}": "攻击力: {0}",
+  "炎上耐性: {0}": "燃烧抗性: {0}",
+  "石化耐性: {0}": "石化抗性: {0}",
+  "魅了耐性: {0}": "魅惑抗性: {0}",
+  "麻痺耐性: {0}": "麻痺抗性: {0}"
+ },
+ "PartyEquipmentSelect/Right/Frame_EquipmentList/Default/List/ScrollerV/Container/CellView/Thumbnail_PartyEquipmentSelect/Thumbnail_Equipment_174/Thumbnail_Equipment/Waiting/Button/RootUI/Fixed/Sort/Text": {
+  "凍結耐性: {0}": "冻结抗性: {0}",
+  "喪失耐性: {0}": "丧失抗性: {0}",
+  "戦力: {0}": "战斗力: {0}",
+  "攻撃力: {0}": "攻击力: {0}",
+  "炎上耐性: {0}": "燃烧抗性: {0}",
+  "石化耐性: {0}": "石化抗性: {0}",
+  "魅了耐性: {0}": "魅惑抗性: {0}",
+  "麻痺耐性: {0}": "麻痺抗性: {0}"
+ },
  "PartyName/Button_Supply/RootUI/Parts/Text": {
   "勢力バフ": "势力增益"
+ },
+ "PartyNether/Box/Frame/EmenyLv/TextTitle": {
+  "推奨戦力：": "推荐战力："
+ },
+ "PartyNether/Box/Layout/CheckPoint/Button/RootUI/Info/Text": {
+  "{0}Fからゲームを<br>開始する": "从第10层<br>开始游戏"
+ },
+ "PartyNether/Box/Layout/CheckPoint/Button/RootUI/Info/TextTitle": {
+  "チェックポイント<br>から始める": "从检查点<br>开始"
+ },
+ "PartyNether/Box/Layout/Start/Button/RootUI/Info/Text": {
+  "初期地点から<br>ゲームを開始する": "从初始地点<br>开始游戏"
  },
  "PartyNether/UICanvas/RootUI/UIGroup/PartyNether/Box/Frame/EmenyLv/TextTitle": {
   "推奨戦力：": "推荐战力："
@@ -14575,6 +15933,100 @@
  },
  "PartyPower/Power/TextTitle": {
   "総戦力：": "总战力："
+ },
+ "PartyTop/ButtonL/Button_AutoParty/RootUI/Parts/Text": {
+  "おまかせ\n編成": "自动\n编队",
+  "自动\n編队": "自动\n编队"
+ },
+ "PartyTop/ButtonL/Button_Information/RootUI/Parts/Text": {
+  "アシスト\nボーナス": "辅助\n奖励"
+ },
+ "PartyTop/ButtonL/Button_Quick/RootUI/Parts/Text": {
+  "クイック\n選択": "快速\n选择"
+ },
+ "PartyTop/ButtonL/Button_Release/RootUI/Parts/Text": {
+  "一括解除": "全部移除"
+ },
+ "PartyTop/ButtonL/PowerLvChange /Button_Toggle/RootUI/Lv/TextOff": {
+  "戦力": "战斗力"
+ },
+ "PartyTop/ButtonL/PowerLvChange /Button_Toggle/RootUI/Power/On/TextOn": {
+  "戦力": "战斗力"
+ },
+ "PartyTop/ButtonL/SpecialEffectSwitchButton/ButtonSpecialEffect1/RootUI/Parts/Frame_Select/Label/Text": {
+  "表示中": "显示中"
+ },
+ "PartyTop/ButtonL/SpecialEffectSwitchButton/H4_Line/TextTitle": {
+  "特効": "特效"
+ },
+ "PartyTop/ButtonR/AllPower/Power/BoxSPTotal/SPTotal/Line_H5/TextTitle": {
+  "特効合計": "特效提升"
+ },
+ "PartyTop/ButtonR/AllPower/Power/EnemyPower/Text": {
+  "推奨戦力": "推荐战力"
+ },
+ "PartyTop/ButtonR/AllPower/Power/TextPower/Text": {
+  "総合戦力": "总战力"
+ },
+ "PartyTop/ButtonR/ButtonSet2/Button_Cancel/RootUI/Parts/Text": {
+  "リセット": "重置"
+ },
+ "PartyTop/ButtonR/ButtonSet2/Button_Confirm/RootUI/Parts/Text": {
+  "登録": "保存"
+ },
+ "PartyTop/ButtonR/ManaGemArea/H4_Line/TextTitle": {
+  "マナクリスタル": "能量水晶"
+ },
+ "PartyTop/ButtonR/ManaGemArea/Thumbnail_Category_ManaGem/RootUI/Base/Active/Set/Mana/TextLayout/TextLabel": {
+  "マナ": "能量"
+ },
+ "PartyTop/ButtonR/RollAttention/Text": {
+  "全スタンスのキャラを1人以上編成してください": "请在各个位置上至少编入1名角色"
+ },
+ "PartyTop/ButtonR/Support/H3/TextTitle": {
+  "アシストボーナス": "辅助奖励"
+ },
+ "PartyTop/ButtonR/Support/SupportBalloonMini/CharaSupport/Label/Text": {
+  "キャラ": "角色"
+ },
+ "PartyTop/ButtonR/Support/SupportBalloonMini/CharaSupport/List_Support2/H5/TextTitle": {
+  "攻撃": "攻击"
+ },
+ "PartyTop/ButtonR/Support/SupportBalloonMini/CharaSupport/List_Support3/H5/TextTitle": {
+  "防御": "防御"
+ },
+ "PartyTop/ButtonR/Support/SupportBalloonMini/ExDrop/Text": {
+  "追加アイテム入手確率": "额外道具获得机率"
+ },
+ "PartyTop/ButtonR/Support/SupportBalloonMini/ExDrop/Title/Text": {
+  "パーティ": "队伍"
+ },
+ "PartyTop/Party/Party*/Party*/Thumbnail_SDChara/RootUI/Contents/Set/Front/Lower/ManaType/SpriteManaType_M/TextLabel": {
+  "情熱": "热情"
+ },
+ "PartyTop/Party/Party*/Party*/Thumbnail_SDChara/RootUI/Contents/Set/Front/Upper/SpecialEffect/Text": {
+  "特効": "特效"
+ },
+ "PartyTop/PartyName/IconButton_Copy/RootUI/Parts/Text": {
+  "編成コピー": "编队复制"
+ },
+ "PartyTop/PartyName/IconButton_Pen/RootUI/Parts/Text": {
+  "編成名変更": "修改队伍名"
+ },
+ "PartyTop/PartyName/PullDownPartyName/Button/RootUI/Parts/NameSet/Text": {
+  "編成{0}": "编队{0}"
+ },
+ "PartyTop/PositionChange/ButtonSet/Button_CharaChange/RootUI/Parts/Text": {
+  "変更": "替换"
+ },
+ "PartyTop/PositionChange/ButtonSet/Button_CharaEnhance/RootUI/Parts/Text": {
+  "強化": "强化"
+ },
+ "PartyTop/PositionChange/ButtonSet/Button_EquipmentChange/RootUI/Parts/Text": {
+  "装備": "装备"
+ },
+ "PartyTop/PositionChange/ButtonSet/Button_PositionChange/RootUI/Parts/Text": {
+  "移動": "移动"
  },
  "Perfomance_Disassembly/Dummy": {
   "分解演出：ベータで実装予定": "分解演出：预定在beta实装"
@@ -23120,6 +24572,30 @@
  "Research/UICanvas/RootUI/UIGroup/ResearchUpgrade/ListSet/Mov_Page/Anim/Group_Upgrade/R/MultiScrollerV/DevContent/CellView2/List_Upgrade (1)/Group_T/H1/TextTitle": {
   "アップグレードツリー名二三四五": "升级树名二三四五"
  },
+ "ResearchTop/List/4/List_Mov/List_Mov_2/Content/RootUI/List_Research_Building_1/H1/TextTitle": {
+  "施設名は最大\\n十二文字まで": "设施名最多\\n十二个字符"
+ },
+ "ResearchTop/List/4/List_Mov/List_Mov_3/Content/RootUI/List_Research_Building_1/H1/TextTitle": {
+  "施設名は最大\\n十二文字まで": "设施名最多\\n十二个字符"
+ },
+ "ResearchTop/List/4/List_Mov/List_Mov_4/Content/RootUI/List_Research_Building_1/H1/TextTitle": {
+  "施設名は最大\\n十二文字まで": "设施名最多\\n十二个字符"
+ },
+ "ResearchTop/List/5/List_Mov/List_Mov_5/Content/RootUI/List_Research_Building_1/H1/TextTitle": {
+  "施設名は最大\\n十二文字まで": "设施名最多\\n十二个字符"
+ },
+ "ResearchTop/List/5/List_Mov/List_Mov_6/Content/RootUI/List_Research_Building_1/H1/TextTitle": {
+  "施設名は最大\\n十二文字まで": "设施名最多\\n十二个字符"
+ },
+ "ResearchTop/List/5/List_Mov/List_Mov_7/Content/RootUI/List_Research_Building_1/H1/TextTitle": {
+  "施設名は最大\\n十二文字まで": "设施名最多\\n十二个字符"
+ },
+ "ResearchUpgrade/ListSet/Mov_Page/Anim/Group_Upgrade/L/Title/Text": {
+  "施設名四五六七八九十一二": "设施名四五六七八九十一二"
+ },
+ "ResearchUpgrade/ListSet/Mov_Page/Anim/Group_Upgrade/R/MultiScrollerV/DevContent/CellView2/List_Upgrade (1)/Group_T/H1/TextTitle": {
+  "アップグレードツリー名二三四五": "升级树名二三四五"
+ },
  "Reward/ButtonBottom/ButtonSet_Result/Button_Again/RootUI/Parts/Text": {
   "もう一度引く": "再抽一次"
  },
@@ -23644,6 +25120,138 @@
  "Right/TabH_Seven/Tab_SpMission/Selected_Tab/Text": {
   "文言": "文案"
  },
+ "RightContents/ButtonSet/Layout/Button_Character/RootUI/Parts/Text": {
+  "強化へ": "前往强化"
+ },
+ "RightContents/ButtonSet/Layout/Button_IdleExploration/RootUI/ExitButtonText": {
+  "階層選択へ": "前往阶层选择"
+ },
+ "RightContents/ButtonSet/Layout/Button_Next/RootUI/Parts/Text": {
+  "次へ": "继续"
+ },
+ "RightContents/ButtonSet/Layout/Button_NextQuest/RootUI/Parts/Text": {
+  "次のクエストへ": "前往下一关卡"
+ },
+ "RightContents/ButtonSet/Layout/Button_Party/RootUI/Parts/Text": {
+  "編成へ": "前往编成"
+ },
+ "RightContents/ButtonSet/Layout/Button_Retry/RootUI/Parts/Text": {
+  "再挑戦": "再次挑战"
+ },
+ "RightContents/ButtonSet/Layout/Button_Training/RootUI/Parts/Text": {
+  "訓練所へ": "前往训练所"
+ },
+ "RightContents/CoachingFailed/PointSet/1 /H3/TextTitle": {
+  "ポイント1": "点数1"
+ },
+ "RightContents/CoachingFailed/PointSet/1 /Text": {
+  "山路を登りながら、こう考えた。智に働けば角が立つ。情に棹させば流される。意地を通せば窮屈だ。とかくに人の世は住みにくい。": "翻山越岭时，我这样想。循智则生角。顺情则被冲走。固执则局促。人世终究难居。"
+ },
+ "RightContents/CoachingFailed/PointSet/2/H3/TextTitle": {
+  "ポイント2": "点数2"
+ },
+ "RightContents/CoachingFailed/PointSet/2/Text": {
+  "山路を登りながら、こう考えた。智に働けば角が立つ。情に棹させば流される。意地を通せば窮屈だ。とかくに人の世は住みにくい。": "翻山越岭时，我这样想。循智则生角。顺情则被冲走。固执则局促。人世终究难居。"
+ },
+ "RightContents/CoachingFailed/PointSet/3/H3/TextTitle": {
+  "ポイント3": "点数3"
+ },
+ "RightContents/CoachingFailed/PointSet/3/Text": {
+  "山路を登りながら、こう考えた。智に働けば角が立つ。情に棹させば流される。意地を通せば窮屈だ。とかくに人の世は住みにくい。": "翻山越岭时，我这样想。循智则生角。顺情则被冲走。固执则局促。人世终究难居。"
+ },
+ "RightContents/DisasterEventRewards/Chara/ChallengeChara/Text/Text": {
+  "出撃可能キャラクター数：　": "可出击角色数：　"
+ },
+ "RightContents/DisasterEventRewards/Chara/Chara/Empty/Text": {
+  "制限中のキャラクターはいません": "没有处于限制中的角色"
+ },
+ "RightContents/DisasterEventRewards/Chara/Chara/List/DevContent/CellView/Thumbnail_Chara_InfoLv_S (1)/Waiting/RootUI/Fade/State/BonusQuestRateEffect/Text": {
+  "ボーナスクエスト": "奖励关卡"
+ },
+ "RightContents/DisasterEventRewards/Chara/Chara/List/DevContent/CellView/Thumbnail_Chara_InfoLv_S (1)/Waiting/RootUI/Fade/State/NotPossible/Label/Text": {
+  "出撃制限": "出击限制"
+ },
+ "RightContents/DisasterEventRewards/Chara/Chara/List/DevContent/CellView/Thumbnail_Chara_InfoLv_S (2)/Waiting/RootUI/Fade/State/BonusQuestRateEffect/Text": {
+  "ボーナスクエスト": "奖励关卡"
+ },
+ "RightContents/DisasterEventRewards/Chara/Chara/List/DevContent/CellView/Thumbnail_Chara_InfoLv_S (2)/Waiting/RootUI/Fade/State/NotPossible/Label/Text": {
+  "出撃制限": "出击限制"
+ },
+ "RightContents/DisasterEventRewards/Chara/Chara/List/DevContent/CellView/Thumbnail_Chara_InfoLv_S (3)/Waiting/RootUI/Fade/State/BonusQuestRateEffect/Text": {
+  "ボーナスクエスト": "奖励关卡"
+ },
+ "RightContents/DisasterEventRewards/Chara/Chara/List/DevContent/CellView/Thumbnail_Chara_InfoLv_S (3)/Waiting/RootUI/Fade/State/NotPossible/Label/Text": {
+  "出撃制限": "出击限制"
+ },
+ "RightContents/DisasterEventRewards/Chara/Chara/List/DevContent/CellView/Thumbnail_Chara_InfoLv_S (4)/Waiting/RootUI/Fade/State/BonusQuestRateEffect/Text": {
+  "ボーナスクエスト": "奖励关卡"
+ },
+ "RightContents/DisasterEventRewards/Chara/Chara/List/DevContent/CellView/Thumbnail_Chara_InfoLv_S (4)/Waiting/RootUI/Fade/State/NotPossible/Label/Text": {
+  "出撃制限": "出击限制"
+ },
+ "RightContents/DisasterEventRewards/Chara/Chara/List/DevContent/CellView/Thumbnail_Chara_InfoLv_S (5)/Waiting/RootUI/Fade/State/BonusQuestRateEffect/Text": {
+  "ボーナスクエスト": "奖励关卡"
+ },
+ "RightContents/DisasterEventRewards/Chara/Chara/List/DevContent/CellView/Thumbnail_Chara_InfoLv_S (5)/Waiting/RootUI/Fade/State/NotPossible/Label/Text": {
+  "出撃制限": "出击限制"
+ },
+ "RightContents/DisasterEventRewards/Chara/Chara/List/DevContent/CellView/Thumbnail_Chara_InfoLv_S/Waiting/RootUI/Fade/State/BonusQuestRateEffect/Text": {
+  "ボーナスクエスト": "奖励关卡"
+ },
+ "RightContents/DisasterEventRewards/Chara/Chara/List/DevContent/CellView/Thumbnail_Chara_InfoLv_S/Waiting/RootUI/Fade/State/NotPossible/Label/Text": {
+  "出撃制限": "出击限制"
+ },
+ "RightContents/DisasterEventRewards/Chara/HeadChara/Label/Text": {
+  "出撃制限中のキャラクター": "出击限制中的角色"
+ },
+ "RightContents/DisasterEventRewards/DisasterBoss/HeadEquipment/Text": {
+  "残り挑戦回数": "剩余挑战次数"
+ },
+ "RightContents/DisasterEventRewards/DisasterBoss/Layout/Damage/H5/TextTitle": {
+  "与えたダメージ": "造成的伤害"
+ },
+ "RightContents/Info/Get/Exp/Body/Acquired/TextTitle": {
+  "獲得EXP：": "获得EXP："
+ },
+ "RightContents/Info/Get/Gold/Body/Acquired/TextTitle": {
+  "獲得ゴールド：": "获得金币："
+ },
+ "RightContents/Rewards/Head/HeadEquipment/Text": {
+  "装備　　　  個": "装备　　　  个"
+ },
+ "RightContents/Rewards/Head/HeadItem/Text": {
+  "アイテム": "道具"
+ },
+ "RightContents/Rewards/Head/HeadTime/Text": {
+  "クリアタイム": "通关时间"
+ },
+ "RightContents/Scroll/Equipment/Empty/Text": {
+  "ドロップ無し。": "无掉落。"
+ },
+ "RightContents/Scroll/Item/Empty/Text": {
+  "ドロップ無し。": "无掉落。"
+ },
+ "RightContents/Scroll/Time/TimeData/Box/Empty/Text": {
+  "記録はありません": "没有记录"
+ },
+ "RightContents/Scroll/Time/TimeData/Box/TotalTime/Title/Text_1": {
+  "今回の記録": "本次记录"
+ },
+ "RightContents/TryOut/FCMaxDamage/H3/TextTitle": {
+  "FC最大ダメージ": "FC最大伤害"
+ },
+ "RightContents/TryOut/ManaUseNum/H3/TextTitle": {
+  "マナクリスタル使用回数": "魔力结晶使用次数"
+ },
+ "RightContents/TryOut/OneHitMaxDamage/H3/TextTitle": {
+  "単発最大ダメージ": "单次最大伤害"
+ },
+ "RightContents/TryOut/RecordDamage/H5/TextTitle": {
+  "前回までの最大総ダメージ": "截至上次的最大总伤害"
+ },
+ "RightContents/TryOut/TotalDamage/Head/Text": {
+  "総ダメージ": "总伤害"
+ },
  "RightUI/EffectList/Content/List/Text": {
   "+000枚": "+000张",
   "10フロア": "10层",
@@ -23740,6 +25348,60 @@
  "RoomTemplate/TavernCast/Button/RootUI/Set/Anim/Game/Score/H5_TavernCol/TextTitle": {
   "｛フロア名｝の満足度": "｛楼层名｝的满意度"
  },
+ "RootUI/BonusItem/Group_T/BonusItem01/Frame/Text": {
+  "1日目": "第1天"
+ },
+ "RootUI/BonusItem/Group_T/BonusItem02/Frame/Text": {
+  "2日目": "第2天"
+ },
+ "RootUI/BonusItem/Group_T/BonusItem03/Frame/Text": {
+  "3日目": "第3天"
+ },
+ "RootUI/BonusItem/Group_T/BonusItem04/Frame/Text": {
+  "4日目": "第4天"
+ },
+ "RootUI/BonusItem/Group_T/BonusItem05/Frame/Text": {
+  "5日目": "第5天"
+ },
+ "RootUI/BonusItem/Group_T/BonusItem06/Frame/Text": {
+  "6日目": "第6天"
+ },
+ "RootUI/BonusItem/Group_T/BonusItem07/Frame/Text": {
+  "7日目": "第7天"
+ },
+ "RootUI/BonusItem/Group_T/BonusItem08/Frame/Text": {
+  "8日目": "第8天"
+ },
+ "RootUI/BonusItem/Group_T/BonusItem09/Frame/Text": {
+  "9日目": "第9天"
+ },
+ "RootUI/BonusItem/Group_T/BonusItem10/Frame/Text": {
+  "10日目": "第10天"
+ },
+ "RootUI/BonusItem/Group_U/BonusItem11/Frame/Text": {
+  "4日目": "第4天"
+ },
+ "RootUI/BonusItem/Group_U/BonusItem12/Frame/Text": {
+  "5日目": "第5天"
+ },
+ "RootUI/BonusItem/Group_U/BonusItem13/Frame/Text": {
+  "7日目": "第7天"
+ },
+ "RootUI/BonusItem/Group_U/BonusItem14/Frame/Text": {
+  "9日目": "第9天"
+ },
+ "RootUI/BonusItem/Group_U/BonusItem15/Frame/Text": {
+  "5日目": "第5天"
+ },
+ "RootUI/BonusItem/Group_U/BonusItem16/Frame/Text": {
+  "6日目": "第6天"
+ },
+ "RootUI/BonusItem/Group_U/BonusItem17/Frame/Text": {
+  "7日目": "第7天"
+ },
+ "RootUI/Data/Text": {
+  "開催期間　2026/06/13 15:00 ～ 2026/06/20 05:00": "举办期间　2026/06/13 15:00 ～ 2026/06/20 05:00"
+ },
  "SD/1/SD_Local_08/RootUI/Base/Content/Info/NotPossible/Label/Text": {
   "出撃制限": "出击限制"
  },
@@ -23778,6 +25440,678 @@
  },
  "SD_Local/RootUI/Base/Content/Info/NotPossible/Label/Text": {
   "出撃制限": "出击限制"
+ },
+ "Scene_DisasterQuestTop/ContentsL/ButtonSet/Button_Gacha/RootUI/Parts/Text": {
+  "イベント\nガチャ": "活动\n抽卡"
+ },
+ "Scene_DisasterQuestTop/ContentsL/ButtonSet/Set_Ranking/Info/Text": {
+  "凶化灾厄战 -天使- Chaosをクリアで解放": "通关凶化灾厄战 -天使- Chaos后解锁"
+ },
+ "Scene_DisasterQuestTop/ContentsL/Date/Content/Text": {
+  "開催期間:": "举办期间："
+ },
+ "Scene_DisasterQuestTop/ContentsL/Date/Content/Value": {
+  "{0} ～ {1}まで": "2026/10/29 ～ 2026/11/04 04:59 截止"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Head/ButtonGroup_AllSelect/Button_AllSelect/RootUI/Parts/Text": {
+  "すべて選択": "全选"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Head/FilterSortSet/Button_DisplaySwitching/RootUI/Parts/Text": {
+  "表示切替": "切换显示"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Head/FilterSortSet/Button_Sort/RootUI/Parts/Text": {
+  "ソート": "排序"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Head/FilterSortSet/Button_Sort_On/RootUI/Parts/Text": {
+  "ソート": "排序"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Head/Text": {
+  "設定した内容の装備が選択されます": "将选择符合设定条件的装备"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/List/ScrollerV/DevContent/CellView/Thumbnail_Equipment_174*/Thumbnail_Equipment/Waiting/Button/RootUI/Fixed/Sort/Text": {
+  "攻撃：{0}": "攻击：{0}"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/List/TextNote": {
+  "表示できる装備がありません。": "没有可显示的装备。"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Button_MileageDetail/RootUI/Parts/Text": {
+  "報酬": "奖励"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Accessary/Head/Lv/TextTitle": {
+  "アクセサリ Lv": "饰品 Lv"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Accessary/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/DoNotHave/Text": {
+  "未所持": "未拥有"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Accessary/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/Equipped/Text": {
+  "装着中": "穿戴中"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Accessary/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/Select/Label/Text": {
+  "選択中": "选择中"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Accessary/Next/Thumbnail_ContentAll/RootUI/Fade/Item/Thumbnail_Item_Value/Waiting/Button/RootUI/Fade/State/Label_SkipTime/Text": {
+  "{0}時間": "{0}小时"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Accessary/Next/Thumbnail_ContentAll/RootUI/Fade/Item/Thumbnail_Item_Value/Waiting/Button/RootUI/Fade/State/Layout/Label_SpecialEffect/Pos/Text": {
+  "特効": "特效"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Accessary/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/DoNotHave/Text": {
+  "未所持": "未拥有"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Accessary/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/Equipped/Text": {
+  "装着中": "穿戴中"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Accessary/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/Select/Label/Text": {
+  "選択中": "选择中"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Accessary/NextRewards/Text": {
+  "報酬まで": "距奖励还需"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Armor/Head/Lv/TextTitle": {
+  "防具 Lv": "防具 Lv"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Armor/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/DoNotHave/Text": {
+  "未所持": "未拥有"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Armor/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/Equipped/Text": {
+  "装着中": "穿戴中"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Armor/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/Select/Label/Text": {
+  "選択中": "选择中"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Armor/Next/Thumbnail_ContentAll/RootUI/Fade/Item/Thumbnail_Item_Value/Waiting/Button/RootUI/Fade/State/Label_SkipTime/Text": {
+  "{0}時間": "{0}小时"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Armor/Next/Thumbnail_ContentAll/RootUI/Fade/Item/Thumbnail_Item_Value/Waiting/Button/RootUI/Fade/State/Layout/Label_SpecialEffect/Pos/Text": {
+  "特効": "特效"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Armor/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/DoNotHave/Text": {
+  "未所持": "未拥有"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Armor/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/Equipped/Text": {
+  "装着中": "穿戴中"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Armor/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/Select/Label/Text": {
+  "選択中": "选择中"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Armor/NextRewards/Text": {
+  "報酬まで": "距奖励还需"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Weapon/Head/Lv/TextTitle": {
+  "武器 Lv": "武器 Lv"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Weapon/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/DoNotHave/Text": {
+  "未所持": "未拥有"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Weapon/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/Equipped/Text": {
+  "装着中": "穿戴中"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Weapon/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/Select/Label/Text": {
+  "選択中": "选择中"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Weapon/Next/Thumbnail_ContentAll/RootUI/Fade/Item/Thumbnail_Item_Value/Waiting/Button/RootUI/Fade/State/Label_SkipTime/Text": {
+  "{0}時間": "{0}小时"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Weapon/Next/Thumbnail_ContentAll/RootUI/Fade/Item/Thumbnail_Item_Value/Waiting/Button/RootUI/Fade/State/Layout/Label_SpecialEffect/Pos/Text": {
+  "特効": "特效"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Weapon/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/DoNotHave/Text": {
+  "未所持": "未拥有"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Weapon/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/Equipped/Text": {
+  "装着中": "穿戴中"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Weapon/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/Select/Label/Text": {
+  "選択中": "选择中"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/Gauge/Weapon/NextRewards/Text": {
+  "報酬まで": "距奖励还需"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Left/Mileage/TextTitle": {
+  "マイレージ": "里程"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Right/ButtonGroup/Button_Disassembly/RootUI/Parts/Text": {
+  "分解": "分解"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Right/ButtonGroup/Total/TextTitle": {
+  "分解総数：": "分解总数："
+ },
+ "Scene_EquipmentDisassembly(Clone)/Right/Filter/PullDownEquipmentRank/Button/RootUI/Parts/NameSet/Text": {
+  "ランク{0}以下": "级别{0}以下"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/Category/Accessary/RootUI/Parts/Text": {
+  "アクセサリ": "饰品"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/Category/Armor/RootUI/Parts/Text": {
+  "防具": "防具"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/Category/Weapon/RootUI/Parts/Text": {
+  "武器": "武器"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/ManaType/Impact/RootUI/Parts/Text": {
+  "衝撃": "冲击"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/ManaType/NoMana/RootUI/Parts/Text": {
+  "紋章なし": "无纹章"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/ManaType/Zeal/RootUI/Parts/Text": {
+  "情熱": "热情"
+ },
+ "Scene_EquipmentDisassembly(Clone)/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/UnEnchant/UnEnchant/RootUI/Parts/Text": {
+  "未鑑定": "未鉴定"
+ },
+ "Scene_EquipmentDisassembly/Left/Head/ButtonGroup_AllSelect/Button_AllSelect/RootUI/Parts/Text": {
+  "すべて選択": "全选"
+ },
+ "Scene_EquipmentDisassembly/Left/Head/FilterSortSet/Button_DisplaySwitching/RootUI/Parts/Text": {
+  "表示切替": "切换显示"
+ },
+ "Scene_EquipmentDisassembly/Left/Head/FilterSortSet/Button_Sort/RootUI/Parts/Text": {
+  "ソート": "排序"
+ },
+ "Scene_EquipmentDisassembly/Left/Head/FilterSortSet/Button_Sort_On/RootUI/Parts/Text": {
+  "ソート": "排序"
+ },
+ "Scene_EquipmentDisassembly/Left/Head/Text": {
+  "設定した内容の装備が選択されます": "将选择符合设定条件的装备"
+ },
+ "Scene_EquipmentDisassembly/Left/List/ScrollerV/DevContent/CellView/Thumbnail_Equipment_174*/Thumbnail_Equipment/Waiting/Button/RootUI/Fixed/Sort/Text": {
+  "攻撃：{0}": "攻击：{0}"
+ },
+ "Scene_EquipmentDisassembly/Left/List/TextNote": {
+  "表示できる装備がありません。": "没有可显示的装备。"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Button_MileageDetail/RootUI/Parts/Text": {
+  "報酬": "奖励"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Accessary/Head/Lv/TextTitle": {
+  "アクセサリ Lv": "饰品 Lv"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Accessary/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/DoNotHave/Text": {
+  "未所持": "未拥有"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Accessary/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/Equipped/Text": {
+  "装着中": "穿戴中"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Accessary/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/Select/Label/Text": {
+  "選択中": "选择中"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Accessary/Next/Thumbnail_ContentAll/RootUI/Fade/Item/Thumbnail_Item_Value/Waiting/Button/RootUI/Fade/State/Label_SkipTime/Text": {
+  "{0}時間": "{0}小时"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Accessary/Next/Thumbnail_ContentAll/RootUI/Fade/Item/Thumbnail_Item_Value/Waiting/Button/RootUI/Fade/State/Layout/Label_SpecialEffect/Pos/Text": {
+  "特効": "特效"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Accessary/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/DoNotHave/Text": {
+  "未所持": "未拥有"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Accessary/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/Equipped/Text": {
+  "装着中": "穿戴中"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Accessary/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/Select/Label/Text": {
+  "選択中": "选择中"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Accessary/NextRewards/Text": {
+  "報酬まで": "距奖励还需"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Armor/Head/Lv/TextTitle": {
+  "防具 Lv": "防具 Lv"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Armor/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/DoNotHave/Text": {
+  "未所持": "未拥有"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Armor/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/Equipped/Text": {
+  "装着中": "穿戴中"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Armor/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/Select/Label/Text": {
+  "選択中": "选择中"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Armor/Next/Thumbnail_ContentAll/RootUI/Fade/Item/Thumbnail_Item_Value/Waiting/Button/RootUI/Fade/State/Label_SkipTime/Text": {
+  "{0}時間": "{0}小时"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Armor/Next/Thumbnail_ContentAll/RootUI/Fade/Item/Thumbnail_Item_Value/Waiting/Button/RootUI/Fade/State/Layout/Label_SpecialEffect/Pos/Text": {
+  "特効": "特效"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Armor/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/DoNotHave/Text": {
+  "未所持": "未拥有"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Armor/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/Equipped/Text": {
+  "装着中": "穿戴中"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Armor/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/Select/Label/Text": {
+  "選択中": "选择中"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Armor/NextRewards/Text": {
+  "報酬まで": "距奖励还需"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Weapon/Head/Lv/TextTitle": {
+  "武器 Lv": "武器 Lv"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Weapon/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/DoNotHave/Text": {
+  "未所持": "未拥有"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Weapon/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/Equipped/Text": {
+  "装着中": "穿戴中"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Weapon/Next/Thumbnail_ContentAll/RootUI/Fade/COS/Thumbnail_Chara_COS/Waiting/Button/RootUI/Fade/State/Select/Label/Text": {
+  "選択中": "选择中"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Weapon/Next/Thumbnail_ContentAll/RootUI/Fade/Item/Thumbnail_Item_Value/Waiting/Button/RootUI/Fade/State/Label_SkipTime/Text": {
+  "{0}時間": "{0}小时"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Weapon/Next/Thumbnail_ContentAll/RootUI/Fade/Item/Thumbnail_Item_Value/Waiting/Button/RootUI/Fade/State/Layout/Label_SpecialEffect/Pos/Text": {
+  "特効": "特效"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Weapon/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/DoNotHave/Text": {
+  "未所持": "未拥有"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Weapon/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/Equipped/Text": {
+  "装着中": "穿戴中"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Weapon/Next/Thumbnail_ContentAll/RootUI/Fade/WeaponSkin/Thumbnail_WeaponSkin/Waiting/Button/RootUI/Fade/State/Select/Label/Text": {
+  "選択中": "选择中"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/Gauge/Weapon/NextRewards/Text": {
+  "報酬まで": "距奖励还需"
+ },
+ "Scene_EquipmentDisassembly/Left/Mileage/TextTitle": {
+  "マイレージ": "里程"
+ },
+ "Scene_EquipmentDisassembly/Right/ButtonGroup/Button_Disassembly/RootUI/Parts/Text": {
+  "分解": "分解"
+ },
+ "Scene_EquipmentDisassembly/Right/ButtonGroup/Total/TextTitle": {
+  "分解総数：": "分解总数："
+ },
+ "Scene_EquipmentDisassembly/Right/Filter/PullDownEquipmentRank/Button/RootUI/Parts/NameSet/Text": {
+  "ランク{0}以下": "级别{0}以下"
+ },
+ "Scene_EquipmentDisassembly/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/Category/Accessary/RootUI/Parts/Text": {
+  "アクセサリ": "饰品"
+ },
+ "Scene_EquipmentDisassembly/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/Category/Armor/RootUI/Parts/Text": {
+  "防具": "防具"
+ },
+ "Scene_EquipmentDisassembly/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/Category/Weapon/RootUI/Parts/Text": {
+  "武器": "武器"
+ },
+ "Scene_EquipmentDisassembly/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/ManaType/Impact/RootUI/Parts/Text": {
+  "衝撃": "冲击"
+ },
+ "Scene_EquipmentDisassembly/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/ManaType/NoMana/RootUI/Parts/Text": {
+  "紋章なし": "无纹章"
+ },
+ "Scene_EquipmentDisassembly/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/ManaType/Zeal/RootUI/Parts/Text": {
+  "情熱": "热情"
+ },
+ "Scene_EquipmentDisassembly/Right/Filter/SimpleScroller/ScrollView/Viewport/Content/UnEnchant/UnEnchant/RootUI/Parts/Text": {
+  "未鑑定": "未鉴定"
+ },
+ "Scene_EquipmentList(Clone)/Left/Default/ButtonSet/Button_Disassembly/RootUI/Parts/Text": {
+  "分解": "分解"
+ },
+ "Scene_EquipmentList(Clone)/Left/Default/ButtonSet/Button_Equipped/RootUI/Parts/Text": {
+  "装備中キャラ": "已装备的角色"
+ },
+ "Scene_EquipmentList(Clone)/Left/Default/Enchant/List_Enchant_S/ButtonEnchant/RootUI/Parts/Text": {
+  "鑑定": "鉴定"
+ },
+ "Scene_EquipmentList(Clone)/Left/Default/Enchant/List_Enchant_S/Rarity/UnEnchant/Text": {
+  "未鑑定": "未鉴定"
+ },
+ "Scene_EquipmentList(Clone)/Left/Default/Info/Status/ManaType/SpriteManaType_M/TextLabel": {
+  "情熱": "热情"
+ },
+ "Scene_EquipmentList(Clone)/Left/Default/Info/Status/Parameter/H5/TextTitle": {
+  "会心ダメージ": "暴击伤害"
+ },
+ "Scene_EquipmentList(Clone)/Left/None/Text": {
+  "選択されていません": "未选择"
+ },
+ "Scene_EquipmentList(Clone)/Right/Anim/Head/Button_BulkDisassembly/RootUI/Parts/Text": {
+  "一括分解へ": "批次分解"
+ },
+ "Scene_EquipmentList(Clone)/Right/Anim/Head/Button_BulkLock/RootUI/Parts/Text": {
+  "一括ロック": "批次锁定"
+ },
+ "Scene_EquipmentList(Clone)/Right/Anim/Head/Button_BulkLockFinish/RootUI/Parts/Text_Positive26": {
+  "ロック完了": "结束锁定"
+ },
+ "Scene_EquipmentList(Clone)/Right/Anim/Head/FilterSortSet/Button_DisplaySwitching/RootUI/Parts/Text": {
+  "表示切替": "显示切换"
+ },
+ "Scene_EquipmentList(Clone)/Right/Anim/Head/FilterSortSet/Button_Sort/RootUI/Parts/Text": {
+  "ソート": "排序"
+ },
+ "Scene_EquipmentList(Clone)/Right/Anim/List/ScrollerV/DevContent/CellView/Thumbnail_Equipment_174*/Thumbnail_Equipment/Waiting/Button/RootUI/Fixed/Sort/Text": {
+  "攻撃：{0}": "攻击：{0}"
+ },
+ "Scene_EquipmentList(Clone)/Right/TabH_Three/Tab1/Selected_Tab/Text": {
+  "武器": "武器"
+ },
+ "Scene_EquipmentList(Clone)/Right/TabH_Three/Tab2/Selected_Tab/Text": {
+  "防具": "防具"
+ },
+ "Scene_EquipmentList(Clone)/Right/TabH_Three/Tab3/Selected_Tab/Text": {
+  "アクセサリ": "饰品"
+ },
+ "Scene_EquipmentList/Left/Default/ButtonSet/Button_Disassembly/RootUI/Parts/Text": {
+  "分解": "分解"
+ },
+ "Scene_EquipmentList/Left/Default/ButtonSet/Button_Equipped/RootUI/Parts/Text": {
+  "装備中キャラ": "已装备的角色"
+ },
+ "Scene_EquipmentList/Left/Default/Enchant/List_Enchant_S/ButtonEnchant/RootUI/Parts/Text": {
+  "鑑定": "鉴定"
+ },
+ "Scene_EquipmentList/Left/Default/Enchant/List_Enchant_S/Rarity/UnEnchant/Text": {
+  "未鑑定": "未鉴定"
+ },
+ "Scene_EquipmentList/Left/Default/Info/Status/ManaType/SpriteManaType_M/TextLabel": {
+  "情熱": "热情"
+ },
+ "Scene_EquipmentList/Left/Default/Info/Status/Parameter/H5/TextTitle": {
+  "会心ダメージ": "暴击伤害"
+ },
+ "Scene_EquipmentList/Left/None/Text": {
+  "選択されていません": "未选择"
+ },
+ "Scene_EquipmentList/Right/Anim/Head/Button_BulkDisassembly/RootUI/Parts/Text": {
+  "一括分解へ": "批次分解"
+ },
+ "Scene_EquipmentList/Right/Anim/Head/Button_BulkLock/RootUI/Parts/Text": {
+  "一括ロック": "批次锁定"
+ },
+ "Scene_EquipmentList/Right/Anim/Head/Button_BulkLockFinish/RootUI/Parts/Text_Positive26": {
+  "ロック完了": "结束锁定"
+ },
+ "Scene_EquipmentList/Right/Anim/Head/FilterSortSet/Button_DisplaySwitching/RootUI/Parts/Text": {
+  "表示切替": "显示切换"
+ },
+ "Scene_EquipmentList/Right/Anim/Head/FilterSortSet/Button_Sort/RootUI/Parts/Text": {
+  "ソート": "排序"
+ },
+ "Scene_EquipmentList/Right/Anim/List/ScrollerV/DevContent/CellView/Thumbnail_Equipment_174*/Thumbnail_Equipment/Waiting/Button/RootUI/Fixed/Sort/Text": {
+  "攻撃：{0}": "攻击：{0}"
+ },
+ "Scene_EquipmentList/Right/TabH_Three/Tab1/Selected_Tab/Text": {
+  "武器": "武器"
+ },
+ "Scene_EquipmentList/Right/TabH_Three/Tab2/Selected_Tab/Text": {
+  "防具": "防具"
+ },
+ "Scene_EquipmentList/Right/TabH_Three/Tab3/Selected_Tab/Text": {
+  "アクセサリ": "饰品"
+ },
+ "Scene_InteractionDetail/Main/ButtonSet/Button_Change/RootUI/Parts/Text": {
+  "おしごと用<br>コスチューム": "工作<br>服装",
+  "通常用<br>コスチューム": "常规<br>服装"
+ },
+ "Scene_InteractionDetail/Main/ButtonSet/Button_CharaDetail/RootUI/Parts/Active/Text": {
+  "キャラ詳細": "角色资讯"
+ },
+ "Scene_InteractionDetail/Main/ButtonSet/Button_Mastery/RootUI/Parts/Active/Box/TextTitle2": {
+  "所持": "持有"
+ },
+ "Scene_InteractionDetail/Main/ButtonSet/Button_Mastery/RootUI/Parts/Active/Text": {
+  "能力強化": "能力强化"
+ },
+ "Scene_InteractionDetail/Main/ButtonSet/Button_Mastery/RootUI/Parts/Active/TextTitle1": {
+  "絆Pt": "好感点数"
+ },
+ "Scene_InteractionDetail/Main/ButtonSet/Button_Skin/RootUI/Parts/Text": {
+  "コスチューム": "服装"
+ },
+ "Scene_InteractionDetail/Main/RBottom/Bottom/Set_Profile/Button_Version/RootUI/Parts/Text": {
+  "別バージョン": "其他版本"
+ },
+ "Scene_InteractionDetail/Main/RBottom/Bottom/Set_Top/Button_Bond_Present/RootUI/Parts/Text": {
+  "贈る": "赠送"
+ },
+ "Scene_InteractionDetail/Main/RBottom/Bottom/Set_Top/Button_Bonus/RootUI/Parts/Text": {
+  "ボーナス": "加成"
+ },
+ "Scene_InteractionDetail/Main/RBottom/Gauge_Lv/Frame/Text": {
+  "絆Lv": "好感度Lv"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Anim/ListRoot/MultiScrollerV/Container/CellView1(Clone)/ListSet_Profile/List_Title/ListTitle/RootUI/TextTitle": {
+  "ボイス": "语音",
+  "演出": "演出"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Anim/ListRoot/MultiScrollerV/Container/CellView1/ListSet_Profile/List_Title/ListTitle/RootUI/TextTitle": {
+  "ボイス": "语音",
+  "演出": "演出"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Anim/ListRoot/MultiScrollerV/Container/CellView2(Clone)/ListSet_Profile/List_Episode/RootUI/TextTitle": {
+  "スタッフ登録演出": "员工登记演出",
+  "獲得演出": "获得演出"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Anim/ListRoot/MultiScrollerV/Container/CellView2/ListSet_Profile/List_Episode/RootUI/TextTitle": {
+  "スタッフ登録演出": "员工登记演出",
+  "獲得演出": "获得演出"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Anim/Profile/Profile_Normal/List_1/List_ParamSimple_1/H5/TextTitle": {
+  "誕生日": "生日"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Anim/Profile/Profile_Normal/List_1/List_ParamSimple_2/H5/TextTitle": {
+  "所属国": "所属阵营"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Anim/Profile/Profile_Normal/List_1/List_ParamSimple_3/H5/TextTitle": {
+  "好きなもの": "喜欢的东西"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Anim/Profile/Profile_Normal/List_1/List_ParamSimple_4/H5/TextTitle": {
+  "嫌いなもの": "讨厌的东西"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Info/Box/Anim/ListRoot/MultiScrollerV/Container/CellView1(Clone)/ListSet_Profile/List_Title/ListTitle/RootUI/TextTitle": {
+  "ボイス": "语音",
+  "演出": "演出"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Info/Box/Anim/ListRoot/MultiScrollerV/Container/CellView1/ListSet_Profile/List_Title/ListTitle/RootUI/TextTitle": {
+  "ボイス": "语音",
+  "演出": "演出"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Info/Box/Anim/ListRoot/MultiScrollerV/Container/CellView2(Clone)/ListSet_Profile/List_Episode/RootUI/TextTitle": {
+  "スタッフ登録演出": "员工登记演出",
+  "獲得演出": "获得演出"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Info/Box/Anim/ListRoot/MultiScrollerV/Container/CellView2/ListSet_Profile/List_Episode/RootUI/TextTitle": {
+  "スタッフ登録演出": "员工登记演出",
+  "獲得演出": "获得演出"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Info/Box/Anim/Profile/Profile_Normal/List_1/List_ParamSimple_1/H5/TextTitle": {
+  "誕生日": "生日"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Info/Box/Anim/Profile/Profile_Normal/List_1/List_ParamSimple_2/H5/TextTitle": {
+  "所属国": "所属阵营"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Info/Box/Anim/Profile/Profile_Normal/List_1/List_ParamSimple_3/H5/TextTitle": {
+  "好きなもの": "喜欢的东西"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Info/Box/Anim/Profile/Profile_Normal/List_1/List_ParamSimple_4/H5/TextTitle": {
+  "嫌いなもの": "讨厌的东西"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Info/TabH_Two/Tab1/Button_Tab/RootUI/Parts/Text": {
+  "プロフィール": "角色简介"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Info/TabH_Two/Tab1/Selected_Tab/Text": {
+  "プロフィール": "角色简介"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Info/TabH_Two/Tab2/Button_Tab/RootUI/Parts/Text": {
+  "その他": "其他"
+ },
+ "Scene_InteractionDetail/Main/RTop/Profile/Mode_Profile/Info/TabH_Two/Tab2/Selected_Tab/Text": {
+  "その他": "其他"
+ },
+ "Scene_InteractionDetail/Pager/Info/PagerAnim/InfoButtonSet/Button_Profile/Tag (1)/Text": {
+  "プロフィール": "角色简介"
+ },
+ "Scene_InteractionTop/List_Character_Interaction/AmountExp/TextTitle": {
+  "所持数": "拥有数"
+ },
+ "Scene_InteractionTop/List_Character_Interaction/ButtonSet/FilterSortSet/Button_DisplaySwitching/RootUI/Parts/Text": {
+  "表示切替": "显示切换"
+ },
+ "Scene_InteractionTop/List_Character_Interaction/ButtonSet/FilterSortSet/Button_Sort/RootUI/Parts/Text": {
+  "Lv": "等级",
+  "レアリティ": "稀有度",
+  "入手": "获得时间",
+  "名前": "姓名",
+  "絆Lv": "好感度等级"
+ },
+ "Scene_InteractionTop/List_Character_Interaction/List/ScrollerBase/Container/CellView(Clone)/Thumbnail_Chara_Interaction*/Waiting/Button/RootUI/Fade/State/Cover/Text": {
+  "未所持": "未拥有"
+ },
+ "Scene_InteractionTop/List_Character_Interaction/List/ScrollerBase/Container/CellView(Clone)/Thumbnail_Chara_Interaction*/Waiting/Button/RootUI/Fixed/Sort/Text": {
+  "凍結耐性: {0}": "冰冻抗性: {0}",
+  "喪失耐性: {0}": "丧失抗性: {0}",
+  "戦力: {0}": "战斗力: {0}",
+  "攻撃力: {0}": "攻击力: {0}",
+  "炎上耐性: {0}": "燃烧抗性: {0}",
+  "石化耐性: {0}": "石化抗性: {0}",
+  "絆Lv: {0}": "好感度Lv: {0}",
+  "防御力: {0}": "防御力: {0}",
+  "魅了耐性: {0}": "魅惑抗性: {0}",
+  "麻痺耐性: {0}": "麻痺抗性: {0}"
+ },
+ "Scene_InteractionTop/List_Character_Interaction/List/ScrollerBase/Container/CellView/Thumbnail_Chara_Interaction*/Waiting/Button/RootUI/Fade/State/Cover/Text": {
+  "未所持": "未拥有"
+ },
+ "Scene_InteractionTop/List_Character_Interaction/List/ScrollerBase/Container/CellView/Thumbnail_Chara_Interaction*/Waiting/Button/RootUI/Fixed/Sort/Text": {
+  "凍結耐性: {0}": "冰冻抗性: {0}",
+  "喪失耐性: {0}": "丧失抗性: {0}",
+  "戦力: {0}": "战斗力: {0}",
+  "攻撃力: {0}": "攻击力: {0}",
+  "炎上耐性: {0}": "燃烧抗性: {0}",
+  "石化耐性: {0}": "石化抗性: {0}",
+  "絆Lv: {0}": "好感度Lv: {0}",
+  "防御力: {0}": "防御力: {0}",
+  "魅了耐性: {0}": "魅惑抗性: {0}",
+  "麻痺耐性: {0}": "麻痺抗性: {0}"
+ },
+ "Scene_NetherResearch/Anim/Tree/Anim/Icon/*/Button/RootUI/Select/Label/Text": {
+  "選択中": "选择中"
+ },
+ "Scene_NetherResearch/RightUI/EffectList/Content/List/H5/TextTitle": {
+  "アイテム預かり": "道具寄存",
+  "アビスコードリロール回数": "深渊代码重置次数",
+  "アビスコード所持上限": "深渊代码持有上限",
+  "チェックポイントフロア数": "检查点层数",
+  "ドロップ率": "掉落率",
+  "研究ポイント獲得率": "研究点获得率",
+  "開始時の所持アビスコイン": "初始持有深渊币"
+ },
+ "Scene_NetherResearch/RightUI/EffectList/Content/List/Text": {
+  "+{0}枚": "+{0}枚",
+  "{0}フロア": "{0}层",
+  "{0}個": "{0}个",
+  "{0}回": "{0}次"
+ },
+ "Scene_NetherResearch/RightUI/EffectList/H3/TextTitle": {
+  "深淵限定の特殊効果一覧": "深渊限定特殊效果一览"
+ },
+ "Scene_NetherResearch/RightUI/NetherRresearch/Box/H3/TextTitle": {
+  "選択中の研究詳細": "所选研究详情"
+ },
+ "Scene_NetherResearch/RightUI/NetherRresearch/Box/Layout/TextTitle": {
+  "研究効果：アビスコードリロール回数+{0}": "研究效果：深渊代码重置次数+{0}",
+  "研究効果：アビスコード所持上限増加": "研究效果：深渊代码持有上限增加",
+  "研究効果：チェックポイント解放({0}F)": "研究效果：解锁检查点({0}F)",
+  "研究効果：ドロップ率上昇": "研究效果：掉落率提升",
+  "研究効果：初期アビスコイン増加": "研究效果：初始深渊币增加",
+  "研究効果：深淵前輸送機能解放": "研究效果：解锁深渊前运输功能",
+  "研究効果：研究ポイント倍率上昇": "研究效果：研究点倍率提升"
+ },
+ "Scene_NetherResearch/RightUI/NetherRresearch/Button_NetherRresearch/RootUI/Parts/Text": {
+  "研究する": "研究"
+ },
+ "Scene_NetherTop/Button_GateStart/Button_Start/RootUI/Parts/Label_Ticket/Layout/Text": {
+  "消費": "消耗"
+ },
+ "Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set0/EventBanner (0)/Button/ListEmpty/Text": {
+  "{0}まで受付中": "{0}前受理中"
+ },
+ "Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set0/EventBanner (1)/Button/ListEmpty/Text": {
+  "{0}まで": "2026/11/02 04:59截止"
+ },
+ "Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set0/EventBanner (1)/limitTime/Value": {
+  "イベントは終了しました": "活动已结束"
+ },
+ "Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set1/EventBanner (0)/limitTime/Value": {
+  "{0}まで受付中": "{0}前受理中"
+ },
+ "Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set1/EventBanner (1)/Button/ListEmpty/Text": {
+  "{0}まで": "2026/11/02 04:59截止"
+ },
+ "Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set1/EventBanner (1)/limitTime/Value": {
+  "{0}まで受付中": "{0}前受理中",
+  "イベントは終了しました": "活动已结束"
+ },
+ "Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set2/EventBanner (0)/limitTime/Value": {
+  "{0}まで受付中": "{0}前受理中"
+ },
+ "Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set2/EventBanner (1)/Button/ListEmpty/Text": {
+  "{0}まで": "2026/11/02 04:59截止"
+ },
+ "Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set2/EventBanner (1)/limitTime/Value": {
+  "イベントは終了しました": "活动已结束"
+ },
+ "Scene_ShopExchange/Box/Anim/HeadAnim/Tips/TextData": {
+  "{0}まで受付中": "{0}前受理中"
+ },
+ "Scene_ShopPay/Box/Container/Contents_AllArea/AllAnim/ScrollerV/Container/CellView/List_Shop (1)/Button_Price/RootUI/Parts/DMM/Text": {
+  "ポイント": "点数"
+ },
+ "Scene_ShopPay/Box/Container/Contents_AllArea/AllAnim/ScrollerV/Container/CellView/List_Shop (1)/Button_Price/RootUI/ShopTimer/Text": {
+  "あと{0}日{1}時間{2}分": "剩余3天8小时29分"
+ },
+ "Scene_ShopPay/Box/Container/Contents_AllArea/AllAnim/ScrollerV/Container/CellView/List_Shop (2)/Button_Price/RootUI/Parts/DMM/Text": {
+  "ポイント": "点数"
+ },
+ "Scene_ShopPay/Box/Container/Contents_AllArea/AllAnim/ScrollerV/Container/CellView/List_Shop (2)/Button_Price/RootUI/ShopTimer/Text": {
+  "あと{0}日{1}時間{2}分": "剩余1天15小时29分"
+ },
+ "Scene_ShopPay/Box/Container/Contents_AllArea/AllAnim/ScrollerV/Container/CellView/List_Shop/Button_Price/RootUI/Parts/DMM/Text": {
+  "ポイント": "点数"
+ },
+ "Scene_ShopPay/Box/Container/Contents_AllArea/AllAnim/ScrollerV/Container/CellView/List_Shop/Button_Price/RootUI/ShopTimer/Text": {
+  "あと{0}日{1}時間{2}分": "剩余3天8小时29分"
+ },
+ "Scene_ShopPay/Box/Container/Contents_RecommendPack/List/ScrollerV/Container/CellView/List_RecommendPack/Button_Price/RootUI/ShopTimer/Text": {
+  "あと{0}日{1}時間{2}分": "剩余1天14小时49分",
+  "あと{0}時間{1}分": "剩余23小时41分"
+ },
+ "Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop (1)/Button_Price/RootUI/Box/PurchaseCount/TextTitle": {
+  "購入回数": "购买次数"
+ },
+ "Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop (1)/Button_Price/RootUI/Parts/DMM/Text": {
+  "ポイント": "点数"
+ },
+ "Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop (1)/Button_Price/RootUI/ShopTimer/Text": {
+  "あと{0}日{1}時間{2}分": "剩余3天8小时30分"
+ },
+ "Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop (2)/Button_Price/RootUI/Box/PurchaseCount/TextTitle": {
+  "購入回数": "购买次数"
+ },
+ "Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop (2)/Button_Price/RootUI/Parts/DMM/Text": {
+  "ポイント": "点数"
+ },
+ "Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop (2)/Button_Price/RootUI/ShopTimer/Text": {
+  "あと{0}日{1}時間{2}分": "剩余3天8小时30分"
+ },
+ "Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop/Button_Price/RootUI/Box/PurchaseCount/TextTitle": {
+  "購入回数": "购买次数"
+ },
+ "Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop/Button_Price/RootUI/Parts/DMM/Text": {
+  "ポイント": "点数"
+ },
+ "Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop/Button_Price/RootUI/ShopTimer/Text": {
+  "あと{0}日{1}時間{2}分": "剩余3天8小时30分"
+ },
+ "Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/SubTabH_Five/SubTab4/Button_Tab/RootUI/Parts/Text": {
+  "バック": "后排"
+ },
+ "Scene_ShopPay/Box/Container/Contents_SubScriptionArea/AllAnim/ScrollerV/Container/CellView/List_Shop/Button_Price/RootUI/Box/PurchaseCount/TextNoCount": {
+  "制限なし": "无限制"
  },
  "Selected_Tab/Text": {
   "文言": "文案"
@@ -24730,6 +27064,33 @@
  "ToMultiPickupDetail/WishList/Button_WishList/RootUI/Parts/Text": {
   "ピックアップ設定": "精选设定"
  },
+ "Top/ContentsR/Content/Anim/List/Iinformation/Text_1": {
+  "※全ユーザー報酬は1時間毎に獲得数を更新します。\r\n※全ユーザー報酬はイベント終了後に配布します。": "※全体用户报酬每小时更新一次获得数。\r\n※全体用户报酬将于活动结束后发放。"
+ },
+ "Top/ContentsR/Content/Anim/List/Iinformation/Text_2": {
+  "イベントアイテムを1個以上獲得している方が対象となります。": "获得1个以上活动道具者将列入对象。"
+ },
+ "Top/ContentsR/Content/Anim/List/ScrollerV/Container/CellView(Clone)/List_Count/Count/Title/Text_1": {
+  "獲得数": "获得数"
+ },
+ "Top/ContentsR/Content/Anim/List/TotalCount/Box/Content/Text": {
+  "個": "个"
+ },
+ "Top/ContentsR/Content/Anim/List/TotalCount/Box/TextTitle": {
+  "総獲得数": "总获得数"
+ },
+ "Top/ContentsR/Content/TabH_Two/Tab1/Button_Tab/RootUI/Parts/Text": {
+  "全ユーザー": "全体用户"
+ },
+ "Top/ContentsR/Content/TabH_Two/Tab1/Selected_Tab/Text": {
+  "全ユーザー": "全体用户"
+ },
+ "Top/ContentsR/Content/TabH_Two/Tab2/Button_Tab/RootUI/Parts/Text": {
+  "個人": "个人"
+ },
+ "Top/ContentsR/Content/TabH_Two/Tab2/Selected_Tab/Text": {
+  "個人": "个人"
+ },
  "TryOut/FCMaxDamage/H3/TextTitle": {
   "FC最大ダメージ": "FC最大伤害"
  },
@@ -24804,6 +27165,21 @@
  },
  "TypeF/EventSet/Text_EventName": {
   "イベント名": "活动名"
+ },
+ "UI/L/StageName/Base/TextTitle": {
+  "現在:": "当前："
+ },
+ "UI/R/ButtonSet/Button_AbyssCode/RootUI/Parts/Text": {
+  "アビスコード": "深渊代码"
+ },
+ "UI/R/ButtonSet/Button_ConfirmParty/RootUI/Parts/Text": {
+  "パーティ状況": "队伍状况"
+ },
+ "UI/R/ButtonSet/Button_Reset/RootUI/Parts/Text": {
+  "前往現在地": "前往当前位置"
+ },
+ "UI/R/ButtonSet/Button_Rewards/RootUI/Parts/Text": {
+  "獲得アイテム": "获得道具"
  },
  "UnitList/Filter/BaseSkill/RootUI/Parts/Text": {
   "基地スキル": "基地技能"
@@ -25163,6 +27539,7 @@
   "クリア報酬": "通关奖励",
   "クリア済のメインストーリーの厄災に応じて、攻略訓練クエストの進行が更新されました。\n更新に応じて、初回クリア報酬を獲得します。": "根据已通关主线剧情的灾厄，攻略训练关卡的进度已更新。",
   "クリスタルハント": "水晶狩猎",
+  "ケェスト": "任务",
   "ゲージ{0}以上で獲得": "槽值{0}以上可获得",
   "コスチューム": "服装",
   "コスチュームのストーリーが見れるようになります。": "即可观看服装的剧情。",
@@ -25321,6 +27698,7 @@
   "ロックする装備を選択してください": "请选择要锁定的装备",
   "ローブ": "长袍",
   "ワンタイムコードをコピーしました。": "已复制一次性代码。",
+  "ワールドドロップ": "世界掉落",
   "・Lv30以上のキャラクター10体<br>・施設「シンクロ研究」のアップグレード<br>を行うことで解放可能": "・30级以上的角色10名<br>・升级设施「同步研究」<br>后即可解锁",
   "・キャラクターLv30を10体揃える<br>・施設の研究所のレベルシンクロの解放を行う": "・集齐10名角色Lv30<br>・在设施画面解锁研究所的等级同步",
   "・娼館の営業方針を決めてお客様の満足度を高め、ゴールドやキャラのアビリティを強化するアイテムと<br><indent=2%>交換できるソウルチップを稼ぎましょう。</indent> <br>・満足度は配置したキャラクターの絆Lvと、選ばれた営業方針を表す営業カードによって決まります。 <br>・営業カードは「食事」「ドリンク」「接客」の3種類に分かれていて対象となるキャラクターが異なります。 <br>・キャラクターが種類の異なる営業カードの影響を受けるとコンボが発生し、さらに多くの満足度を <br><indent=2%>稼ぐことが出来ます。</indent> <br>・営業カードをうまく選んでコンボを発生させ、お客様の満足度を高めましょう。 <br>・配置された女の子から提案を受けることがあります。うまく提案を利用してゲームを有利に運びましょう。": "・决定娼馆的经营方针来提高客人的满足度，赚取可用于交换金币和强化角色能力的道具的<br><indent=2%>灵魂筹码吧。</indent> <br>・满足度由所配置角色的羁绊Lv和代表经营方针的营业卡决定。 <br>・营业卡分为「餐食」「饮品」「接客」3种，对应角色各不相同。 <br>・角色受到不同种类营业卡的影响时会触发连击，可以获得更多满足度。 <br>・巧妙选择营业卡触发连击，提高客人的满足度吧。 <br>・配置的女孩子有时会提出提案。善用提案让游戏向有利的方向发展吧。",
@@ -25365,9 +27743,11 @@
   "使用期限が過ぎたアイテムは使用できなくなります。": "过期的道具将无法使用。",
   "依頼イベント": "委托活动",
   "依頼書": "委托书",
+  "個人": "个人",
   "入れ替える探索隊を選択してください。": "请选择要更换的探索队。",
   "入手順": "获取顺序",
   "全てのチャレンジを達成しました！": "已达成全部挑战！",
+  "全ユーザー": "全体用户",
   "全部引く": "全部招募",
   "再営業": "再次营业",
   "再挑戦": "重新挑战",
@@ -25614,6 +27994,7 @@
   "獲得アビスコイン：": "获得深渊币：",
   "獲得ガチャポイント": "获得抽卡点数",
   "獲得ナゾの鍵：": "获得谜之钥匙：",
+  "獲得数": "获得数",
   "獲得日時": "获得时间",
   "獲得演出": "获得演出",
   "現在": "当前",
@@ -25672,6 +28053,7 @@
   "緊張した〜": "好紧张～",
   "総合戦力": "总战力",
   "総合戦力：": "总战力：",
+  "総獲得数": "总获得数",
   "編成": "编队",
   "編成{0}": "编队{0}",
   "編成がまだ完了していません。\nこのまま移動すると現在の編成は保存されません。": "编队尚未完成。",
