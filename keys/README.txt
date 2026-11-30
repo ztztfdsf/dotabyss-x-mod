@@ -1,4 +1,4 @@
-dotabyss mod 签名钥 v2（就地说明，本文件不入库）
+dotabyss mod 签名钥 v2（本项目已归档，本目录已随仓库公开）
 ================================================
 
 keystore : modkey-v2.jks   (PKCS12, 2652 B)
@@ -23,4 +23,5 @@ keystore 万一损坏，用同目录的 PEM 重建：
   openssl pkcs12 -export -inkey abyssmod-v2-key.pem -in abyssmod-v2-certchain.pem \
       -name abyssmod -out modkey-v2-rebuilt.jks -passout pass:dotabyss
 
-禁止：把本目录任何文件提交进仓库、放进 APK、发到公开渠道。
+归档说明：项目停止维护，密钥随仓库公开，供任何人延续本线或迁移自己的构建使用。
+原「不入库」约束自归档 commit 起解除。
