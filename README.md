@@ -2,18 +2,13 @@
 
 > ## 🛑 本仓库已停止维护
 >
-> **汉化请移步官方维护线：<https://release.ntr.best/mod>**
+> **汉化请移步作者 anosu/Jits维护线：<https://release.ntr.best/mod>**
 >
 > 本仓库是上游汉化短暂停更期间的自建延续线。上游已恢复更新（同一位作者），本线随之终止，不再更新版本、不再受理 issue。
 > 下方全部内容仅作**技术存档**保留（移植流程、翻译数据格式、踩坑记录），不构成任何持续维护承诺。
 
 ---
 
-ドットアビスX for Android（Dot Abyss X / DMM GAMES）的民间简体中文整合 mod 仓库，非官方、与 EXNOA / FANZAGAMES / DMM 无关。
-
-> ⚠️ 使用第三方客户端登录线上服务存在账号风险，请自行评估。游戏本体请在 [DMM GAMES](https://games.dmm.com/) 正版渠道下载。
-
-**历史原发布处（1.14.4 时代，作者 anosu/Jitsu）**：<https://github.com/anosu/DMM-Mod/releases/tag/mod-dotabyss-v30> · 镜像站条目 <https://release.ntr.best/>（该线已停更）
 
 ## 这是什么
 
