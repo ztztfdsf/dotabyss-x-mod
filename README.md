@@ -1,8 +1,19 @@
-# dotabyss-x-mod
+# dotabyss-x-mod（已归档）
+
+> ## 🛑 本仓库已停止维护
+>
+> **汉化请移步官方维护线：<https://release.ntr.best/mod>**
+>
+> 本仓库是 2025 年底上游汉化停更期间的自建延续线。上游已恢复维护，本线随之终止，不再更新版本、不再受理 issue。
+> 下方全部内容仅作**技术存档**保留（移植流程、翻译数据格式、签名物料、踩坑记录），不构成任何持续维护承诺。
+>
+> 存档里保留了签名密钥（`keys/`），以便任何人需要时能独立延续这条线或迁移自己的构建。
+
+---
 
 ドットアビスX for Android（Dot Abyss X / DMM GAMES）的民间简体中文整合 mod 仓库，非官方、与 EXNOA / FANZAGAMES / DMM 无关。
 
-> ⚠️ 本仓库仅为技术存档与版本延续。使用第三方客户端登录线上服务存在账号风险，请自行评估。游戏本体请在 [DMM GAMES](https://games.dmm.com/) 正版渠道下载。
+> ⚠️ 使用第三方客户端登录线上服务存在账号风险，请自行评估。游戏本体请在 [DMM GAMES](https://games.dmm.com/) 正版渠道下载。
 
 **历史原发布处（1.14.4 时代，作者 anosu/Jitsu）**：<https://github.com/anosu/DMM-Mod/releases/tag/mod-dotabyss-v30> · 镜像站条目 <https://release.ntr.best/>（该线已停更）
 
@@ -98,7 +109,8 @@ dotnet run --project tests/UIDumpMod.SelfTest           → 35 passed, 0 failed
 |---|---|---|
 | 1.16.1 · mod v20 | 官方 1.16.1 (versionCode 34) |基线升 1.16.1（vc34，官方纯数值平衡 patch：连锁技攻击加成翻倍 30 行 + 纹章冲击初始层数 20 行，零新增可译内容）；dex/resources.arsc 逐字节未变，全部手术直接继承；interop 198 个复用（绑定面 diff 21/21 无消失）；译文烤入 7,994 路径 / 13,570 条（含 Scene_ 前缀系统性修复 1,194 条运行时路径副本 + 道具页/等级同步页边角修复 + 色标词兜底）；缺口审计真缺 0 |
 | 1.16.1 · mod v21 | 官方 1.16.1 (versionCode 34) | 动态 CG 马赛克根除（MosaicHooks v10：CubismRenderController.OnLateUpdate 后置处决 Mosaic drawable）；译文同步 11-15 权威树（防衛戦布阵页 82 条死键迁移 + 好友页全页 + 2,472 条 Scene_/猜根名死键降级为短相对键）；CDN 云端热更源已启用 |
-| 1.17.0 · mod v22 | 1.17.0 (vc35) | [下载](https://github.com/ztztfdsf/dotabyss-x-mod/releases/tag/v1.17.0-v22) | 新角色安莉/蕾雯 + 19 话剧情全译 + 静态表 479 条 + 云端热更源烤入 |
+| 1.18.0 · mod v23 | 1.18.0 (vc36) | **本线最后一个版本（未发布 release）**。新角色阿尔巴/朱里 + 半周年活动；新剧情 27 话全译（1,247 条）；字段级缺口审计修正（假名+标记字双路判定）；ui_texts UIGroup 短相对键 712 条 |
+| 1.17.0 · mod v22 | 1.17.0 (vc35) | [下载](https://github.com/ztztfdsf/dotabyss-x-mod/releases/tag/v1.17.0-v22) | 本线最后发布版。新角色安莉/蕾雯 + 19 话剧情全译 + 静态表 479 条 + 云端热更源烤入 |
 | 1.16.0 · mod v19e | 官方 1.16.0 (versionCode 33) | 新签名线 v2 首发。基线升 1.16.0（vc33），interop 代理经 metadata diff 验证复用旧 198 个；**新剧情 32 话全译**（镜影回廊第五届 + 艾什莉/法莉丝 日常×3 + 角色剧情×9 + 寝室×3）；static 新增 336 条（1.16.0 新角色/装备/活动行）；names 新增 4 个专名；ui_texts 补齐 `難易度選択`；**边角文案补齐 164 条**（功能标签/商店/账号关联/删号/清缓存/支付订阅/下载维护/通用按钮，按深度 1~26 全层通配注入，ui_texts 6,724→6,750 路径）；缺口审计真缺 0（余 905 条为设计性跳过）；签名换新线 v2 `8fb9c845…` |
 | 1.15.0 · mod v18 | 官方 1.15.0 (versionCode 32) | **纯汉字日文根治**：日文标记字表 50→268（全表反推生成法），TextData 漏翻的 148 条纯汉字日文入 `__global__`（角色筛选/装备弹窗/灾厄防卫/商店/娼馆营业/深渊事件效果/武器种类）；ui_texts 6816→**6868**；UIDumpMod **1.12.0**（仅本地构建，未发布） |
 | 1.15.0 · mod v17B | 官方 1.15.0 (versionCode 32) | **当前对外版本**。修复进入 H 剧情 CG 黑屏（AbyssMod 旧 interop 渲染 hook 错杀 spine 模型，手术 no-op 定罪修复）；MasterData 全表清扫至 **152 表/18497 条**；UI 路径增至 **6570**；UIDumpMod 1.9.0 纯翻译版（Toast 已拆除） |

@@ -17,6 +17,7 @@ trans_latest/
 cloud/
 dl/
 dl-*.out/
+dl-1170-meta/
 gt-*/
 base/
 out/
@@ -30,10 +31,4 @@ mover/gen/
 mover/*.ap_
 mover/*.apk
 
-# 签名密钥永不入库
-keys/
-*.jks
-*.keystore
-*.p12
-*.pfx
-*.b64.txt
+# 签名密钥：本项目已归档，密钥随仓库公开（见 docs/SIGNING.md）
