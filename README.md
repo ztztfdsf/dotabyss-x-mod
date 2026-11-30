@@ -2,9 +2,9 @@
 
 ドットアビスX for Android（Dot Abyss X / DMM GAMES）的民间简体中文整合 mod 仓库，非官方、与 EXNOA / FANZAGAMES / DMM 无关。
 
-> ⚠️ 本仓库仅为技术存档与版本延续。使用第三方客户端登录线上服务存在账号风险，请自行评估。游戏本体请在 [DMM GAMES](https://games.dmm.com/) 正版渠道下载。
+> ⚠️ 本仓库是上游汉化停更期间的自建延续线，现在与上游同一作者维护的版本并行；本线的差异在于翻译覆盖面更全（ui_texts / static 全表 + 剧情正文）。使用第三方客户端登录线上服务存在账号风险，请自行评估。游戏本体请在 [DMM GAMES](https://games.dmm.com/) 正版渠道下载。
 
-**历史原发布处（1.14.4 时代，作者 anosu/Jitsu）**：<https://github.com/anosu/DMM-Mod/releases/tag/mod-dotabyss-v30> · 镜像站条目 <https://release.ntr.best/>（该线已停更）
+**上游维护线（同一作者 Jitsu，已恢复更新）**：<https://release.ntr.best/mod> · 历史原发布处（1.14.4 时代）<https://github.com/anosu/DMM-Mod/releases/tag/mod-dotabyss-v30>
 
 ## 这是什么
 
@@ -123,7 +123,7 @@ dotnet run --project tests/UIDumpMod.SelfTest           → 35 passed, 0 failed
   - 客户端设置、缓存重建
   - 另一条路径：设备已 root 且装了 CorePatch 时，开启「核心破解」即可忽略签名差异覆盖安装（本仓库实测可用，7 GB 资源原地保留）
   细节与重签命令见 [`docs/SIGNING.md`](docs/SIGNING.md)。
-- 原作者的上游翻译 CDN（`anosu/dotabyss-translation`）已停止服务（HTTP 404）；本仓已改用自建 `translations/` 目录作热更源（见上「译文热更」），仓库内所有 release 均不依赖旧源。
+- 早期上游翻译 CDN（`anosu/dotabyss-translation`）已停止服务（HTTP 404）；本仓使用自建 `translations/` 目录作热更源（见上「译文热更」），仓库内所有 release 均不依赖旧源。
 - 第三方客户端登录线上服务存在账号风险，见顶部免责。
 
 ## 安装
