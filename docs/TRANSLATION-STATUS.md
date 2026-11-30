@@ -2,7 +2,7 @@
 
 > 适用范围：ドットアビスX（`jp.co.fanzagames.dotabyss_x_a`）中文汉化
 > 数据来源：`trans_latest/`（权威译文树）→ APK 内 `assets/LemonLoader/deployment/UserData/AbyssMod/translations/`
-> 最后更新：2026-11-11（对应游戏 1.16.1 / v20）
+> 最后更新：2026-11-30（对应游戏 1.18.0 / v24）
 
 ---
 
@@ -10,11 +10,11 @@
 
 | 表 | 文件位置 | 单位 | 数量 |
 |---|---|---|---|
-| names（专有名词） | `names/zh_Hans.json` | 条 | **511** |
-| static（MasterData 静态文本） | `static/zh_Hans.json` | 表 / 条 | **152 表 / 18,870 条** |
-| ui_texts（界面文本） | `ui_texts/zh_Hans.json` | 路径 / 条 | **7,994 路径 / 13,570 条** |
-| novels（剧情正文） | `novels/<剧本ID>/zh_Hans.json` | 话 / 条 | **1,409 话 / 61,672 条** |
-| **合计** | | **条** | **~94,623** |
+| names（专有名词） | `names/zh_Hans.json` | 条 | **536** |
+| static（MasterData 静态文本） | `static/zh_Hans.json` | 表 / 条 | **153 表 / 20,383 条** |
+| ui_texts（界面文本） | `ui_texts/zh_Hans.json` | 路径 / 条 | **7,510 路径 / 13,378 条** |
+| novels（剧情正文） | `novels/<剧本ID>/zh_Hans.json` | 话 / 条 | **1,455 话 / 63,697 条** |
+| **合计** | | **条** | **97,994** |
 
 质量门禁：`tools/jp_lint.py lint --root trans_latest` → 假名残留 **0**、纯汉字日文标记字残留 **0**。
 
