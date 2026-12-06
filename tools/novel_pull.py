@@ -1,7 +1,7 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """novel_pull.py — 版本更新 SOP 第⑤步：新剧情 bundle 拉取→解包→提取日文原文→（人工翻译）→合并校验。
 
-用法（工作区根目录，如 G:/tmp/dotabyss-mod）:
+用法（工作区根目录，如 D:/酒馆/比较正常/dotabyss-mod）:
   # 1) 从设备拉新旧两版 catalog，diff 出新增剧情 ID
   python repo/tools/novel_pull.py diff cat1146.bin cat1150.bin
   # 2) 从 CDN 拉取新增 bundle（资源号 aas/<N> 用 probe 子命令探测；1.14.6=12738, 1.15.0=13238）

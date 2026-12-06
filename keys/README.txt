@@ -1,4 +1,4 @@
-dotabyss mod 签名钥 v2（就地说明）
+﻿dotabyss mod 签名钥 v2（就地说明）
 ================================================
 
 keystore : modkey-v2.jks   (PKCS12, 2652 B)
@@ -15,7 +15,7 @@ sha256(modkey-v2.jks) :
   a04efb0b791ecb0f068fbce11b2b888d4594cff87fce383f357b7afb3e5f8f26
 
 三处副本（逐字节相同）:
-  G:\tmp\dotabyss-mod\keys\
+  D:\- 酒馆\比较正常\dotabyss-mod\keys\
   G:\工具等其他文件存放处\安卓mod工具\keys\
   D:\备份-dotabyss签名钥\
 
