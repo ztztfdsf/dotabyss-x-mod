@@ -34,3 +34,7 @@ mover/*.apk
 # 签名密钥（keys/ 已在库中，见 docs/SIGNING.md）
 *.p12
 *.pfx
+
+# 本地成品与产物
+release/
+out/

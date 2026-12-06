@@ -1,4 +1,4 @@
-# 签名（APK 签名线）
+﻿# 签名（APK 签名线）
 
 本仓库的发行版用**自签名**。
 
@@ -16,7 +16,7 @@
 三处各放一份，内容逐字节相同（`sha256(modkey-v2.jks) = a04efb0b791ecb0f068fbce11b2b888d4594cff87fce383f357b7afb3e5f8f26`）：
 
 ```
-G:\tmp\dotabyss-mod\keys\            ← 主副本（工作区）
+D:\- 酒馆\比较正常\dotabyss-mod\keys\            ← 主副本（工作区）
 G:\工具等其他文件存放处\安卓mod工具\keys\   ← 副副本
 D:\备份-dotabyss签名钥\                ← 异盘副本（关键，G 盘出过事故）
 ```

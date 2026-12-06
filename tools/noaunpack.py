@@ -1,4 +1,4 @@
-"""极简 MessagePack 解码器（纯标准库）+ MasterData 结构探针。
+﻿"""极简 MessagePack 解码器（纯标准库）+ MasterData 结构探针。
 
 NoaMessagePack 把每张表存成 {表名: [行, 行, ...]}，每行是 {字段id: 值, ...}。
 字段id 是数字，字段名要靠值形态推测（字符串=名字类字段）。
@@ -100,7 +100,7 @@ def load(path):
 
 
 if __name__ == "__main__":
-    md = load(sys.argv[1] if len(sys.argv) > 1 else r"G:\tmp\dotabyss-mod\_md\masterdata.dat")
+    md = load(sys.argv[1] if len(sys.argv) > 1 else r"D:\- 酒馆\比较正常\dotabyss-mod\_md\masterdata.dat")
     print("顶层类型", type(md).__name__, "表数", len(md))
     names = sorted(md)
     print("前 20 张表:", names[:20])
