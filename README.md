@@ -96,6 +96,7 @@ dotnet run --project tests/UIDumpMod.SelfTest           → 35 passed, 0 failed
 
 | 版本 | 基线 | 说明 |
 |---|---|---|
+| 1.19.0 · mod v25（**未翻译版**） | 官方 1.19.0 (versionCode 37) | 客户端移植完成、安装包手术面与 v24 一致（manifest 版本 / arsc 包名 / 删 v7a / 换 LemonLoader 引导库 / Toast 文案）；去码与云端热更保留；**1.19.0 新增的 22 张 MasterData 表（皮肤卡池 / 世界 Boss Raid / 遭遇战加成 / 主页 PV / 卡池里程）文案未翻译**，现有译文沿用 1.18.0 权威树，后续版本替换为完整汉化包 |
 | 1.16.1 · mod v20 | 官方 1.16.1 (versionCode 34) |基线升 1.16.1（vc34，官方纯数值平衡 patch：连锁技攻击加成翻倍 30 行 + 纹章冲击初始层数 20 行，零新增可译内容）；dex/resources.arsc 逐字节未变，全部手术直接继承；interop 198 个复用（绑定面 diff 21/21 无消失）；译文烤入 7,994 路径 / 13,570 条（含 Scene_ 前缀系统性修复 1,194 条运行时路径副本 + 道具页/等级同步页边角修复 + 色标词兜底）；缺口审计真缺 0 |
 | 1.16.1 · mod v21 | 官方 1.16.1 (versionCode 34) | 动态 CG 马赛克根除（MosaicHooks v10：CubismRenderController.OnLateUpdate 后置处决 Mosaic drawable）；译文同步 11-15 权威树（防衛戦布阵页 82 条死键迁移 + 好友页全页 + 2,472 条 Scene_/猜根名死键降级为短相对键）；CDN 云端热更源已启用 |
 | 1.18.0 · mod v24 | 1.18.0 (vc36) | 新角色阿尔巴/朱里 + 半周年活动；新剧情 27 话全译（1,247 条）；WorldDrop 世界掉落活动界面 19 条（一手 LEAK 路径）；探索界面 8 条；酒馆对话补齐；ui_texts 7,510 路径 / static 153 表 / novels 1,455 话；译文总量 97,994 条 |
