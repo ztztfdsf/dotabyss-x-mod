@@ -4551,7 +4551,7 @@
   "yyyy/mm/dd hh:mm:ss以降に購入可能": "yyyy/mm/dd hh:mm:ss之后可购买"
  },
  "Bg/TextTitle": {
-  "探索地点選択": "探索地点选择"
+  "探索地点選択": "探索地点击择"
  },
  "Body_Chara_Gacha_Wish/Label_Limitbreak_Max/Text": {
   "最大突破": "最大突破"
@@ -5738,7 +5738,7 @@
   "\rこれ以上〇〇〇(新しい文言)できません。": "\r已无法进行更多〇〇〇(新文案)。"
  },
  "CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/PowerUpItem/TextTitle": {
-  "+ボタンを押下すると必要な素材が表示されます": "点选+按钮即可显示所需材料"
+  "+ボタンを押下すると必要な素材が表示されます": "点击+按钮即可显示所需材料"
  },
  "CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Default/ButtonSet/Tools/Button_LvUp/RootUI/Parts/Text": {
   "レベルアップ": "等级提升"
@@ -5941,7 +5941,7 @@
   "\rこれ以上〇〇〇(新しい文言)できません。": "\r已无法进行更多〇〇〇(新文案)。"
  },
  "CharacterDetail/TabRoot/Tab/LimitBreak/PowerUpItem/TextTitle": {
-  "+ボタンを押下すると必要な素材が表示されます": "点选+按钮即可显示所需材料"
+  "+ボタンを押下すると必要な素材が表示されます": "点击+按钮即可显示所需材料"
  },
  "CharacterDetail/TabRoot/Tab/LvUp/Default/ButtonSet/Tools/Button_LvUp/RootUI/Parts/Text": {
   "レベルアップ": "等级提升"
@@ -6390,7 +6390,7 @@
   "覚醒pt": "觉醒点数"
  },
  "CharacterTop/UICanvas/RootUI/UIGroup/CharacterDetail/TabRoot/Tab/Info/Box/LimitBreak/PowerUpItem/TextTitle": {
-  "+ボタンを押下すると必要な素材が表示されます": "点选+按钮即可显示所需材料"
+  "+ボタンを押下すると必要な素材が表示されます": "点击+按钮即可显示所需材料"
  },
  "CharacterTop/UICanvas/RootUI/UIGroup/CharacterDetail/TabRoot/Tab/Info/Box/LvUp/Default/ButtonSet/Tools/Button_LvUp/RootUI/Parts/Text": {
   "レベルアップ": "等级提升"
@@ -6563,7 +6563,7 @@
   "覚醒pt": "觉醒点数"
  },
  "CharacterTop/UICanvas/RootUI/UIGroup/CharacterDetail/TabRoot/Tab/LimitBreak/PowerUpItem/TextTitle": {
-  "+ボタンを押下すると必要な素材が表示されます": "点选+按钮即可显示所需材料"
+  "+ボタンを押下すると必要な素材が表示されます": "点击+按钮即可显示所需材料"
  },
  "CharacterTop/UICanvas/RootUI/UIGroup/CharacterDetail/TabRoot/Tab/LvUp/Default/ButtonSet/Tools/Button_LvUp/RootUI/Parts/Text": {
   "レベルアップ": "等级提升"
@@ -9656,7 +9656,7 @@
   "オプション": "选项"
  },
  "Engine/View/Canvas/Front/PopupService/NormalRoot/Popup_Menu(Clone)/Box/Contents/Button_QuitTitle/RootUI/Parts/Text": {
-  "タイトルに戻る": "返回标题介面"
+  "タイトルに戻る": "返回标题界面"
  },
  "Engine/View/Canvas/Front/PopupService/NormalRoot/Popup_Menu(Clone)/Box/Contents/Button_SerialCode/RootUI/Parts/Text": {
   "シリアルコード": "兑换码"
@@ -9734,7 +9734,7 @@
   "オプション": "选项"
  },
  "Engine/View/Canvas/Front/PopupService/NormalRoot/Popup_Menu/Box/Contents/Button_QuitTitle/RootUI/Parts/Text": {
-  "タイトルに戻る": "返回标题介面"
+  "タイトルに戻る": "返回标题界面"
  },
  "Engine/View/Canvas/Front/PopupService/NormalRoot/Popup_Menu/Box/Contents/Button_SerialCode/RootUI/Parts/Text": {
   "シリアルコード": "兑换码"
@@ -25347,7 +25347,7 @@
   "｛フロア名｝の満足度": "｛楼层名｝的满意度"
  },
  "Room/Note/Text": {
-  "キャラをタッチして配置しましょう": "点选角色即可进行配置"
+  "キャラをタッチして配置しましょう": "点击角色即可进行配置"
  },
  "RoomTemplate/RoomStyle/Bonus/Text": {
   "ボーナス発生中": "奖励发生中"
@@ -27063,7 +27063,7 @@
   "プレイヤーID：": "玩家ID："
  },
  "Title/UICanvas/RootUI/MainVisual/Anim/UISet/ID/Button_ID/Layout/TextID": {
-  "タッチでプレイヤーIDを表示": "点选显示玩家ID"
+  "タッチでプレイヤーIDを表示": "点击显示玩家ID"
  },
  "TitleTags/Text_Input": {
   "新たな冒険者": "新冒险者"
@@ -27885,7 +27885,7 @@
   "探索ログ": "探索日志",
   "探索先の情報": "探索地点信息",
   "探索先を変更": "变更探索地点",
-  "探索地点選択": "探索地点选择",
+  "探索地点選択": "探索地点击择",
   "探索報酬": "探索奖励",
   "探索報酬は{0}分後に受け取れるようになります。": "探索奖励将于{0}分钟后可领取。",
   "探索報酬はありません。": "无探索奖励。",
