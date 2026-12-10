@@ -155,13 +155,21 @@ def load_markers(args):
     return set(m.group(1))
 
 
+PLACEHOLDER = re.compile(r"\{(\d+)\}")
+
+
 def cmd_lint(args):
     markers = load_markers(args)
-    kana_hits, marker_hits = [], []
+    kana_hits, marker_hits, ph_hits = [], [], []
     total = 0
     skipped = 0
     for label, jp, zh in iter_pairs(args.root):
         total += 1
+        # ③ 占位符索引校验：值的 {N} 必须都在原文中出现过，否则 Format 时必定炸成字面 {N}
+        jk = set(PLACEHOLDER.findall(jp))
+        zk = set(PLACEHOLDER.findall(zh))
+        if zk - jk:
+            ph_hits.append((label, jp, zh, sorted(zk - jk)))
         if is_design_skip(label, jp, zh):
             skipped += 1
             continue
@@ -179,12 +187,15 @@ def cmd_lint(args):
     print(f"② 纯汉字日文（标记字）残留 {len(marker_hits)} 条")
     for label, jp, zh, hit in marker_hits[:args.show]:
         print(f"   [{hit}] {label} | {jp[:24]} → {zh[:40]}")
-    if len(kana_hits) + len(marker_hits) > args.show:
+    print(f"③ 占位符越界（值里有原文没有的花括号）{len(ph_hits)} 条")
+    for label, jp, zh, extra in ph_hits[:args.show]:
+        print(f"   [多余 {','.join('{'+e+'}' for e in extra)}] {label} | {jp[:24]} → {zh[:40]}")
+    if len(kana_hits) + len(marker_hits) + len(ph_hits) > args.show:
         print("   …（--show 可调大）")
     print()
-    print("结论：" + ("✅ 零残留" if not (kana_hits or marker_hits)
-                    else f"❌ 需修 {len(kana_hits) + len(marker_hits)} 条"))
-    return 0 if not (kana_hits or marker_hits) else 1
+    bad = len(kana_hits) + len(marker_hits) + len(ph_hits)
+    print("结论：" + ("✅ 零残留" if not bad else f"❌ 需修 {bad} 条"))
+    return 0 if not bad else 1
 
 
 def main():
