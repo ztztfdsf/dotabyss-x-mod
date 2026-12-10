@@ -5323,19 +5323,19 @@
   "選択中": "选择中"
  },
  "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast (1)/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
-  "{0}<br>に配置": "楼层3<br>已配置"
+  "{0}<br>に配置": "{0}<br>已配置"
  },
  "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast (1)/Waiting/Button/RootUI/Fixed/Sort/Text": {
   "絆Lv: {0}": "好感度Lv: {0}"
  },
  "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast (2)/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
-  "{0}<br>に配置": "包间2<br>已配置"
+  "{0}<br>に配置": "{0}<br>已配置"
  },
  "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast (3)/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
-  "{0}<br>に配置": "VIP<br>已配置"
+  "{0}<br>に配置": "{0}<br>已配置"
  },
  "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast (4)/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
-  "{0}<br>に配置": "休息厅2<br>已配置"
+  "{0}<br>に配置": "{0}<br>已配置"
  },
  "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast*/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
   "フロア1<br>に配置": "底层1<br>已配置",
@@ -5351,7 +5351,7 @@
   "選択中": "选择中"
  },
  "CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
-  "{0}<br>に配置": "包间3<br>已配置"
+  "{0}<br>に配置": "{0}<br>已配置"
  },
  "CellView(Clone)/List_ExpeditionEventStory/Button_Select/RootUI/Parts/Text": {
   "読む": "阅读"
@@ -5384,7 +5384,7 @@
   "受け取り": "领取"
  },
  "CellView/List_PassMission/Set/Status/TextDeadline": {
-  "あと{0}時間": "剩余99小时"
+  "あと{0}時間": "剩余{0}小时"
  },
  "CellView/List_PullDown/RootUI/Text": {
   "ランク{0}以下": "级别{0}以下"
@@ -8312,7 +8312,7 @@
   "開催期間:": "举办期间："
  },
  "DisasterEvent/UICanvas/RootUI/UIGroup/Scene_DisasterQuestTop/ContentsL/Date/Content/Value": {
-  "{0} ～ {1}まで": "2026/10/29 ～ 2026/11/04 04:59 截止"
+  "{0} ～ {1}まで": "{0} ～ {1}截止"
  },
  "DisasterEventRank/100rd/Text": {
   "位以内": "位以内"
@@ -8568,7 +8568,7 @@
  "Engine/View/Canvas/Front/GlobalMenu/RootUI/Footer/FooterGetItemWindow/Bg/LogText": {
   "ランク{0}の{1} {2}": "{0}级 {1} {2}",
   "ランク{0}のエピック {1}": "{0}级 史诗 {1}",
-  "ランク{0}のコモン {1}": "4级普通 士兵之剑",
+  "ランク{0}のコモン {1}": "{0}级普通 {1}",
   "ランク{0}のレア {1}": "{0}级 稀有 {1}"
  },
  "Engine/View/Canvas/Front/GlobalMenu/RootUI/HeaderRoot/Header/Default/InfomationBar/Equipment/Body_EquipmentAmount/TextTitle": {
@@ -10665,7 +10665,7 @@
   "回復する": "恢复"
  },
  "Engine/View/Canvas/Front/PopupService/NormalRoot/Popup_UsePurchasePoint/Box/Contents/Text": {
-  "アビスジェムを消費して討伐可能回数を追加します。<br>本日はあと<color=#4CF37B>{0}回</color>まで追加可能です。": "消耗深渊宝石可追加可讨伐次数。<br>今日还可追加<color=#4CF37B>1回</color>。",
+  "アビスジェムを消費して討伐可能回数を追加します。<br>本日はあと<color=#4CF37B>{0}回</color>まで追加可能です。": "消耗深渊宝石追加可讨伐次数。<br>今日还可追加<color=#4CF37B>{0}回</color>。",
   "アビスジェムを消費して討伐可能回数を追加します。<br>本日はあと<color=#FF8232>{0}回</color>まで追加可能です。": "消耗深渊宝石追加可讨伐次数。<br>今日还可追加<color=#FF8232>{0}次</color>。"
  },
  "Engine/View/Canvas/Front/PopupService/NormalRoot/Popup_UsePurchasePoint/Box/Contents/TextWarningCount/CountSet/Count/Text": {
@@ -10684,14 +10684,14 @@
   "キャンセル": "取消"
  },
  "Engine/View/Canvas/System UI/ErrorPopupRoot/Popup_SystemMessage(Clone)/Box/Contents/Text": {
-  "エラーが発生しました。エラーコード: {0}": "发生错误。错误代码：{0}",
+  "エラーが発生しました。エラーコード: {0}": "发生错误。错误代码: {0}",
   "接続エラーが発生しました。エラーコード: {0}": "连接错误。错误代码：{0}"
  },
  "Engine/View/Canvas/System UI/ErrorPopupRoot/Popup_SystemMessage/Box/Contents/Popup_ButtonSet2/Button_Cancel/RootUI/Parts/Text": {
   "キャンセル": "取消"
  },
  "Engine/View/Canvas/System UI/ErrorPopupRoot/Popup_SystemMessage/Box/Contents/Text": {
-  "エラーが発生しました。エラーコード: {0}": "发生错误。错误代码: 403",
+  "エラーが発生しました。エラーコード: {0}": "发生错误。错误代码: {0}",
   "初期化に失敗しました。\nアプリケーションを再起動してください。": "初始化失败。\n请重启应用程序。"
  },
  "Engine/View/Canvas/System UI/Toast/RootUI/MissionName/Label/Pos/TextMissionPass": {
@@ -11884,7 +11884,7 @@
   "挑戦": "挑战"
  },
  "Home/UICanvas/RootUI/MissionPass/ContentBar/Anim/MissionContent/Anim/Anim/ScrollerV/Container/CellView/List_PassMission/Set/Status/TextDeadline": {
-  "あと{0}日": "剩余1天"
+  "あと{0}日": "剩余{0}天"
  },
  "Home/UICanvas/RootUI/MissionPass/ContentBar/Anim/MissionContent/Button_BulkReceive/RootUI/Parts/Text": {
   "一括受け取り": "一键领取"
@@ -11905,7 +11905,7 @@
   "残り時間": "剩余时间"
  },
  "Home/UICanvas/RootUI/MissionPass/LevelBar/Information/RemainTime/TextTime": {
-  "{0}日{1}時間{2}分": "01天08小时32分"
+  "{0}日{1}時間{2}分": "{0}天{1}小时{2}分"
  },
  "IdleExploration/UICanvas/RootUI/UIGroup/EncounterQuest/Box/ScrollerH/Container/CellView(Clone)/EncounterQuestList/Tag/Text": {
   "キャンペーン": "活动"
@@ -15868,7 +15868,7 @@
   "推奨戦力：": "推荐战力："
  },
  "PartyNether/Box/Layout/CheckPoint/Button/RootUI/Info/Text": {
-  "{0}Fからゲームを<br>開始する": "从第10层<br>开始游戏"
+  "{0}Fからゲームを<br>開始する": "从第{0}层<br>开始游戏"
  },
  "PartyNether/Box/Layout/CheckPoint/Button/RootUI/Info/TextTitle": {
   "チェックポイント<br>から始める": "从检查点<br>开始"
@@ -15880,7 +15880,7 @@
   "推奨戦力：": "推荐战力："
  },
  "PartyNether/UICanvas/RootUI/UIGroup/PartyNether/Box/Layout/CheckPoint/Button/RootUI/Info/Text": {
-  "{0}Fからゲームを<br>開始する": "从第10层<br>开始游戏"
+  "{0}Fからゲームを<br>開始する": "从第{0}层<br>开始游戏"
  },
  "PartyNether/UICanvas/RootUI/UIGroup/PartyNether/Box/Layout/CheckPoint/Button/RootUI/Info/TextTitle": {
   "チェックポイント<br>から始める": "从检查点<br>开始"
@@ -24459,7 +24459,7 @@
   "{0}まで受付中": "{0}前受理中"
  },
  "QuestSelect/UICanvas/RootUI/UIGroup/Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set0/EventBanner (1)/Button/ListEmpty/Text": {
-  "{0}まで": "2026/11/02 04:59截止"
+  "{0}まで": "{0}截止"
  },
  "QuestSelect/UICanvas/RootUI/UIGroup/Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set0/EventBanner (1)/limitTime/Value": {
   "イベントは終了しました": "活动已结束"
@@ -24468,7 +24468,7 @@
   "{0}まで受付中": "{0}前受理中"
  },
  "QuestSelect/UICanvas/RootUI/UIGroup/Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set1/EventBanner (1)/Button/ListEmpty/Text": {
-  "{0}まで": "2026/11/02 04:59截止"
+  "{0}まで": "{0}截止"
  },
  "QuestSelect/UICanvas/RootUI/UIGroup/Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set1/EventBanner (1)/limitTime/Value": {
   "{0}まで受付中": "{0}前受理中",
@@ -24478,7 +24478,7 @@
   "{0}まで受付中": "{0}前受理中"
  },
  "QuestSelect/UICanvas/RootUI/UIGroup/Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set2/EventBanner (1)/Button/ListEmpty/Text": {
-  "{0}まで": "2026/11/02 04:59截止"
+  "{0}まで": "{0}截止"
  },
  "QuestSelect/UICanvas/RootUI/UIGroup/Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set2/EventBanner (1)/limitTime/Value": {
   "イベントは終了しました": "活动已结束"
@@ -25458,7 +25458,7 @@
   "開催期間:": "举办期间："
  },
  "Scene_DisasterQuestTop/ContentsL/Date/Content/Value": {
-  "{0} ～ {1}まで": "2026/10/29 ～ 2026/11/04 04:59 截止"
+  "{0} ～ {1}まで": "{0} ～ {1}截止"
  },
  "Scene_EquipmentDisassembly(Clone)/Left/Head/ButtonGroup_AllSelect/Button_AllSelect/RootUI/Parts/Text": {
   "すべて選択": "全选"
@@ -26038,7 +26038,7 @@
   "{0}まで受付中": "{0}前受理中"
  },
  "Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set0/EventBanner (1)/Button/ListEmpty/Text": {
-  "{0}まで": "2026/11/02 04:59截止"
+  "{0}まで": "{0}截止"
  },
  "Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set0/EventBanner (1)/limitTime/Value": {
   "イベントは終了しました": "活动已结束"
@@ -26047,7 +26047,7 @@
   "{0}まで受付中": "{0}前受理中"
  },
  "Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set1/EventBanner (1)/Button/ListEmpty/Text": {
-  "{0}まで": "2026/11/02 04:59截止"
+  "{0}まで": "{0}截止"
  },
  "Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set1/EventBanner (1)/limitTime/Value": {
   "{0}まで受付中": "{0}前受理中",
@@ -26057,7 +26057,7 @@
   "{0}まで受付中": "{0}前受理中"
  },
  "Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set2/EventBanner (1)/Button/ListEmpty/Text": {
-  "{0}まで": "2026/11/02 04:59截止"
+  "{0}まで": "{0}截止"
  },
  "Scene_QuestTop/ButtonGroup/EventBannerList/List/Area/Set2/EventBanner (1)/limitTime/Value": {
   "イベントは終了しました": "活动已结束"
@@ -26069,23 +26069,23 @@
   "ポイント": "点数"
  },
  "Scene_ShopPay/Box/Container/Contents_AllArea/AllAnim/ScrollerV/Container/CellView/List_Shop (1)/Button_Price/RootUI/ShopTimer/Text": {
-  "あと{0}日{1}時間{2}分": "剩余3天8小时29分"
+  "あと{0}日{1}時間{2}分": "剩余{0}天{1}小时{2}分"
  },
  "Scene_ShopPay/Box/Container/Contents_AllArea/AllAnim/ScrollerV/Container/CellView/List_Shop (2)/Button_Price/RootUI/Parts/DMM/Text": {
   "ポイント": "点数"
  },
  "Scene_ShopPay/Box/Container/Contents_AllArea/AllAnim/ScrollerV/Container/CellView/List_Shop (2)/Button_Price/RootUI/ShopTimer/Text": {
-  "あと{0}日{1}時間{2}分": "剩余1天15小时29分"
+  "あと{0}日{1}時間{2}分": "剩余{0}天{1}小时{2}分"
  },
  "Scene_ShopPay/Box/Container/Contents_AllArea/AllAnim/ScrollerV/Container/CellView/List_Shop/Button_Price/RootUI/Parts/DMM/Text": {
   "ポイント": "点数"
  },
  "Scene_ShopPay/Box/Container/Contents_AllArea/AllAnim/ScrollerV/Container/CellView/List_Shop/Button_Price/RootUI/ShopTimer/Text": {
-  "あと{0}日{1}時間{2}分": "剩余3天8小时29分"
+  "あと{0}日{1}時間{2}分": "剩余{0}天{1}小时{2}分"
  },
  "Scene_ShopPay/Box/Container/Contents_RecommendPack/List/ScrollerV/Container/CellView/List_RecommendPack/Button_Price/RootUI/ShopTimer/Text": {
-  "あと{0}日{1}時間{2}分": "剩余1天14小时49分",
-  "あと{0}時間{1}分": "剩余23小时41分"
+  "あと{0}日{1}時間{2}分": "剩余{0}天{1}小时{2}分",
+  "あと{0}時間{1}分": "剩余{0}小时{1}分"
  },
  "Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop (1)/Button_Price/RootUI/Box/PurchaseCount/TextTitle": {
   "購入回数": "购买次数"
@@ -26094,7 +26094,7 @@
   "ポイント": "点数"
  },
  "Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop (1)/Button_Price/RootUI/ShopTimer/Text": {
-  "あと{0}日{1}時間{2}分": "剩余3天8小时30分"
+  "あと{0}日{1}時間{2}分": "剩余{0}天{1}小时{2}分"
  },
  "Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop (2)/Button_Price/RootUI/Box/PurchaseCount/TextTitle": {
   "購入回数": "购买次数"
@@ -26103,7 +26103,7 @@
   "ポイント": "点数"
  },
  "Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop (2)/Button_Price/RootUI/ShopTimer/Text": {
-  "あと{0}日{1}時間{2}分": "剩余3天8小时30分"
+  "あと{0}日{1}時間{2}分": "剩余{0}天{1}小时{2}分"
  },
  "Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop/Button_Price/RootUI/Box/PurchaseCount/TextTitle": {
   "購入回数": "购买次数"
@@ -26112,7 +26112,7 @@
   "ポイント": "点数"
  },
  "Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop/Button_Price/RootUI/ShopTimer/Text": {
-  "あと{0}日{1}時間{2}分": "剩余3天8小时30分"
+  "あと{0}日{1}時間{2}分": "剩余{0}天{1}小时{2}分"
  },
  "Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/SubTabH_Five/SubTab4/Button_Tab/RootUI/Parts/Text": {
   "バック": "后排"
@@ -26145,23 +26145,23 @@
   "ポイント": "点数"
  },
  "Shop/UICanvas/RootUI/UIGroup/Scene_ShopPay/Box/Container/Contents_AllArea/AllAnim/ScrollerV/Container/CellView/List_Shop (1)/Button_Price/RootUI/ShopTimer/Text": {
-  "あと{0}日{1}時間{2}分": "剩余3天8小时29分"
+  "あと{0}日{1}時間{2}分": "剩余{0}天{1}小时{2}分"
  },
  "Shop/UICanvas/RootUI/UIGroup/Scene_ShopPay/Box/Container/Contents_AllArea/AllAnim/ScrollerV/Container/CellView/List_Shop (2)/Button_Price/RootUI/Parts/DMM/Text": {
   "ポイント": "点数"
  },
  "Shop/UICanvas/RootUI/UIGroup/Scene_ShopPay/Box/Container/Contents_AllArea/AllAnim/ScrollerV/Container/CellView/List_Shop (2)/Button_Price/RootUI/ShopTimer/Text": {
-  "あと{0}日{1}時間{2}分": "剩余1天15小时29分"
+  "あと{0}日{1}時間{2}分": "剩余{0}天{1}小时{2}分"
  },
  "Shop/UICanvas/RootUI/UIGroup/Scene_ShopPay/Box/Container/Contents_AllArea/AllAnim/ScrollerV/Container/CellView/List_Shop/Button_Price/RootUI/Parts/DMM/Text": {
   "ポイント": "点数"
  },
  "Shop/UICanvas/RootUI/UIGroup/Scene_ShopPay/Box/Container/Contents_AllArea/AllAnim/ScrollerV/Container/CellView/List_Shop/Button_Price/RootUI/ShopTimer/Text": {
-  "あと{0}日{1}時間{2}分": "剩余3天8小时29分"
+  "あと{0}日{1}時間{2}分": "剩余{0}天{1}小时{2}分"
  },
  "Shop/UICanvas/RootUI/UIGroup/Scene_ShopPay/Box/Container/Contents_RecommendPack/List/ScrollerV/Container/CellView/List_RecommendPack/Button_Price/RootUI/ShopTimer/Text": {
-  "あと{0}日{1}時間{2}分": "剩余1天14小时49分",
-  "あと{0}時間{1}分": "剩余23小时41分"
+  "あと{0}日{1}時間{2}分": "剩余{0}天{1}小时{2}分",
+  "あと{0}時間{1}分": "剩余{0}小时{1}分"
  },
  "Shop/UICanvas/RootUI/UIGroup/Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop (1)/Button_Price/RootUI/Box/PurchaseCount/TextTitle": {
   "購入回数": "购买次数"
@@ -26170,7 +26170,7 @@
   "ポイント": "点数"
  },
  "Shop/UICanvas/RootUI/UIGroup/Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop (1)/Button_Price/RootUI/ShopTimer/Text": {
-  "あと{0}日{1}時間{2}分": "剩余3天8小时30分"
+  "あと{0}日{1}時間{2}分": "剩余{0}天{1}小时{2}分"
  },
  "Shop/UICanvas/RootUI/UIGroup/Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop (2)/Button_Price/RootUI/Box/PurchaseCount/TextTitle": {
   "購入回数": "购买次数"
@@ -26179,7 +26179,7 @@
   "ポイント": "点数"
  },
  "Shop/UICanvas/RootUI/UIGroup/Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop (2)/Button_Price/RootUI/ShopTimer/Text": {
-  "あと{0}日{1}時間{2}分": "剩余3天8小时30分"
+  "あと{0}日{1}時間{2}分": "剩余{0}天{1}小时{2}分"
  },
  "Shop/UICanvas/RootUI/UIGroup/Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop/Button_Price/RootUI/Box/PurchaseCount/TextTitle": {
   "購入回数": "购买次数"
@@ -26188,7 +26188,7 @@
   "ポイント": "点数"
  },
  "Shop/UICanvas/RootUI/UIGroup/Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/Anim/ScrollerV/Container/CellView/List_Shop/Button_Price/RootUI/ShopTimer/Text": {
-  "あと{0}日{1}時間{2}分": "剩余3天8小时30分"
+  "あと{0}日{1}時間{2}分": "剩余{0}天{1}小时{2}分"
  },
  "Shop/UICanvas/RootUI/UIGroup/Scene_ShopPay/Box/Container/Contents_SubCategories/CateAnim/SubTabH_Five/SubTab4/Button_Tab/RootUI/Parts/Text": {
   "バック": "后排"
@@ -26843,19 +26843,19 @@
   "選択中": "选择中"
  },
  "TavernTop/UICanvas/RootUI/UIGroup/CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast (1)/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
-  "{0}<br>に配置": "楼层3<br>已配置"
+  "{0}<br>に配置": "{0}<br>已配置"
  },
  "TavernTop/UICanvas/RootUI/UIGroup/CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast (1)/Waiting/Button/RootUI/Fixed/Sort/Text": {
   "絆Lv: {0}": "好感度Lv: {0}"
  },
  "TavernTop/UICanvas/RootUI/UIGroup/CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast (2)/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
-  "{0}<br>に配置": "包间2<br>已配置"
+  "{0}<br>に配置": "{0}<br>已配置"
  },
  "TavernTop/UICanvas/RootUI/UIGroup/CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast (3)/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
-  "{0}<br>に配置": "VIP<br>已配置"
+  "{0}<br>に配置": "{0}<br>已配置"
  },
  "TavernTop/UICanvas/RootUI/UIGroup/CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast (4)/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
-  "{0}<br>に配置": "休息厅2<br>已配置"
+  "{0}<br>に配置": "{0}<br>已配置"
  },
  "TavernTop/UICanvas/RootUI/UIGroup/CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast*/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
   "フロア1<br>に配置": "底层1<br>已配置",
@@ -26871,7 +26871,7 @@
   "選択中": "选择中"
  },
  "TavernTop/UICanvas/RootUI/UIGroup/CastRegistRoom/R/UnitList/List/ScrollerV/Container/CellView/Thumbnail_Cast/Waiting/Button/RootUI/Fade/State/Done/Label/TextDone": {
-  "{0}<br>に配置": "包间3<br>已配置"
+  "{0}<br>に配置": "{0}<br>已配置"
  },
  "TavernTop/UICanvas/RootUI/UIGroup/Mode_Management/NaviChara/Balloon_SerifTap/Text": {
   "順調、順調♪<br>もっと可愛い女の子を紹介して頂戴♪": "不错、不错♪<br>请再多给我介绍些可爱的女孩子吧♪"
@@ -27247,8 +27247,8 @@
   "<color=#4CF37B>{0}</color>が不足しています。": "<color=#4CF37B>{0}</color>不足。",
   "<color=#4CF37B>{0}</color>が不足しています。\\n<color=#4CF37B>ショップ</color>へいきますか？": "<color=#4CF37B>{0}</color>不足。\\n要前往<color=#4CF37B>商店</color>吗？",
   "<color=#4CF37B>{0}x{1}</color>を消費して\\n<color=#4CF37B>{2}</color>を<color=#4CF37B>{3}回</color>実行しますか？": "要消耗<color=#4CF37B>{0}x{1}</color>\\n执行<color=#4CF37B>{2}</color><color=#4CF37B>{3}次</color>吗？",
-  "<color=#4CF37B>アビスジェムx{0}</color>を消費して\n<color=#4CF37B>{1}</color>を<color=#4CF37B>{2}回</color>実行しますか？": "要消耗<color=#4CF37B>深渊宝石x{0}</color>",
-  "<color=#4CF37B>有償アビスジェムx{0}</color>を消費して\n<color=#4CF37B>{1}</color>を<color=#4CF37B>{2}回</color>実行しますか？": "要消耗<color=#4CF37B>付费深渊宝石x{0}</color>",
+  "<color=#4CF37B>アビスジェムx{0}</color>を消費して\n<color=#4CF37B>{1}</color>を<color=#4CF37B>{2}回</color>実行しますか？": "消耗<color=#4CF37B>深渊宝石x{0}</color>，以<color=#4CF37B>{1}</color>的价格追加<color=#4CF37B>{2}</color>次。",
+  "<color=#4CF37B>有償アビスジェムx{0}</color>を消費して\n<color=#4CF37B>{1}</color>を<color=#4CF37B>{2}回</color>実行しますか？": "消耗<color=#4CF37B>付费深渊宝石x{0}</color>，\n执行<color=#4CF37B>{1}</color>共<color=#4CF37B>{2}次</color>吗？",
   "<color=#4CF37BFF>{0}</color>を所持していないためスキンを利用できません。\n<color=#4CF37BFF>{0}</color>を獲得した際に利用可能になります。": "因未持有<color=#4CF37BFF>{0}</color>，无法使用皮肤。",
   "<color=#4CF37BFF>アップグレード</color>を行いますか？": "要进行<color=#4CF37BFF>升级</color>吗？",
   "<color=#4cf37b>HP{0}％回復</color>": "<color=#4cf37b>HP回复{0}％</color>",
@@ -27281,10 +27281,10 @@
   "yyyy/M/d H:mm:ss以降に購入可能": "yyyy/M/d H:mm:ss起可购买",
   "yyyy/MM/dd　HH:mm:ssまで": "yyyy/MM/dd　HH:mm:ss截止",
   "yyyy年MM月dd日HH:mmに解放": "yyyy年MM月dd日HH:mm解锁",
-  "{0}\n{1}制圧で解放": "{0}",
+  "{0}\n{1}制圧で解放": "{0}\n{1}压制后解锁",
   "{0} ～ {1}まで": "{0} ～ {1}截止",
-  "{0}<br>に配置": "配置到{0}",
-  "{0}Fからゲームを<br>開始する": "从{0}F<br>开始游戏",
+  "{0}<br>に配置": "{0}<br>已配置",
+  "{0}Fからゲームを<br>開始する": "从第{0}层<br>开始游戏",
   "{0}\\nが解放されました。再生しますか？": "{0}\\n已解锁。要播放吗？",
   "{0}\\nを入手": "获得{0}",
   "{0}\\nを再生しますか？": "要播放{0}\\n吗？",
@@ -27509,7 +27509,7 @@
   "エラー": "错误",
   "エラーが発生しました。": "发生错误。",
   "エラーが発生しました。\nError Code: {0}": "发生错误。\nError Code: {0}",
-  "エラーが発生しました。エラーコード: {0}": "发生错误。错误代码：{0}",
+  "エラーが発生しました。エラーコード: {0}": "发生错误。错误代码: {0}",
   "エリアの調査が進行し、新しいメインクエスト（周回）が解放されました。": "区域调查有所进展，新的主线关卡（周回）已解锁。",
   "エリア効果": "区域效果",
   "オプション": "选项",
@@ -27806,7 +27806,7 @@
   "喪失耐性: {0}": "丧失耐性: {0}",
   "営業をスキップします。": "跳过营业。",
   "営業回数UPキャンペーン開催中！": "营业次数UP活动举办中！",
-  "営業回数UPキャンペーン開催中！\nあと{0}回営業できます。": "营业次数UP活动举办中！",
+  "営業回数UPキャンペーン開催中！\nあと{0}回営業できます。": "营业次数UP活动举办中！\n还可营业{0}次。",
   "営業終了": "营业结束",
   "営業開始": "开始营业",
   "回復": "恢复",
