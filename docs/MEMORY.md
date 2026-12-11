@@ -53,6 +53,7 @@ zipalign -p -f 4 → apksigner sign（v1+v2+v3，密钥密码见 keys/README.txt
 上传后**三重校验**：① API `digest`（sha256）逐位一致 ② 头/中两处 Range 抽检 md5 一致 ③ `size` 逐字节一致。
 
 **发布命名**：tag `v<游戏版本>-v<modver>-<zh|untl>`，asset `dotabyss-<版本>-mod-v<modver>-<zh|untl>.apk`，标题前缀「【未翻译版】」/「【完成翻译】」。
+同一 Release 小改版不另开 release，asset 加 `_V2`/`_V3` 后缀并在说明末尾加日期段。
 
 ---
 
@@ -67,6 +68,9 @@ zipalign -p -f 4 → apksigner sign（v1+v2+v3，密钥密码见 keys/README.txt
 | `names/zh_Hans.json` | 剧情说话人名条、对话记录 | 角色译名 |
 | `novels/<剧本ID>/zh_Hans.json` | 剧本整行精确匹配 | 剧情正文（行数组） |
 
+脚本名对照：`tools/rebake_translations.py` 是旧名，现在叫 `tools/rebake_v25_zh.py`（默认读 `release/` 里的 untl 母包）。
+人名映射表：`trans_latest/names/zh_Hans.json`（本档也见第七节术语表）。
+
 ### 3.2 核心机制（多次踩坑总结）
 
 1. **TMP 钩子只查 `ui_texts`**，不查 `static`/`names`。static 只服务 MasterData 字段，两套通路不通 → 必须把 static 全表 + names 全表 + ui_texts 路径表全量兜底灌进 `__global__`（`tools/build_global_fallback.py`，幂等）。合并规则：只补缺失不覆盖精修、同原文多译法取多数、跳过单字 key / 无汉字编号型 / 占位假文 / 自映射。做完 `__global__` ≈ 1.8 万条。
@@ -78,15 +82,19 @@ zipalign -p -f 4 → apksigner sign（v1+v2+v3，密钥密码见 keys/README.txt
 7. **窄框标签单字原文不能译长**（`客`→`客人` 会竖排叠压），单字标签保持等字长。
 8. **模板里的 `{0}{1}{2}` 必须保留**，译成硬编码固定串会让界面数值冻结（倒计时恒「1天8小时23分」）。
 9. **纯汉字原文**（如 `提供割合`）以前会被 `NeedsTranslation` 判「无需翻译」连查表都跳过；`TextHooks.cs` 已改为查表不被该标志拦断。
+10. **模板吞前缀（半翻译）**：`{0}` 默认 `.+?` 能吞日文。凡「`{0}` + 数值单位（日/時間/分/秒/週間/年/回/体/人/個/枚/話/フロア/層/階/円/Lv/pt/%/F/G）」的模板，`TemplatePattern.IsNumericTemplate` 已把占位符收紧为 `[\d,，.．]+` —— `あと5個` 不再吐「あと5个」，匹配不上就落回原文。非数值模板（`{0}に出撃します。`，`{0}` 是地名）保持宽松。改这套规则必须跑 SelfTest。
+11. **`{0}フロア` 译「{0}层」，`{0}フロア目` 才译「第{0}层」** —— 原文没有「第」时不要自己加，否则输入「第3フロア」会出「第第3层」。
 
 ### 3.3 缓存与更新
 
 - **启动**：必拉远端 manifest 对账（与 `PreferLocalFiles` 无关），`ui_texts`/`static`/`names` 整表拉取。
 - **`novels` 按需拉**：打开那一话时才按 manifest 哈希逐话比对下载，不是启动批量。
-- `PreferLocalFiles = false` → 云端有新版就下下来覆盖（**客户端正确取值**）。
+- `PreferLocalFiles = false` → 云端有新版就下下来覆盖（**客户端正确取值**，v25-zh 包内就是 false）。
 - `PreferLocalFiles = true` → 本地已存在文件跳过哈希比对直接用，云端改过的旧文件**永不覆盖**，只能手动 push。
+- **设备（平板）当前实际设为 `true`** —— 因为 GitHub raw 的 CDN 旧缓存曾把刚推的新表反覆盖回旧版（看着“没修好”），本地优先能避免。代价：设备不会自动跟云端，改完要手推。
 - 整表译文**只在启动加载一次**，进程内不重读；novels 按话进 `_novels` 缓存，进过一次就不再刷新 → 热推之后**必须重启游戏**。
 - 重启游戏**不会掉登录 token**（加密存在 shared_prefs/playerprefs.xml，已重启验证数十次）。
+- 登录 token 过期需经日本出口重新登录；存档在服务端绑 DMM user_id，不随本地登录态丢失。
 
 ---
 
@@ -126,6 +134,8 @@ adb shell su -c 'ls /sdcard/Android/data/jp.co.fanzagames.dotabyss_x_a.mod/files
 （R18 线另有 `r18-only-novel_` 前缀；1.19.0 资源号 `15619`）
 - **CDN 直连与 7890 机场都 403**，必须走 CF Worker 第二层（p2 worker）；突发并发会触发临时 403，降速重试即恢复。
 - 找新资源号**不要暴力线性扫**，先从现有版本 catalog 的 `m_InternalIds` 读 URL 结构反推。
+- **备用路线**：设备 `UnityCache/Shared/<bucket>/<hash>/__data` 按大小窗口 4k~120k 打包 tar 拉回，UnityPy 遍历 TextAsset（`m_Name` 形如 `evs_/men_/hmn_/hmr_/mas_`+数字，`m_Script` 是整段脚本）；120k~900k 窗口里没有剧本。
+  这条只在拿不到 catalog 时用，能拿 catalog 就用全量枚举。
 
 ### 5.2 五种行类型，一个都不能漏
 
@@ -159,11 +169,19 @@ UnityPy 抽 TextAsset → src/<剧本ID>.json（日文行数组）
 ### 6.1 发版前四项必绿
 
 ```bash
-py -3 tools/jp_lint.py lint --root trans_latest      # 假名 / 汉字标记字 / 占位符越界 / 单字多译 —— 四项全 0
+py -3 tools/jp_lint.py lint --root trans_latest      # 四项全 0（见下）
 dotnet run --project tests/UIDumpMod.SelfTest -c Release -- "trans_latest/ui_texts/zh_Hans.json"
 py -3 tools/glossary.py --root trans_latest --report docs
 py -3 tools/build_manifest.py --root trans_latest && py -3 tools/publish_translations.py
 ```
+
+`jp_lint` 的四项具体是什么：
+1. **假名残留**：译文里出现平假名/片假名
+2. **纯汉字日文标记字**：`総合戦力` 这类日式汉字（靠 268 字标记表）
+3. **占位符越界**：值里的 `{N}` 必须是原文 `{N}` 的子集，多一个就报
+4. **`__global__` 单字 key 译成多字**：逐字渲染会竖排溢位（`朝`→`早上` 那种）
+
+常用参数：`lint --root <目录>`、`--report`、设计性跳过 201 条（占位假文/编号型）。
 
 ### 6.2 审查方法
 
@@ -178,13 +196,17 @@ py -3 tools/build_manifest.py --root trans_latest && py -3 tools/publish_transla
 
 | 错误 | 规模 | 根因 |
 |---|---|---|
-| novels 行错位（跨话整体后移一位） | 10 话 200+ 条 | 原文行被拆/合并后旧译文没重排 |
+| novels 行错位（跨话整体后移一位） | 10 话 200+ 条 | 原文行被拆/合并后旧译文没重排（novels 以**日文原文行**为 key，不是行号）。定位靠 `names` 表的人名映射逐条比对：key 含「ファリス」而 value 缺「法莉丝」即错位，比长度比例/重复检测可靠得多 |
 | 模板译成硬编码固定串 | 50 条 | `{0}{1}{2}` 丢失，倒计时冻结 |
 | `あと*` 模板被批量写死 | 8 条 | 替换脚本误伤真实模板 |
 | `__global__` 单字 key 译多字 | 7 条 | static/names 兜底灌进来的 |
-| 台湾用字「著」 | 1042 文件 6189 处 | 持续态应为「着」 |
-| 繁体残留 | 13 条 | opencc t2s 可检出 |
-| 短原文译长挤竖排 | 2 条 | 窄框标签宽度 |
+| 台湾用字「著」 | 1042 文件 6189 处 | 持续态应为「着」（保留著名/显著/著作/土著/著者/昭著/卓著/遗著/原著/专著） |
+| 繁体残留 | 13 条 | `opencc.OpenCC('t2s')` 逐条 convert 差值检出（opencc 不改「著」，那批单独扫） |
+| 短原文译长挤竖排 | 2 条 | 窄框标签宽度（`客`→`客人`、`野生`→`野性本能`） |
+| 模板吞前缀半翻译 | 22 条泛化模板 | 见 3.2 第 10 条 |
+
+补充：value 末尾孤立的「/」是残留的 `<br>` 标记，可全局正则批量修，不算行错位。
+台湾用字除「著」外还有「介面→界面」「点选→点击」「萤幕→屏幕」「图示→图标」。
 
 ---
 
@@ -228,3 +250,53 @@ py -3 tools/build_manifest.py --root trans_latest && py -3 tools/publish_transla
 
 **每次游戏更新后按顺序推进 → 见 [`TRANSLATION-ORDER.md`](TRANSLATION-ORDER.md)。**
 机制说明见 [`TRANSLATION.md`](TRANSLATION.md)；上游移植步骤见 `UPDATE_SOP.md`；术语全表见 `GLOSSARY.md`。
+
+---
+
+## 十一、工具速查（全在 `tools/`）
+
+| 脚本 | 作用 |
+|---|---|
+| `jp_lint.py lint --root trans_latest` | 四项质量扫描（假名/汉字标记/占位符越界/单字多译） |
+| `build_manifest.py --root trans_latest` | 重算 manifest 哈希 |
+| `publish_translations.py` | `trans_latest` → `translations/` 镜像 + 摘要校验 |
+| `build_global_fallback.py` | static + names + 路径表 全量兜底灌进 `__global__`（幂等） |
+| `glossary.py --root trans_latest --report docs` | 专名一致性校验/重建对照表 |
+| `rebake_v25_zh.py` | 只换译文的 zip 层重烤（+ 同步新 DLL、cfg） |
+| `port_v25.py` | 版本移植脚本（下次升级当模板改） |
+| `dl_all.py` / `dl_miss.py` | 按 bundle 名清单从 CDN 拉剧本（经 CF Worker） |
+| `extract_all.py` | UnityPy 抽 TextAsset → 日文原文 txt |
+| `cat_ids.py` / `cat_hdr.py` | 从设备 catalog 抽全部剧本 bundle 名 / 解 catalog 头 |
+| `scan_aas.py` / `probe_aas.py` | 探测 aas 资源号（**别暴力线性扫**，先从已有 catalog 反推） |
+| `diff_apk.py` / `meta_diff.py` | 两个 APK 逐条目比 zip / 比 `global-metadata.dat` 字符串集 |
+| `gh_commit.py` / `upload_release.py` | 绕 git push 的 Git Data API 提交 / 分块上传 Release asset |
+| `leak2table.py` | LEAK 日志 → 补译 |
+| `noaunpack.py` / `audit_missing.py` | MasterData 读取 / 增量审计 |
+| `il2dis.py` | il2cpp 元数据查询 |
+
+CDN catalog 路径格式：`aas/<资源号>/aa/catalog_1.bin`（可返回 200）；`catalog_1.hash` 里的内容不是拼出该文件名的片段。
+设备上的 catalog 不是明文 JSON，而是自定义分桶压缩格式（文件头 `0x24` 偏移处是 bucket 数）。
+
+`tools/` 下脚本一律用 `__file__` 推导项目根，**禁止硬编码绝对路径**。
+
+**环境限制（Windows）**：bash(MSYS) 里没有 `python`/`python3`，用 Windows `py` 启动器；
+MSYS 对含中文的绝对路径会丢盘符前缀（`D:\…` 变相对路径 `d\…`，曾误建 `G:\d`）——
+中文/空格路径的文件操作一律用 PowerShell + `-LiteralPath`。
+
+---
+
+## 十二、踩坑归档（低频但致命）
+
+| 坑 | 处理 |
+|---|---|
+| 启动卡 NOW LOADING / 初始化失败 | **先装官方原装包做对照**，确认是不是包本身的问题，再回去改包 |
+| 重烤包 md5 与原包不同 | 正常（zip 时间戳差异）。比 **zip 条目 CRC**，不比 md5 |
+| `uploads.github.com` TLS 握手失败 | 大部分节点不行。实测可用：台湾_03、韩国02；日本全系/香港/新加坡/美国大多不通 |
+| Range 抽检拿不到内容 | `browser_download_url` 会 302 到 CDN，curl 必须加 `-L` |
+| 改 Release 说明后原说明消失 | API PATCH 只传 `body` 会整体覆盖，必须先把原 body 读回来拼接 |
+| 设备锁屏停在通知栏 | 游戏进程活着但日志只写 50 字节 bootstrap，必须先解锁进主界面 |
+| 官方说“新增 N 个类型”≠有 N 张可翻译表 | 1.19.0 新增 22 类型实际只 6 张纯 ID 零文本表（表数 424→430），以 `audit_missing.py` 逐表逐字段 diff 为准 |
+| MasterData 首启拉不下来卡 NOW LOADING | 出口带宽十几 KB/s 时 `MasterDataStore.DownloadFirstAsync` 连接超时，官方原装包同样卡 |
+| 大 APK 上传中途被 reset | 不是 GitHub 的问题。先测节点上行，逐节点探 `uploads.github.com`（返回 302/200 才可用）再传 |
+| Clash 切节点 | `PUT http://127.0.0.1:9090/proxies/<组名>`，body `{"name":"<节点>"}`，Header `Authorization: Bearer <secret>`（secret 在 `%APPDATA%\com.follow\clash\shared_preferences.json` 或 `config.yaml`） |
+| 文件名为 Windows 保留名（`nul`）或尾部带空格 | `Test-Path`/`Move-Item` 会被路径规整裁掉；需 `\\?\` 前缀，且源和目标**都**要带（否则 .NET 报跨卷移动无效）。注意 `nul.bak` 也是保留名，Move 会写进空设备 |
