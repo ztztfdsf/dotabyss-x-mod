@@ -1,5 +1,8 @@
 # 翻译机制与数据手册
 
+> **每次游戏更新后按顺序推进翻译 → 见 [`TRANSLATION-ORDER.md`](TRANSLATION-ORDER.md)（译文覆盖顺序表 + 更新日 checklist）。**
+> 下面这份文档讲「翻译机制怎么运作」，ORDER 那份讲「按什么顺序做才不漏」。
+
 > 本文回答四件事：译文放在哪、启动时怎么被加载、出问题看什么日志、想更新该走哪条路。
 > 版本更新的九步流程见 [`UPDATE_SOP.md`](UPDATE_SOP.md)；译名以 [`GLOSSARY.md`](GLOSSARY.md) 为唯一权威。
 
