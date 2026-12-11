@@ -28,7 +28,10 @@
 |---|---|
 | 官方包名 | `jp.co.fanzagames.dotabyss_x_a` |
 | mod 包名 | `jp.co.fanzagames.dotabyss_x_a.mod` |
-| 共存 | **不能共存**（包名/权限冲突），装一个必卸另一个，核心破解也绕不过 |
+| 共存 | **可以共存（v26 / 1.19.1 起）**——前提是把包内三个东西一起改到 `.mod` 命名空间：① 2 个自定义权限（`<包名>.permission.C2D_MESSAGE`、`<包名>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`）② 3 个 provider authority（`uniwebview_fileprovider` / `firebaseinitprovider` / `adjust`）。
+  **只改包名不改权限会 `INSTALL_FAILED_DUPLICATE_PERMISSION`**（Android 13+ 的 `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` 自动带原包名前缀）；**只改权限不改 authority 会 `INSTALL_FAILED_CONFLICTING_PROVIDER`**。
+  更早的 v25 及以前版本没改这些，两个包互顶，装一个必须卸另一个 |
+| 桌面显示名 | mod 版 v26 起为「ドットアビスX 汉化」，官方版为「ドットアビスX for Android」 |
 | 签名 keystore | `keys/modkey-v2.jks`，alias `abyssmod`，证书线 `8fb9c845…` |
 | 平板 | 联想平板，已装核心破解（CorePatch），可无视签名覆盖安装；分辨率 3200×1440，锁屏无密码 |
 | 官方 APK 端点 | `https://dl-app.games.dmm.com/android/jp.co.fanzagames.dotabyss_x_a?stamp=<unix时间戳>` |
@@ -242,7 +245,8 @@ py -3 tools/build_manifest.py --root trans_latest && py -3 tools/publish_transla
 |---|---|
 | v24 | 1.18.0 |
 | v25（untl） | 1.19.0 移植，未翻译版（已被取代） |
-| v25-zh | 1.19.0 完整汉化，242,897,386 B，`__global__` 18874 条，novels 1537 话 |
+| v25-zh | 1.19.0 完整汉化，242,897,386 B（V3），`__global__` 18874 条，novels 1537 话 |
+| v26-zh | 1.19.1 完整汉化，240,865,213 B，`__global__` 18883 条，novels 1537 话；**首次可与官方包共存**（权限/provider 改 `.mod` 命名空间）+ 显示名「ドットアビスX 汉化」 |
 
 ---
 
@@ -296,6 +300,8 @@ MSYS 对含中文的绝对路径会丢盘符前缀（`D:\…` 变相对路径 `d
 | 改 Release 说明后原说明消失 | API PATCH 只传 `body` 会整体覆盖，必须先把原 body 读回来拼接 |
 | 设备锁屏停在通知栏 | 游戏进程活着但日志只写 50 字节 bootstrap，必须先解锁进主界面 |
 | 官方说“新增 N 个类型”≠有 N 张可翻译表 | 1.19.0 新增 22 类型实际只 6 张纯 ID 零文本表（表数 424→430），以 `audit_missing.py` 逐表逐字段 diff 为准 |
+| 装机后启动秒退（`network_security_config` 找不到） | 官方包的 `res/` 是**混淆文件名**（`res/0C.xml`），apktool 重编的 `resources.arsc` 指向**标准路径**（`res/xml/network_security_config.xml`）。只换 arsc 不换 res 必崩 → `res/` + `resources.arsc` + `AndroidManifest.xml` + `classes*.dex` 必须**整套来自 apktool 重编产物**，其余（assets/lib）才从官方包拿 |
+| 装官方包报 `INSTALL_FAILED_DUPLICATE_PERMISSION` | 不是包名冲突，是权限名冲突：`<包名>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` 和 `<包名>.permission.C2D_MESSAGE` 两个包都声明了 → 权限名也要加 `.mod`；另外 3 个 provider authority 不加会 `CONFLICTING_PROVIDER` |
 | MasterData 首启拉不下来卡 NOW LOADING | 出口带宽十几 KB/s 时 `MasterDataStore.DownloadFirstAsync` 连接超时，官方原装包同样卡 |
 | 大 APK 上传中途被 reset | 不是 GitHub 的问题。先测节点上行，逐节点探 `uploads.github.com`（返回 302/200 才可用）再传 |
 | Clash 切节点 | `PUT http://127.0.0.1:9090/proxies/<组名>`，body `{"name":"<节点>"}`，Header `Authorization: Bearer <secret>`（secret 在 `%APPDATA%\com.follow\clash\shared_preferences.json` 或 `config.yaml`） |

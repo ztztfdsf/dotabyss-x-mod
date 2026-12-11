@@ -1,0 +1,134 @@
+"""1.19.1 移植：官方 1.19.1 + 上一版 mod 的 LemonLoader 树 → 纯 zip 层组装。
+
+用法：py -3 tools/port_1191.py
+
+输入（脚本内常量，版本升级时改）：
+  官方包      build/official-1.19.1.apk
+  apktool 产物 build/rebuilt-1191.apk     （manifest 包名/权限已改 .mod、dex UA 正则已改）
+  上一版 mod  release/dotabyss-1.19.0-mod-v25-untl.apk   （LemonLoader 树来源）
+
+手术点（对比 1.19.0 的增量点：**权限名也要加 .mod**，否则装官方包时
+INSTALL_FAILED_DUPLICATE_PERMISSION —— 两个包都声明 jp.co.fanzagames.dotabyss_x_a.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION）：
+  manifest    包名 + 2 个自定义权限 + 3 个 provider authority 全部加 .mod（apktool 重编完成）
+  dex         AuthWebViewKt UA 正则加 \\.mod$|（apktool 重编完成）
+  lib         删 armeabi-v7a / x86；libmain.so 换 LemonLoader 引导库
+  Toast       AbyssMod.dll 版本串 1.19.0 → 1.19.1（同长 UTF-16 才换）
+  译文        trans_latest 全量烤入 deployment/UserData/AbyssMod/translations/
+"""
+import os
+import sys
+import time
+import zipfile
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BUILD = os.path.join(REPO, "build")
+OFFICIAL = os.path.join(BUILD, "official-1.19.1.apk")
+REBUILT = os.path.join(BUILD, "rebuilt-1191.apk")
+PREV_MOD = os.path.join(REPO, "release", "dotabyss-1.19.0-mod-v25-untl.apk")
+OUT = os.path.join(BUILD, "out-v26-unsigned.apk")
+TRANS = os.path.join(REPO, "trans_latest")
+PREFIX = "assets/LemonLoader/deployment/UserData/AbyssMod/translations/"
+REPLACE = {"AndroidManifest.xml", "classes.dex", "classes2.dex", "resources.arsc"}
+# apktool 重编的 res/ 与 resources.arsc 是**自洽的一套**：只换 arsc 不换 res 会在启动时
+# 抛 Resources$NotFoundException（res/xml/network_security_config.xml），所以 res/ 必须一起换；
+# 而且官方包的 res 是混淆名（res/0C.xml），重编 arsc 指向标准路径，两套混搭必崩 → res 全部用 rebuilt。
+# 官方包里的 libmain.so 是 6.7KB stub，必须换成 LemonLoader 引导库
+LIBMAIN = "lib/arm64-v8a/libmain.so"
+OLD_VER, NEW_VER = "1.19.0", "1.19.1"
+SKIP_PREFIX = ("META-INF/", "lib/armeabi-v7a/", "lib/x86/", "lib/x86_64/")
+
+
+def main():
+    zo = zipfile.ZipFile(OFFICIAL)
+    zr = zipfile.ZipFile(REBUILT)
+    zp = zipfile.ZipFile(PREV_MOD)
+
+    replaced = {i.filename: i for i in zr.infolist()}
+    missing = REPLACE - set(replaced)
+    if missing:
+        sys.exit(f"rebuilt 包缺 {missing}")
+
+    exported = set()
+    stats = {"official": 0, "replaced": 0, "lemon": 0, "trans": 0}
+
+    with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as out:
+        # 1) 官方包全量（跳 META-INF / 32 位库 / res）
+        #    res 必须整体用 apktool 重编的：官方包 res 是混淆文件名（res/0C.xml），
+        #    重编 arsc 指向的是标准路径（res/xml/network_security_config.xml），两套混搭会启动崩。
+        for i in zo.infolist():
+            if i.filename.endswith("/"):
+                continue
+            if any(i.filename.startswith(s) for s in SKIP_PREFIX):
+                continue
+            if i.filename == LIBMAIN:  # 稍后换引导库，避免 zip 重名条目
+                continue
+            if i.filename.startswith("res/") or i.filename in REPLACE:
+                continue  # 从 rebuilt 写
+            out.writestr(i.filename, zo.read(i.filename))
+            stats["official"] += 1
+            exported.add(i.filename)
+
+        # 1b) rebuilt 的 res/ + manifest + dex + arsc（自洽的一套）
+        for i in zr.infolist():
+            if i.filename.endswith("/"):
+                continue
+            if not (i.filename.startswith("res/") or i.filename in REPLACE):
+                continue
+            out.writestr(i.filename, zr.read(i.filename))
+            stats["replaced"] += 1
+            exported.add(i.filename)
+
+        # 2) 上一版 mod 的 LemonLoader 树（跳过译文目录，后面按权威树重烤）
+        for i in zp.infolist():
+            if not i.filename.startswith("assets/LemonLoader/") or i.filename.endswith("/"):
+                continue
+            if i.filename.startswith(PREFIX):
+                continue
+            data = zp.read(i.filename)
+            # libmain.so 换成 LemonLoader 引导库
+            out.writestr(i.filename, data)
+            stats["lemon"] += 1
+
+        # 3) libmain.so：arm64 用旧 mod 的引导库
+        out.writestr(LIBMAIN, zp.read(LIBMAIN))
+        print(f"libmain.so <- 旧 mod，{len(zp.read(LIBMAIN))} B")
+
+        # 4) 译文全量
+        for root, _, fs in os.walk(TRANS):
+            for f in fs:
+                p = os.path.join(root, f)
+                rel = os.path.relpath(p, TRANS).replace(os.sep, "/")
+                out.writestr(PREFIX + rel, open(p, "rb").read())
+                stats["trans"] += 1
+
+    print("组装完成:", {k: v for k, v in stats.items()})
+    print(f"{OUT}  {os.path.getsize(OUT):,} B")
+
+    # 5) Toast 版本串（必须在 zip 外改，单独重写那个条目）
+    _bump_toast(OUT)
+
+
+def _bump_toast(apk):
+    target = "assets/LemonLoader/deployment/Mods/AbyssMod/AbyssMod.dll"
+    z = zipfile.ZipFile(apk)
+    d = z.read(target)
+    o, n = OLD_VER.encode("utf-16-le"), NEW_VER.encode("utf-16-le")
+    c = d.count(o)
+    if c != 1:
+        print(f"!! Toast 串命中 {c} 处（不是 1），跳过版本串替换")
+        return
+    nd = d.replace(o, n, 1)
+    tmp = apk + ".tmp"
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as out:
+        for i in z.infolist():
+            data = nd if i.filename == target else z.read(i.filename)
+            out.writestr(i, data)
+    z.close()
+    os.replace(tmp, apk)
+    print(f"Toast {OLD_VER} -> {NEW_VER} OK")
+
+
+if __name__ == "__main__":
+    main()

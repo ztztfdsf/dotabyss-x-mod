@@ -106,7 +106,15 @@ cp -r trans-out/novels/*            dl-<ver>.out/assets/LemonLoader/deployment/U
 1. **payload.json 检查**（首启释放清单）：新增目录/顶层目录必须能被释放
    （实测 loader 会枚举整个 `deployment/` 并记进 `.lemonloader-deployment-state`，
    `deploymentFiles` 只覆盖个别文件的 policy；但**新增顶层目录仍要实弹冷装确认**）
-2. manifest：包名加 `.mod` 后缀（共存）+ `AuthWebViewKt` UA 正则剥 `.mod`（smali 里要写 `\\.mod`，双层转义）
+2. manifest：**包名 + 2 个自定义权限 + 3 个 provider authority 一起加 `.mod`**，少改一类就装不上：
+   - `package="<原包名>".mod`
+   - `<permission android:name="<原包名>.permission.C2D_MESSAGE">` / `...".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"`（各自还有一条 `uses-permission`）
+     → 不改会 `INSTALL_FAILED_DUPLICATE_PERMISSION`（Android 13+ 这个权限自动带原包名前缀）
+   - `<provider android:authorities="<原包名>.uniwebview_fileprovider|firebaseinitprovider|adjust">`
+     → 不改会 `INSTALL_FAILED_CONFLICTING_PROVIDER`
+   全改完才能和官方包**同时装在设备上**（v26 / 1.19.1 起已实测通过）。
+   顺手可把 `android:label` 从 `@string/app_name` 改成写死的区分名（如「ドットアビスX 汉化」）。
+   + `AuthWebViewKt` UA 正则剥 `.mod`（smali 里要写 `\\.mod`，双层转义）
 3. Toast 版本串：AbyssMod.dll `#US` 堆同长替换（字符数必须一致，否则元数据位移）
 4. 只留 arm64（删 armeabi-v7a / x86）
 5. `zipalign -p -f 4` → `apksigner` 用 `keys/modkey-v2.jks`（CN=AbyssMod Archive v2，alias `abyssmod`，密码见 `keys/README.txt`）
