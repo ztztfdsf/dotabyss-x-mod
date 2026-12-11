@@ -158,9 +158,12 @@ def load_markers(args):
 PLACEHOLDER = re.compile(r"\{(\d+)\}")
 
 
+GLOBAL_LABEL = "ui_texts/zh_Hans.json:__global__"
+
+
 def cmd_lint(args):
     markers = load_markers(args)
-    kana_hits, marker_hits, ph_hits = [], [], []
+    kana_hits, marker_hits, ph_hits, single_hits = [], [], [], []
     total = 0
     skipped = 0
     for label, jp, zh in iter_pairs(args.root):
@@ -170,6 +173,11 @@ def cmd_lint(args):
         zk = set(PLACEHOLDER.findall(zh))
         if zk - jk:
             ph_hits.append((label, jp, zh, sorted(zk - jk)))
+        # ④ 逐字渲染雷区：剧情正文是「一个字一个 TMP 对象」，__global__ 的单字 key
+        #    会命中正文单字；值多于 1 字时字格只有一格宽 → TMP 折行竖排、叠压对话框
+        #    （实例：__global__['朝']='早上' 让「朝镜头露出…」变成竖排「早 / 上」）。
+        if label == GLOBAL_LABEL and len(jp) == 1 and len(zh) != 1:
+            single_hits.append((label, jp, zh))
         if is_design_skip(label, jp, zh):
             skipped += 1
             continue
@@ -190,10 +198,13 @@ def cmd_lint(args):
     print(f"③ 占位符越界（值里有原文没有的花括号）{len(ph_hits)} 条")
     for label, jp, zh, extra in ph_hits[:args.show]:
         print(f"   [多余 {','.join('{'+e+'}' for e in extra)}] {label} | {jp[:24]} → {zh[:40]}")
+    print(f"④ __global__ 单字 key 被译成多字（逐字渲染会竖排溢位）{len(single_hits)} 条")
+    for label, jp, zh in single_hits[:args.show]:
+        print(f"   [单字] {label} | {jp} → {zh}")
     if len(kana_hits) + len(marker_hits) + len(ph_hits) > args.show:
         print("   …（--show 可调大）")
     print()
-    bad = len(kana_hits) + len(marker_hits) + len(ph_hits)
+    bad = len(kana_hits) + len(marker_hits) + len(ph_hits) + len(single_hits)
     print("结论：" + ("✅ 零残留" if not bad else f"❌ 需修 {bad} 条"))
     return 0 if not bad else 1
 
