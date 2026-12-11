@@ -64,9 +64,16 @@ namespace UIDumpMod.Translation
         private static PathEntry MakeEntry(Dictionary<string, string> texts)
         {
             var entry = new PathEntry { Texts = texts };
+            int seq = 0;
             foreach (var t in texts)
                 if (TemplatePattern.HasPlaceholder(t.Key))
-                    (entry.Patterns ??= new List<TemplatePattern>()).Add(new TemplatePattern(t.Key, t.Value));
+                    (entry.Patterns ??= new List<TemplatePattern>()).Add(new TemplatePattern(t.Key, t.Value, seq++));
+            // 按具体度降序：字面量长的模板先试，避免泛化模板把前缀吞进占位符
+            // （"{0}日{1}時間{2}分" 吃掉 "ミッション終了まで あと27" → 前缀原样显日文）。
+            // List.Sort 不稳定，同具体度用 Sequence 保序，保证每次加载结果可复现。
+            entry.Patterns?.Sort((a, b) => a.Specificity != b.Specificity
+                ? b.Specificity.CompareTo(a.Specificity)
+                : a.Sequence.CompareTo(b.Sequence));
             return entry;
         }
 

@@ -15,10 +15,36 @@ namespace UIDumpMod.Translation
         private readonly Regex _source;
         private readonly string _translated;
 
-        public TemplatePattern(string sourceTemplate, string translatedTemplate)
+        /// <summary>
+        /// 模板的「具体度」= 去掉占位符后剩下的字面量字数。
+        ///
+        /// 为什么需要：模板是「首个命中即返回」，而占位符是 (.+?)，
+        /// 泛化模板会把具体模板该吃的文本连前缀一起吞掉。
+        /// 实例：__global__ 里的 "{0}日{1}時間{2}分" 把
+        /// "ミッション終了まで あと27日17時間26分" 整串匹配成
+        /// {0}="ミッション終了まで あと27"，输出 "ミッション終了まで あと27天17小时26分"
+        /// —— 前缀原模原样留在屏幕上。
+        /// 修法：按具体度降序排序，字面量长的先试（见 UiTextTable.MakeEntry）。
+        /// </summary>
+        public int Specificity { get; }
+
+        /// <summary>原始插入顺序，作为同具体度时的稳定排序依据。</summary>
+        public int Sequence { get; }
+
+        public TemplatePattern(string sourceTemplate, string translatedTemplate, int sequence = 0)
         {
             _source = new Regex(ToRegex(sourceTemplate), RegexOptions.Compiled | RegexOptions.CultureInvariant);
             _translated = translatedTemplate;
+            Sequence = sequence;
+            Specificity = sourceTemplate.Length - LiteralLength(sourceTemplate);
+        }
+
+        /// <summary>占位符（含花括号与数字）占掉的字符数。</summary>
+        private static int LiteralLength(string template)
+        {
+            var n = 0;
+            foreach (Match m in Placeholder.Matches(template)) n += m.Length;
+            return n;
         }
 
         public static bool HasPlaceholder(string s) => Placeholder.IsMatch(s);
