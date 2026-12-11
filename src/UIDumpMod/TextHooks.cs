@@ -66,15 +66,17 @@ namespace UIDumpMod
                     Write(tmp, legacy, forced, PathOf(comp.transform), text);
                     return;
                 }
-                if (!JapaneseText.NeedsTranslation(text)) return;
-
+                // 2026-12-10：查表不得被 NeedsTranslation 拦住。
+                // 纯汉字日文（提供割合/装備一覧）不含假名也不含标记字时 NeedsTranslation 为假，
+                // 旧逻辑直接 return，导致「表里有译文却永远不命中」——先查表，查不到再退回日文判定。
                 var path = PathOf(comp.transform);
                 string zh = null;
                 bool ok = (Core.Table != null && Core.Table.TryTranslate(path, text, out zh))
-                          || (Core.Table != null && Core.Table.TryTranslateGlobal(text, out zh))
-                          || FragmentTranslator.TryTranslate(text, out zh);
+                          || (Core.Table != null && Core.Table.TryTranslateGlobal(text, out zh));
+                if (!ok && JapaneseText.NeedsTranslation(text))
+                    ok = FragmentTranslator.TryTranslate(text, out zh);
                 if (ok) Write(tmp, legacy, zh, path, text);
-                else ReportLeak(tag, path, text);
+                else if (JapaneseText.NeedsTranslation(text)) ReportLeak(tag, path, text);
             }
             catch { }
         }
