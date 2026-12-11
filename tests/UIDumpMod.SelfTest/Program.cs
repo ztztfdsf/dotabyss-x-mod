@@ -43,11 +43,37 @@ Check("suffix + (Clone)", T("Root/Scene_NetherTop(Clone)/Menu/Label", "深淵"),
 Check("尾随换行 Trim 重试", T("X/Scene_NetherTop/Menu/Label", "深淵\n"), "深渊");
 Check("双占位符模板", T("X/Scene_NetherTop/Menu/Label", "あと3時間15分"), "剩余3小时15分");
 Check("单占位符模板", T("Engine/View/Canvas/Popup_Floor(Clone)/Text", "101フロア目"), "第101层");
+Check("单占位符模板: 带日文前缀不再吐「第あと3层」", T("Engine/View/Canvas/Popup_Floor(Clone)/Text", "あと3フロア目"), null);
 Check("重复占位符必须相同", T("A/Popup_Floor/Text", "1と2"), null);
 Check("重复占位符相同才命中", T("A/Popup_Floor/Text", "1と1"), "1和1");
 Check("路径不匹配", T("Other/Label", "深淵"), null);
 Check("通配符 key 不归 UIDumpMod", T("Wild/x/Text", "ワイルド"), null);
 Check("前缀不是后缀", T("Scene_NetherTop/Menu/Label/Extra", "深淵"), null);
+
+// ---------- leading-{0} + 数值单位：收紧占位符（2026-12-12 半翻译根因）----------
+// 占位符原本是 (.+?)，会把「日文前缀 + 数字」整个吞进 {0}，
+// 导致「あと5個」输成「あと5个」（前缀原样留屏）。
+// 修法：模板以 {0} 打头且紧跟数值单位时，占位符收紧到 [\d,，.．]+。
+var numTable = UiTextTable.FromJson(JsonSerializer.Serialize(new Dictionary<string, Dictionary<string, string>>
+{
+    ["__global__"] = new()
+    {
+        ["{0}個"] = "{0}个",
+        ["{0}回"] = "{0}次",
+        ["{0}時間"] = "{0}小时",
+        ["{0}日{1}時間{2}分"] = "{0}天{1}小时{2}分",
+        ["{0}に出撃します。"] = "向{0}出击。",   // 非数值：{0} 是地名，必须保持宽松
+        ["あと{0}個"] = "剩余{0}个",
+    },
+}));
+string N(string text) => numTable.TryTranslateGlobal(text, out var r) ? r : null;
+Check("数值模板: 纯数字正常命中", N("5個"), "5个");
+Check("数值模板: 日文前缀不再被吞（不吐半翻译）", N("あと5個"), "剩余5个");
+Check("数值模板: 无前缀变体时宁可不译，也不吐「あと5个」", N("まだ5個"), null);
+Check("数值模板: 全角数字", N("５個"), "５个");
+Check("数值模板: 多占位符全收紧", N("2日03時間40分"), "2天03小时40分");
+Check("数值模板: 带前缀的多占位符不误吞", N("あと2日03時間40分"), null);
+Check("非数值模板保持宽松（{0}是地名）", N("深渊に出撃します。"), "向深渊出击。");
 
 // ---------- 全局值级表（TextData 本地化层）----------
 var withGlobal = UiTextTable.FromJson(JsonSerializer.Serialize(new Dictionary<string, Dictionary<string, string>>
