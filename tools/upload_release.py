@@ -21,12 +21,12 @@ T = load_token()
 P = {'http': 'http://127.0.0.1:7890', 'https': 'http://127.0.0.1:7890'}
 H = {"Authorization": "Bearer " + T, "Accept": "application/vnd.github+json"}
 
-# 用法：py -3 tools/upload_release.py <apk路径> <release_id>
+# 用法：py -3 tools/upload_release.py <apk路径> <release_id> [asset名]
 APK = sys.argv[1] if len(sys.argv) > 2 else os.path.join(REPO, "release", "dotabyss-1.19.0-mod-v25-zh.apk")
-NAME = os.path.basename(APK)
 RID = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+NAME = sys.argv[3] if len(sys.argv) > 3 else os.path.basename(APK)
 if not RID:
-    sys.exit("用法: py -3 tools/upload_release.py <apk> <release_id>")
+    sys.exit("用法: py -3 tools/upload_release.py <apk> <release_id> [asset名]")
 size = os.path.getsize(APK)
 print("size", size, flush=True)
 
