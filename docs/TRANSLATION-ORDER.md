@@ -174,7 +174,7 @@ grep -a '\[LEAK\]' Latest.log | grep -v 'MessageMaterialNovelText'
 grep -a 'Scenario is not translated yet' Latest.log
 ```
 
-### 漏翻的六类根因（按出现频率排序）
+### 漏翻的七类根因（按出现频率排序）
 
 | 类 | 现象 | 修法 |
 |---|---|---|
@@ -184,6 +184,36 @@ grep -a 'Scenario is not translated yet' Latest.log
 | **D 被判无需翻译** | 纯汉字（如 `提供割合`）被 `NeedsTranslation` 拦掉 | 已在 `TextHooks` 去掉该拦截 |
 | **E 口径分裂** | 同原文多套译法，界面自相矛盾 | `glossary.py` 统一 |
 | **F 模板吞前缀** | **半翻译**：`あと5個`→「あと5个」、`第3話`→「第第3话」 | 见下方「模板贪婪」 |
+| **G 剧本说话人** | **正文翻了、人名框还是日文**（如对话记录里 `子ども`/`司祭`） | 说话人名是剧本 CSV **第 2 列**，独立于正文第 3 列，从来没进过任何表 → 全量抽出来补进 `__global__` |
+
+### G 类：说话人名（第 2 列）—— 每个版本都要重扫
+
+剧本行格式：`message,<说话人名>,<正文>,<voiceId>,<mcv>,<立绘id>`。
+`l2dmessage` / `dotmessage` 同样第 2 列是说话人名。以前只抽第 3 列正文，名字框走 UIDumpMod 的 TMP 查表，
+表里没有就原样显日文——**日志也不会报 LEAK**（名字框被 hook 了但查不到不记日志），所以只能主动扫。
+
+```bash
+py -3 - <<'PY'
+import json,glob,os,sys,collections
+sp=collections.Counter()
+for f in glob.glob('build/novel_src/_alldl_raw/*.txt'):
+    for line in open(f,encoding='utf-8',errors='replace'):
+        p=line.rstrip('\n').split(',')
+        if p and p[0] in ('message','l2dmessage','dotmessage') and len(p)>1 and p[1].strip():
+            sp[p[1]]+=1
+gl=json.load(open('trans_latest/ui_texts/zh_Hans.json',encoding='utf-8'))['__global__']
+nm=json.load(open('trans_latest/names/zh_Hans.json',encoding='utf-8'))
+for k,v in sp.items():
+    if k not in gl and k not in nm: print(v,k)
+PY
+```
+
+规范（与项目既有惯例一致）：
+- **ruby 标签保留、里面译中文**：`イライザ<娼館>` → `伊莱莎<娼馆>`、`ハツネ<コスチューム>` → `初音<服装>`
+- **字母编号用全角**：`盗賊Ａ` → `盗贼Ａ`、`観客Ｃ` → `观众Ｃ`
+- **组合名用原文的连接符**：`フレア・アクア` → `芙蕾尔・阿库娅`（中点）、`アクア＆フレア` → `阿库娅＆芙蕾尔`（全角＆）
+- **人名框宽度紧，译文不能比原文长**：`子ども`(3)→`小孩`(2) ✓、`子どもの母親`(6)→`小孩的母亲`(5) ✓
+- 杂鱼 NPC 名（`ゴロツキ`→混混、`町の男`→镇上男子）也要翻，不能留日文
 
 ### 模板贪婪（F 类）—— 半翻译，比不译更难受
 
@@ -348,7 +378,7 @@ adb shell md5sum …    # 必须与本地逐位一致
 [ ] 5  catalog 全量剧本清单 → 5 种行类型全抽 → 缺失清单 → 翻译 → 复审
 [ ] 5b 尾部空白别名键已补
 [ ] 6  names 新增角色名
-[ ] 7  设备实跑抓 LEAK，按 A~F 六类归因，逐条修
+[ ] 7  设备实跑抓 LEAK，按 A~G 七类归因，逐条修（G 类说话人名要单独扫，日志不报）
 [ ] 7b 模板自查：新增/修改的 {0} 模板有没有吐半翻译（数值单位是否已收紧、前缀变体是否齐）
 [ ] 8  build_global_fallback 兜底合并
 [ ] 9  jp_lint 四项 0 / SelfTest PASS / glossary / manifest / publish 全绿
