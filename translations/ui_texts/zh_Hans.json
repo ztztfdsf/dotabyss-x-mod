@@ -9786,7 +9786,7 @@
   "探索隊\n": "探索队\n"
  },
  "Engine/View/Canvas/Front/PopupService/NormalRoot/Popup_NetherRewards(Clone)/Box/Contents/Box/Anim/List01/ScrollerH/Container/CellView(Clone)/List_NetherReward/Text": {
-  "{0}フロア": "第{0}层"
+  "{0}フロア": "{0}层"
  },
  "Engine/View/Canvas/Front/PopupService/NormalRoot/Popup_NetherRewards(Clone)/Box/Contents/Box/Anim/List02/Banner/Text": {
   "報酬受け取り期間：～{0}": "奖励领取期间：～{0}"
@@ -9798,7 +9798,7 @@
   "キャンセル": "取消"
  },
  "Engine/View/Canvas/Front/PopupService/NormalRoot/Popup_NetherRewards/Box/Contents/Box/Anim/List01/ScrollerH/Container/CellView/List_NetherReward/Text": {
-  "{0}フロア": "第{0}层"
+  "{0}フロア": "{0}层"
  },
  "Engine/View/Canvas/Front/PopupService/NormalRoot/Popup_NetherRewards/Box/Contents/Box/Anim/List02/Banner/Text": {
   "報酬受け取り期間：～{0}": "奖励领取期间：～{0}"
@@ -45983,7 +45983,7 @@
   "ランク": "级别",
   "シリアルコード": "兑换码",
   "メニュー": "菜单",
-  "{0}フロア": "第{0}层",
+  "{0}フロア": "{0}层",
   "ストーリーをスキップします。": "将跳过剧情。",
   "バトル": "战斗",
   "サウンド": "声音",
@@ -46108,7 +46108,16 @@
   "プレイヤーID：": "玩家ID：",
   "マスタリー": "精通",
   "はずす": "卸下",
-  "ラインナップ": "阵容一览"
+  "ラインナップ": "阵容一览",
+  "あと{0}個": "剩余{0}个",
+  "あと{0}回": "剩余{0}次",
+  "あと{0}枚": "剩余{0}枚",
+  "あと{0}体": "剩余{0}只",
+  "あと{0}話": "剩余{0}话",
+  "第{0}話": "第{0}话",
+  "第{0}フロア": "第{0}层",
+  "第{0}層": "第{0}层",
+  "第{0}階": "第{0}层"
  },
  "mileage_Stamp/Button_Stamp/RootUI/Parts/Text": {
   "ボーナススタンプ": "奖励印章"
