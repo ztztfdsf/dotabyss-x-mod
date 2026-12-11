@@ -33,6 +33,20 @@ namespace UIDumpMod.Translation
                 if (entry.Texts.TryGetValue(t, out result)) return true;
                 if (entry.Texts.TryGetValue(t.Trim(), out result)) return true;
             }
+            // 全角/半角冒号：表里写 "戦力: {0}"，运行时传的是 "戦力：9999"（全角）——
+            // 死键整整一批。两个方向各试一次（中文输入法习惯用全角，日文 UI 也用全角）。
+            if (text.Contains(':'))
+            {
+                var t = text.Replace(':', '：');
+                if (entry.Texts.TryGetValue(t, out result)) return true;
+                if (entry.Texts.TryGetValue(t.Trim(), out result)) return true;
+            }
+            if (text.Contains('：'))
+            {
+                var t = text.Replace('：', ':');
+                if (entry.Texts.TryGetValue(t, out result)) return true;
+                if (entry.Texts.TryGetValue(t.Trim(), out result)) return true;
+            }
             return false;
         }
     }

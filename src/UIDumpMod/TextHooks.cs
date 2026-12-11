@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using HarmonyLib;
 using MelonLoader;
 using Il2CppTMPro;
@@ -26,6 +27,14 @@ namespace UIDumpMod
 
         /// <summary>重入保护：我们自己回写 .text 会再次触发 setter hook。</summary>
         private static bool _writing;
+
+        /// <summary>
+        /// 列表里的「物品名 ×N」是运行时拼的（例：【連合迎撃戦】挑戦券(期間限定) ×1），
+        /// 整串查表永远 miss，但剥掉数量后物品名本身是有译文的。
+        /// 所以最后一次兼底：剥尾数量 → 查表 → 查到就把数量原样接回去。
+        /// </summary>
+        private static readonly Regex CountSuffix =
+            new Regex(@"^(?<body>.+?)(?<sep>\s*[×xX＊]\s*)(?<num>\d+)$", RegexOptions.Compiled);
 
         // ---------- Harmony 挂载 ----------
 
@@ -74,11 +83,29 @@ namespace UIDumpMod
                 bool ok = (Core.Table != null && Core.Table.TryTranslate(path, text, out zh))
                           || (Core.Table != null && Core.Table.TryTranslateGlobal(text, out zh));
                 if (!ok && JapaneseText.NeedsTranslation(text))
+                    ok = TryWithoutCountSuffix(path, text, out zh);
+                if (!ok && JapaneseText.NeedsTranslation(text))
                     ok = FragmentTranslator.TryTranslate(text, out zh);
                 if (ok) Write(tmp, legacy, zh, path, text);
                 else if (JapaneseText.NeedsTranslation(text)) ReportLeak(tag, path, text);
             }
             catch { }
+        }
+
+        /// <summary>「物品名 ×N」→ 剥数量查表 → 接回数量。</summary>
+        private static bool TryWithoutCountSuffix(string path, string text, out string result)
+        {
+            result = null;
+            var m = CountSuffix.Match(text);
+            if (!m.Success) return false;
+            var body = m.Groups["body"].Value;
+            if (string.IsNullOrEmpty(body)) return false;
+            string zh = null;
+            bool ok = (Core.Table != null && Core.Table.TryTranslate(path, body, out zh))
+                      || (Core.Table != null && Core.Table.TryTranslateGlobal(body, out zh));
+            if (!ok) return false;
+            result = zh + m.Groups["sep"].Value + m.Groups["num"].Value;
+            return true;
         }
 
         private static void Write(TMP_Text tmp, Text legacy, string zh, string path, string original)
