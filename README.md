@@ -52,6 +52,21 @@ src/UIDumpMod/        UIDumpMod 源码（.NET 10；Core + TextHooks + Translatio
 src/AbyssModPatcher/  对原作者 AbyssMod/Utility 二进制做 IL 手术的工具（修复新 interop 下的崩溃点）
 tests/UIDumpMod.SelfTest/  翻译逻辑自测（PC 端可跑，改逻辑先过它）
 tools/  novel_pull.py     — 版本更新时剧情拉取/解包/合并流水线（SOP ⑤）
+        """ 剧本工具链（catalog 全量枚举路线）"""
+        cat_ids.py        — 从 catalog 抽全部剧本 bundle 名（带 md5）
+        cat_hdr.py        — 解析 catalog 二进制头（Keys / InternalIdPrefixes）
+        scan_aas.py       — 扫 aas 资源号（catalog_1.hash 探测）
+        probe_aas.py      — 经 CF Worker 单号探测是否存在
+        dl_all.py         — 拉全量 1537 个剧本 bundle → build/novel_bundles
+        dl_miss.py        — 只拉缺失清单（参数：bundle 名 json）
+        extract_all.py    — UnityPy 抽 TextAsset → build/novel_src/<nid>.txt
+        """ 打包与发布 """
+        rebake_v25_zh.py  — 只换译文的 zip 层重烤（母包 → build/ 下）
+        port_v25.py       — 1.19.0 移植脚本（下次版本升级当模板改）
+        diff_apk.py       — 两个 APK 逐条目比 zip（新增/删除/CRC 变化）
+        meta_diff.py      — 两个包的 global-metadata.dat 字符串集 diff
+        gh_commit.py      — 绕过 git push 的 Git Data API 提交
+        upload_release.py — 分块上传 APK 到 GitHub Release（走 7890）
         leak2table.py     — LEAK 日志 → ui_texts 补译维护工具
         glossary.py       — 专有名词一致性校验/统一工具
         glossary-fix.json — 人工确认的译名统一表
@@ -68,6 +83,8 @@ docs/   GLOSSARY.md       — 专有名词对照表（唯一权威译名来源�
         MEMORY.md         — 项目记忆总档（工作区/构建/机制/设备/术语/发布，唯一权威）
         SIGNING.md        — 签名线、密钥位置与备份、重签命令、换线影响
         AbyssMod.decompiled.cs（原作者 mod 的反编译参考，只读）
+build/  README.md         — 版本手术面说明（解码树/装配树/interop/dex/MasterData/剧本原文/catalog）
+release/                — 成品 APK（v24 / v25-untl / v25-zh）与发布说明
 ```
 
 接手维护请先读 [`docs/MEMORY.md`](docs/MEMORY.md)（**项目记忆总档，先看这份**）、[`src/UIDumpMod/README.md`](src/UIDumpMod/README.md)（架构与踩坑记录）、[`docs/TRANSLATION-ORDER.md`](docs/TRANSLATION-ORDER.md)（**出新版本照此顺序执行，才不会漏翻**）、[`docs/UPDATE_SOP.md`](docs/UPDATE_SOP.md)（包移植与二进制手术）、[`docs/TRANSLATION.md`](docs/TRANSLATION.md)（翻译数据怎么加载、怎么热更、怎么排障）和 [`docs/GLOSSARY.md`](docs/GLOSSARY.md)（**译名唯一权威来源，改任何名字前先查这里**）。改翻译逻辑前先跑 `dotnet run --project tests/UIDumpMod.SelfTest`，全部通过再装机。
