@@ -73,7 +73,7 @@ def main():
         sys.exit('没有待提交文件')
     print('待提交文件', len(files))
     tip = remote_tip()
-    base_tree = gh('GET', f'/git/commits/{tip}')['commit']['tree']['sha']
+    base_tree = gh('GET', f'/git/commits/{tip}')['tree']['sha']
     tree = []
     for p in files:
         p = p.replace('\\', '/')
