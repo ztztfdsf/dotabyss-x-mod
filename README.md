@@ -62,28 +62,33 @@ tools/  novel_pull.py     — 版本更新时剧情拉取/解包/合并流水线
 docs/   GLOSSARY.md       — 专有名词对照表（唯一权威译名来源）
         glossary.json     — 同上，机器可读版
         UPDATE_SOP.md     — 版本更新九步流程（含 interop 重生成与二进制手术）
+        TRANSLATION-ORDER.md — ★每次游戏更新后的译文覆盖顺序表（十步 + 更新日 checklist）
         TRANSLATION.md    — 翻译加载机制 / 数据格式 / 排障手册
+        TRANSLATION-STATUS.md — 各表规模、版本进度、本轮修掉的系统性根因、待办
+        MEMORY.md         — 项目记忆总档（工作区/构建/机制/设备/术语/发布，唯一权威）
         SIGNING.md        — 签名线、密钥位置与备份、重签命令、换线影响
         AbyssMod.decompiled.cs（原作者 mod 的反编译参考，只读）
 ```
 
-接手维护请先读 [`src/UIDumpMod/README.md`](src/UIDumpMod/README.md)（架构与踩坑记录）、[`docs/UPDATE_SOP.md`](docs/UPDATE_SOP.md)（**版本更新九步顺序流程，出新版本照此执行**）、[`docs/TRANSLATION.md`](docs/TRANSLATION.md)（**翻译数据怎么加载、怎么热更、怎么排障**）和 [`docs/GLOSSARY.md`](docs/GLOSSARY.md)（**译名唯一权威来源，改任何名字前先查这里**）。改翻译逻辑前先跑 `dotnet run --project tests/UIDumpMod.SelfTest`，全部通过再装机。
+接手维护请先读 [`docs/MEMORY.md`](docs/MEMORY.md)（**项目记忆总档，先看这份**）、[`src/UIDumpMod/README.md`](src/UIDumpMod/README.md)（架构与踩坑记录）、[`docs/TRANSLATION-ORDER.md`](docs/TRANSLATION-ORDER.md)（**出新版本照此顺序执行，才不会漏翻**）、[`docs/UPDATE_SOP.md`](docs/UPDATE_SOP.md)（包移植与二进制手术）、[`docs/TRANSLATION.md`](docs/TRANSLATION.md)（翻译数据怎么加载、怎么热更、怎么排障）和 [`docs/GLOSSARY.md`](docs/GLOSSARY.md)（**译名唯一权威来源，改任何名字前先查这里**）。改翻译逻辑前先跑 `dotnet run --project tests/UIDumpMod.SelfTest`，全部通过再装机。
 
-## 翻译状态（1.15.0 当前树）
+## 翻译状态（1.19.0 / v25-zh 当前树）
 
 | 部分 | 规模 | 说明 |
 |---|---|---|
-| 剧情（novels） | **1,377 话 / 60,415 条** | 1.14.6 基线 1,339 话 + 1.15.0 新增 38 话（活动主线 8 话 + 亨丽埃塔/千寻个人与 H 剧情 30 文件），新增部分人工翻译 |
-| MasterData 翻译表（static） | **152 表 / 18,500 条** | 深渊 157 层、商店礼包、活动任务、职业、角色档案、寝室名、句签名、图鉴等全量 |
-| UI 文本（ui_texts） | **6,322 路径 / 7,498 条** | 其中 `__global__` 值层 **870 条**（游戏本地化 TextData 表，弹窗/格式串的总源头） |
-| 角色名/专有名词（names） | **507 条** | 译名统一规则见 [`docs/GLOSSARY.md`](docs/GLOSSARY.md) |
+| 剧情（novels） | **1,537 话 / 67,610 条** | catalog 全量枚举的 1,537 篇剧本全部覆盖；抽取含 `message` / `messageTextUnder` / `l2dmessage` / `dotmessage` / `messageTextCenter` 五种行类型 |
+| MasterData 翻译表（static） | **156 表 / 21,250 条** | 深渊层数、商店礼包、活动任务、职业、角色档案、寝室名、图鉴等全量 |
+| UI 文本（ui_texts） | **7,534 路径 / 12,465 条** | 其中 `__global__` 值层 **18,874 条**（static + names + ui_texts 路径表全量兜底合并，TMP 钩子唯一入口） |
+| 角色名/专有名词（names） | **539 条** | 译名统一规则见 [`docs/GLOSSARY.md`](docs/GLOSSARY.md) |
+| **合计** | **120,738 条** | 详见 [`docs/TRANSLATION-STATUS.md`](docs/TRANSLATION-STATUS.md) |
 
-收口门禁（发布前必跑，全 0 才算翻完）：
+收口门禁（发布前必跑，四项全 0 才算翻完）：
 
 ```
-python tools/jp_lint.py lint --root <translations>     → 假名 0 / 纯汉字日文 0 / 繁体残留 0
-python tools/check_manifest.py --root <translations>   → manifest 摘要全部一致
-dotnet run --project tests/UIDumpMod.SelfTest           → 35 passed, 0 failed
+python tools/jp_lint.py lint --root trans_latest       → 假名 0 / 汉字标记字 0 / 占位符越界 0 / 单字多译 0
+dotnet run --project tests/UIDumpMod.SelfTest -c Release -- "trans_latest/ui_texts/zh_Hans.json"
+python tools/check_manifest.py --root translations     → manifest 摘要全部一致
+python tools/glossary.py --root trans_latest --report docs → 译名一致，无旧写法残留
 ```
 
 基础译文来自社区繁中镜像（`0BlueYan0/dotabyss-translation-zh_Hant`，原 anosu 布局）经 OpenCC t2s 转换（只转值不转 key），MasterData/UI 缺口部分为本仓库人工补翻。UI 残留日文的持续修复方法见 `tools/leak2table.py` 头部注释。
