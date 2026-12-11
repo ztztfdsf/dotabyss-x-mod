@@ -87,7 +87,9 @@ def main():
             if i.filename.startswith(PREFIX):
                 continue
             data = zp.read(i.filename)
-            # libmain.so 换成 LemonLoader 引导库
+            # 包内 cfg 必须开启云端覆盖本地（上游 untl 包里是 true，不能照抄）
+            if i.filename.endswith("AbyssMod.cfg"):
+                data = _force_cloud_cfg(data)
             out.writestr(i.filename, data)
             stats["lemon"] += 1
 
@@ -108,6 +110,24 @@ def main():
 
     # 5) Toast 版本串（必须在 zip 外改，单独重写那个条目）
     _bump_toast(OUT)
+
+
+def _force_cloud_cfg(data):
+    """把包内 AbyssMod.cfg 的 PreferLocalFiles 强制写成 false。
+
+    为什么必须强制：法那么包里的 LemonLoader 树来自上一版 mod，而早些版本的
+    包内 cfg 写的是 `PreferLocalFiles = true`——那就是“本地文件存在就跳过清单哈希”，
+    云端改了旧文件永远不会覆盖，自动更新等于关闭。发出去的包必须是 false，
+    否则用户装完永远拿不到新译文。写不对就直接报错，不允许静默带走。
+    """
+    import re
+    s = data.decode("utf-8")
+    new, n = re.subn(r"(?m)^(\s*PreferLocalFiles\s*=\s*)\S+\s*$", r"\1false", s)
+    if n != 1:
+        sys.exit(f"AbyssMod.cfg 里 PreferLocalFiles 命中 {n} 处（应为 1），不改了，先人工看")
+    if re.search(r"(?m)^\s*PreferLocalFiles\s*=\s*true", new):
+        sys.exit("AbyssMod.cfg 强制写 false 失败")
+    return new.encode("utf-8")
 
 
 def _bump_toast(apk):

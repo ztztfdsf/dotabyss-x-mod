@@ -92,7 +92,8 @@ zipalign -p -f 4 → apksigner sign（v1+v2+v3，密钥密码见 keys/README.txt
 
 - **启动**：必拉远端 manifest 对账（与 `PreferLocalFiles` 无关），`ui_texts`/`static`/`names` 整表拉取。
 - **`novels` 按需拉**：打开那一话时才按 manifest 哈希逐话比对下载，不是启动批量。
-- `PreferLocalFiles = false` → 云端有新版就下下来覆盖（**客户端正确取值**，v25-zh 包内就是 false）。
+- `PreferLocalFiles = false` → 云端有新版就下下来覆盖（**客户端唯一正确取值**，所有发出去的包都必须是 false）。
+  **打包自动强制**：`tools/port_1191.py` 的 `_force_cloud_cfg()` 会把包内 cfg 的 `PreferLocalFiles` 改写为 false 并断言命中 1 处，防上游 untl 包里的 `true` 被照抄带出去（v26 首次打包就踩了：LemonLoader 树取自 untl 包，那个包是 true）
 - `PreferLocalFiles = true` → 本地已存在文件跳过哈希比对直接用，云端改过的旧文件**永不覆盖**，只能手动 push。
 - **设备（平板）当前实际设为 `true`** —— 因为 GitHub raw 的 CDN 旧缓存曾把刚推的新表反覆盖回旧版（看着“没修好”），本地优先能避免。代价：设备不会自动跟云端，改完要手推。
 - 整表译文**只在启动加载一次**，进程内不重读；novels 按话进 `_novels` 缓存，进过一次就不再刷新 → 热推之后**必须重启游戏**。
