@@ -10,11 +10,13 @@
 
 | 项 | 值 |
 |---|---|
-| 唯一工作区 | `D:\- 酒馆\比较正常\dotabyss-mod`（含 `.git`、`trans_latest`、`translations`、`release/`、`tools/`、`src/`、`tests/`、`docs/`、`keys/`）；旧 `G:\tmp\dotabyss-mod` 已废弃 |
-| 构建临时目录 | `G:\tmp\dl-new`（`out-v25*.apk`、`dl-1190.out`、`interop1190`、`md1190`、`_audit1190`、`upload_v25.py`、`v25-body.md`） |
+| 唯一工作区 | `D:\- 酒馆\比较正常\dotabyss-mod` —— **所有核心开发文件都在这里，外部无散落** |
+| 版本手术面 | `build/`（不入 git，1.7GB）：`dl-1190.out` 解码树 773MB、`tree-1190-mod` 装配树 652MB、`interop1190` 112MB、`dex` 32MB、`md1190` 15MB、`novel_src` 24MB（1537 篇剧本日文原文）、`catalog` 17MB（catalog + 1537 bundle 名）、`audit` 12MB。详见 `build/README.md` |
+| 构建产物 | `release/`（不入 git，但**是交付物不要清**）：v24 / v25-untl / v25-zh 三个 APK + 发布说明 |
 | 发布仓 | GitHub `ztztfdsf/dotabyss-x-mod` |
 | 上游参考 | 原作者 Jitsu 的维护线 `https://release.ntr.best/mod`（覆盖不如本线，**不合并、不使用其译文**） |
 | 本线策略 | 继续跟版维护，不锁死版本；只维护自己的 `trans_latest` |
+| 旧路径 | `G:\tmp\dl-new` **已废弃并清空**（内容已分类归档：核心迁进 `build/` 与 `tools/`，非核心移入 `G:\回收站\20261212-dlnew收敛清理`） |
 
 **定位**：把官方日文包移植成 `.mod` 包 + 全量简体中文译文，做成发布版 APK。
 
@@ -39,9 +41,13 @@
 
 **只换译文的出包流程**（结构不变时，不重跑 apktool）：
 ```
-rebake_v25_zh.py → zipalign -p -f 4 → apksigner sign（v1+v2+v3）
+py -3 tools/rebake_v25_zh.py                # 默认读 release/ 里的 untl 母包 → build/ 下输出
+zipalign -p -f 4 → apksigner sign（v1+v2+v3，密钥密码见 keys/README.txt）
 → apksigner verify --print-certs（证书必须是 8fb9c845…）
 ```
+注意：重烤出来的包与旧成品 **zip 条目 CRC 全同、md5 不同**是正常的（打包时间戳差异），验收看条目 CRC 不看 md5。
+
+**发布工具**：`tools/upload_release.py <apk> <release_id>`、`tools/gh_commit.py [文件…]`。两者都要 GitHub token —— 优先环境变量 `GH_TOKEN`，否则读项目根 `_gh_token.txt`（不入库）。
 
 **上传前**：先测 Clash 节点上行带宽，慢就切节点（`http://127.0.0.1:9090`，secret 在 `C:\Users\8848\AppData\Roaming\com.follow\clash\shared_preferences.json`）。
 上传后**三重校验**：① API `digest`（sha256）逐位一致 ② 头/中两处 Range 抽检 md5 一致 ③ `size` 逐字节一致。

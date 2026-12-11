@@ -11,6 +11,7 @@ _patchtest*/
 _patchtest_in/
 _patchtest_out/
 _*
+_gh_token.txt
 WORKSPACE.md
 trans/
 trans_latest/
@@ -24,6 +25,10 @@ out/
 *.apk
 cpp2il-*/
 v17B.out/
+
+# 版本手术面与构建现场（只留说明，内容不入库）
+build/*
+!build/README.md
 mover/build/
 mover/classes/
 mover/bin/
