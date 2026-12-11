@@ -1,0 +1,224 @@
+# dotabyss-x-mod 项目记忆总档
+
+> 唯一权威记忆档。所有条目已去重、过期判断已清理。
+> 更新规则：**新事实写这里，同时写进 agent 记忆**；发现矛盾以本文档为准并修正记忆。
+> 最后整理：1.19.0 / v25-zh 完整翻译版发布后。
+
+---
+
+## 一、项目定位与工作区
+
+| 项 | 值 |
+|---|---|
+| 唯一工作区 | `D:\- 酒馆\比较正常\dotabyss-mod`（含 `.git`、`trans_latest`、`translations`、`release/`、`tools/`、`src/`、`tests/`、`docs/`、`keys/`）；旧 `G:\tmp\dotabyss-mod` 已废弃 |
+| 构建临时目录 | `G:\tmp\dl-new`（`out-v25*.apk`、`dl-1190.out`、`interop1190`、`md1190`、`_audit1190`、`upload_v25.py`、`v25-body.md`） |
+| 发布仓 | GitHub `ztztfdsf/dotabyss-x-mod` |
+| 上游参考 | 原作者 Jitsu 的维护线 `https://release.ntr.best/mod`（覆盖不如本线，**不合并、不使用其译文**） |
+| 本线策略 | 继续跟版维护，不锁死版本；只维护自己的 `trans_latest` |
+
+**定位**：把官方日文包移植成 `.mod` 包 + 全量简体中文译文，做成发布版 APK。
+
+---
+
+## 二、包名、签名、构建
+
+| 项 | 值 |
+|---|---|
+| 官方包名 | `jp.co.fanzagames.dotabyss_x_a` |
+| mod 包名 | `jp.co.fanzagames.dotabyss_x_a.mod` |
+| 共存 | **不能共存**（包名/权限冲突），装一个必卸另一个，核心破解也绕不过 |
+| 签名 keystore | `keys/modkey-v2.jks`，alias `abyssmod`，证书线 `8fb9c845…` |
+| 平板 | 联想平板，已装核心破解（CorePatch），可无视签名覆盖安装；分辨率 3200×1440，锁屏无密码 |
+| 官方 APK 端点 | `https://dl-app.games.dmm.com/android/jp.co.fanzagames.dotabyss_x_a?stamp=<unix时间戳>` |
+
+**构建铁律**：
+- 不能在 zip 层直接改 `AndroidManifest.xml` 二进制字节（字符串池容量/chunk 大小/偏移表会失配，aapt2 判损坏）→ 必须 apktool 重编译。
+- apktool 解码/重编译**必须带 `--no-res`**，否则 `assets/aa/` 被改名或丢弃，Addressables 在 `base.apk!/assets/aa/settings.json` 取不到文件（404）。
+- 官方每次新包会带回 `armeabi-v7a` 32 位库和 6.7KB 的 `libmain.so` stub；打 mod 要删 32 位库、把 `libmain.so` 换回 LemonLoader 1.27MB 引导库。
+- dex 里 UA 补丁点 `^com\.dmm\.(app\.)*` 是 19 字节（长度前缀 `0x13`），追加 `\.mod$|` 后 26 字节（前缀 `0x1a`）；字符串变长后所有偏移要完整重算。
+
+**只换译文的出包流程**（结构不变时，不重跑 apktool）：
+```
+rebake_v25_zh.py → zipalign -p -f 4 → apksigner sign（v1+v2+v3）
+→ apksigner verify --print-certs（证书必须是 8fb9c845…）
+```
+
+**上传前**：先测 Clash 节点上行带宽，慢就切节点（`http://127.0.0.1:9090`，secret 在 `C:\Users\8848\AppData\Roaming\com.follow\clash\shared_preferences.json`）。
+上传后**三重校验**：① API `digest`（sha256）逐位一致 ② 头/中两处 Range 抽检 md5 一致 ③ `size` 逐字节一致。
+
+**发布命名**：tag `v<游戏版本>-v<modver>-<zh|untl>`，asset `dotabyss-<版本>-mod-v<modver>-<zh|untl>.apk`，标题前缀「【未翻译版】」/「【完成翻译】」。
+
+---
+
+## 三、翻译机制（架构）
+
+### 3.1 四张表 + 剧本
+
+| 表 | 服务的通路 | 内容 |
+|---|---|---|
+| `static/zh_Hans.json` | MasterData 字段替换 | 技能/道具/关卡/角色/Boss 等字段 |
+| `ui_texts/zh_Hans.json` | TMP 文本钩子 | ①`__global__` 值级兜底 ②`<Transform 路径>` 精确/通配 |
+| `names/zh_Hans.json` | 剧情说话人名条、对话记录 | 角色译名 |
+| `novels/<剧本ID>/zh_Hans.json` | 剧本整行精确匹配 | 剧情正文（行数组） |
+
+### 3.2 核心机制（多次踩坑总结）
+
+1. **TMP 钩子只查 `ui_texts`**，不查 `static`/`names`。static 只服务 MasterData 字段，两套通路不通 → 必须把 static 全表 + names 全表 + ui_texts 路径表全量兜底灌进 `__global__`（`tools/build_global_fallback.py`，幂等）。合并规则：只补缺失不覆盖精修、同原文多译法取多数、跳过单字 key / 无汉字编号型 / 占位假文 / 自映射。做完 `__global__` ≈ 1.8 万条。
+2. **剧情正文是逐字渲染**：`Novel/.../MessageArea/MessageMaterialNovelText(Clone)` 每个 TMP 对象只 set 一个字。所以 `__global__` 里任何「单字 key → 多字译文」会让第二字折行竖排、叠压对话框（实例：`朝`→`早上`）。`jp_lint` 第 ④ 项专查这个。
+3. **模板必须按具体度降序匹配**：通用模板先匹配会吞掉更具体前缀，留下半翻译（`ミッション終了まで あと27天`）。另需先剥掉「×N」数量后缀、做全半角冒号归一。
+4. **三种分隔符形态两两互通**：`<br>` / 真换行 / 字面 `\n`（反斜杠+n 两个字符）。`SepNormalize.TryMatch` 已支持。
+5. **novels 整行精确匹配、不 trim**：原文尾部多一个全角空格 `　` 就查不到 → 需补「带空白别名键」。
+6. **`ui_texts` 的 key 若只按全路径根名写会整片死键** → 必须补 UIGroup 父节点短名/子名短相对键。
+7. **窄框标签单字原文不能译长**（`客`→`客人` 会竖排叠压），单字标签保持等字长。
+8. **模板里的 `{0}{1}{2}` 必须保留**，译成硬编码固定串会让界面数值冻结（倒计时恒「1天8小时23分」）。
+9. **纯汉字原文**（如 `提供割合`）以前会被 `NeedsTranslation` 判「无需翻译」连查表都跳过；`TextHooks.cs` 已改为查表不被该标志拦断。
+
+### 3.3 缓存与更新
+
+- **启动**：必拉远端 manifest 对账（与 `PreferLocalFiles` 无关），`ui_texts`/`static`/`names` 整表拉取。
+- **`novels` 按需拉**：打开那一话时才按 manifest 哈希逐话比对下载，不是启动批量。
+- `PreferLocalFiles = false` → 云端有新版就下下来覆盖（**客户端正确取值**）。
+- `PreferLocalFiles = true` → 本地已存在文件跳过哈希比对直接用，云端改过的旧文件**永不覆盖**，只能手动 push。
+- 整表译文**只在启动加载一次**，进程内不重读；novels 按话进 `_novels` 缓存，进过一次就不再刷新 → 热推之后**必须重启游戏**。
+- 重启游戏**不会掉登录 token**（加密存在 shared_prefs/playerprefs.xml，已重启验证数十次）。
+
+---
+
+## 四、设备侧操作
+
+```bash
+ADB="C:/Users/8848/Android/Sdk/platform-tools/adb.exe"   # 中文路径场景配 MSYS_NO_PATHCONV=1
+# 私有目录需 root
+adb shell su -c 'ls /sdcard/Android/data/jp.co.fanzagames.dotabyss_x_a.mod/files'
+```
+
+| 用途 | 路径 |
+|---|---|
+| 游戏私有目录 | `/sdcard/Android/data/jp.co.fanzagames.dotabyss_x_a.mod/files` |
+| 日志 | 同上 `/MelonLoader/MelonLoader/Latest.log` |
+| 译文热推目录 | 同上 `/MelonLoader/UserData/AbyssMod/translations` |
+| cfg | 同上 `/MelonLoader/UserData/AbyssMod.cfg` |
+| Addressables catalog | 同上 `/com.unity.addressables/-<id>.bin`（明文可读，约 16MB） |
+| MasterData | 同上 `/DownloadCache/<hash>.dat` |
+
+- 截图坐标：平板 3200×1440，从缩略图读到的坐标给 `input tap` 要 **×1.6667**（503,547 → 838,912）。
+- 锁屏无密码：`input keyevent KEYCODE_WAKEUP` 后 `KEYCODE_MENU` 即进桌面。
+- **锁屏停在通知栏时**，游戏进程虽活着但 `Latest.log` 只写约 50 字节 bootstrap，不会推进 → 必须先解锁进主界面才能验证译文加载。
+
+---
+
+## 五、剧本（novels）获取与翻译
+
+### 5.1 数据来源
+
+- **剧本是服务器资源，每篇一个独立 bundle**，名字里带内容 md5，无法猜，必须从 catalog 查。
+- catalog 只有设备跑过对应版本后才落在 `com.unity.addressables` / `UnityCache`，CDN 不直接给可下载的 catalog 文件名。
+- URL 模板：
+```
+<CDN>/resources/android/r18/aas/<资源号>/aa/general-novel_assets_assets_project_lazyassets_general_novel_mainchara_<剧本ID>_<剧本ID>.txt_<hash>.bundle
+```
+（R18 线另有 `r18-only-novel_` 前缀；1.19.0 资源号 `15619`）
+- **CDN 直连与 7890 机场都 403**，必须走 CF Worker 第二层（p2 worker）；突发并发会触发临时 403，降速重试即恢复。
+- 找新资源号**不要暴力线性扫**，先从现有版本 catalog 的 `m_InternalIds` 读 URL 结构反推。
+
+### 5.2 五种行类型，一个都不能漏
+
+| 行类型 | 是什么 |
+|---|---|
+| `message` | 旁白/正文 |
+| `messageTextUnder` | 画面下栏补述 |
+| `l2dmessage` | **Live2D 立绘台词（量最大，约 8300 行）** |
+| `dotmessage` | Q 版气泡对话 |
+| `messageTextCenter` | 场景字幕（含 `<size=48>`） |
+
+- 行格式：`<类型>,<说话人>,<正文>,,<voiceId>,<元数据…>`
+- **key 必须按第一个 ASCII 逗号截断**，否则尾部 `,vc_xxx` / `,,109201000G,NORMAL` 让 key 永远匹配不上（曾把 8404 行已译台词误判为缺失）。
+- `title` 行全是「タイトルを設定してください」占位，真标题在 MasterData，**不用翻**。
+
+### 5.3 翻译流程
+
+```
+UnityPy 抽 TextAsset → src/<剧本ID>.json（日文行数组）
+                     → zh/<剧本ID>.json（译文行数组，行序严格对齐）
+                     → merge.py 按行数组回并进 trans_latest/novels
+```
+- 大批量用多路并行子代理（每路约 40 话 / 750 行）。
+- 合并时**只补真正缺的键，绝不覆盖已审定译文**。
+- 子代理产出**必须再过 4~6 路独立审查**（每路约 105 行全量读），报告逐条对照日文原文判定后才采纳 —— **审查员也会看错**（历史：12 条「严重」只落实 19 条含推翻 3 条）。
+
+---
+
+## 六、质量校验与审查
+
+### 6.1 发版前四项必绿
+
+```bash
+py -3 tools/jp_lint.py lint --root trans_latest      # 假名 / 汉字标记字 / 占位符越界 / 单字多译 —— 四项全 0
+dotnet run --project tests/UIDumpMod.SelfTest -c Release -- "trans_latest/ui_texts/zh_Hans.json"
+py -3 tools/glossary.py --root trans_latest --report docs
+py -3 tools/build_manifest.py --root trans_latest && py -3 tools/publish_translations.py
+```
+
+### 6.2 审查方法
+
+- 用 **5 个不同模型**做中英对照全量阅读，专门抓 novels 行错位这类系统性错误。
+- 审查/修复类任务放后台并行跑，不阻塞主线；当版翻译未完成时优先翻完。
+- 并行审查子代理对 `trans_latest` **只读**，只写自己名下的 `<模型名>.tsv` / `<模型名>.md`（主进程同时在改译文）。
+- 报告里的建议译文**必须真正读懂日文原文后重写**，不得照抄现有译文；筛法噪音过大就换筛法。
+- **机械筛对「意译后被串到 2 位外 key」的错位召回不稳**，必须再补一层长旁白句（key 汉字 ≥8）全量通读。
+- 共享 review 目录下同名报告冲突时，先把旧文件原样移进备份子目录（只移不删），各分片用自己命名的临时目录。
+
+### 6.3 已修过的典型系统性错误
+
+| 错误 | 规模 | 根因 |
+|---|---|---|
+| novels 行错位（跨话整体后移一位） | 10 话 200+ 条 | 原文行被拆/合并后旧译文没重排 |
+| 模板译成硬编码固定串 | 50 条 | `{0}{1}{2}` 丢失，倒计时冻结 |
+| `あと*` 模板被批量写死 | 8 条 | 替换脚本误伤真实模板 |
+| `__global__` 单字 key 译多字 | 7 条 | static/names 兜底灌进来的 |
+| 台湾用字「著」 | 1042 文件 6189 处 | 持续态应为「着」 |
+| 繁体残留 | 13 条 | opencc t2s 可检出 |
+| 短原文译长挤竖排 | 2 条 | 窄框标签宽度 |
+
+---
+
+## 七、术语与口径
+
+| 原文 | 统一译法 | 备注 |
+|---|---|---|
+| ルクスノヴァ | 卢克斯诺瓦 | static/names 639 条主口径，`LuxNova`(249)、`露克斯诺瓦`(83) 全并过来 |
+| フェレスティア | 费蕾丝提亚 | 不写「菲蕾丝蒂亚」 |
+| シリアルコード | 兑换码 | 确认按钮 `入力` 译「输入」 |
+| 亀頭 / 龟棱 | 龟头冠 | 既有口径 |
+| 旦那さま（玛丽娜对客人） | 老板 | 不写「老板大人」 |
+| 絆 | 羁绊 | 「好感」12 条已统一为「羁绊」（原文本身写「好感度」的保留） |
+| 屏幕 / 图标 | — | 不写「萤幕」/「图示」 |
+| 膣 | 正文不出现 | 膣内→阴道内、膣肉→阴肉；作为 key 的日文原文保留「膣」 |
+| 芙蕾尔自称 | 我 | 不用「人家」（主线 90 次「我」vs 1 次「人家」） |
+| やばい / ヤバい（H 场景） | 不行了 / 很刺激吧 | **正向赞叹**，不译「糟了」 |
+| ウェンディ → 「你」 | 正常 | 日文人名转英文（LuxNova）也属正常译法，质检不算错 |
+
+---
+
+## 八、服务器下发文案
+
+- 兑换码三态（成功/失败/已使用）文案**由服务器下发**，不在客户端 `global-metadata.dat`（35.9MB / 约 38 万字符串，搜 `シリアル`、`コードが正常`、`プレゼントボックス` 命中全 0）。
+- 这类只能靠**设备实测触发 + `Latest.log` 抓取**，再补进 `ui_texts` 的 `__global__` 值级键。
+- 已补：成功→「兑换码已验证成功。奖励将送至礼物箱。」、失败→「输入失败。请确认输入内容是否正确。」、已使用→「兑换码为本人已使用。」
+
+---
+
+## 九、版本演进记录
+
+| 版本 | 内容 |
+|---|---|
+| v24 | 1.18.0 |
+| v25（untl） | 1.19.0 移植，未翻译版（已被取代） |
+| v25-zh | 1.19.0 完整汉化，242,897,386 B，`__global__` 18874 条，novels 1537 话 |
+
+---
+
+## 十、翻译顺序表
+
+**每次游戏更新后按顺序推进 → 见 [`TRANSLATION-ORDER.md`](TRANSLATION-ORDER.md)。**
+机制说明见 [`TRANSLATION.md`](TRANSLATION.md)；上游移植步骤见 `UPDATE_SOP.md`；术语全表见 `GLOSSARY.md`。
