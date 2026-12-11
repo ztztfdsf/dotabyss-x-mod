@@ -122,7 +122,7 @@ DMM SDK 用 **Android 原生 `res/strings.xml`** 渲染的系统级弹窗（登�
 ④ UI 预制体路径新增 → ui_texts/<路径>
 ⑤ catalog 全量枚举剧本 → 抽 5 种行类型 → 缺失清单 → 翻译 → 多路复审
 ⑥ names 新增角色名
-⑦ 设备实跑抓 LEAK，按 A缺译文 / B形态不同 / C路径失效 / D被判无需翻译 / E口径分裂 五类归因
+⑦ 设备实跑抓 LEAK，按 A缺译文 / B形态不同 / C路径失效 / D被判无需翻译 / E口径分裂 / F模板吞前缀 六类归因
 ⑧ build_global_fallback 兜底合并
 ⑨ jp_lint 四项 + SelfTest + glossary + manifest + publish 全绿
 ⑩ 上线：云端自动拉（PreferLocalFiles=false）或重烤包（zipalign + apksigner + 三重校验）

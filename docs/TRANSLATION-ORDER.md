@@ -174,7 +174,7 @@ grep -a '\[LEAK\]' Latest.log | grep -v 'MessageMaterialNovelText'
 grep -a 'Scenario is not translated yet' Latest.log
 ```
 
-### 漏翻的五类根因（按出现频率排序）
+### 漏翻的六类根因（按出现频率排序）
 
 | 类 | 现象 | 修法 |
 |---|---|---|
@@ -183,6 +183,23 @@ grep -a 'Scenario is not translated yet' Latest.log
 | **C 路径失效** | 路径表有译文但 Transform 路径对不上 | 兜底进 `__global__` |
 | **D 被判无需翻译** | 纯汉字（如 `提供割合`）被 `NeedsTranslation` 拦掉 | 已在 `TextHooks` 去掉该拦截 |
 | **E 口径分裂** | 同原文多套译法，界面自相矛盾 | `glossary.py` 统一 |
+| **F 模板吞前缀** | **半翻译**：`あと5個`→「あと5个」、`第3話`→「第第3话」 | 见下方「模板贪婪」 |
+
+### 模板贪婪（F 类）—— 半翻译，比不译更难受
+
+模板（带 `{0}`）的占位符默认是 `.+?`，**能吞任意文本包括日文**。
+以 `{0}` 打头的模板（前缀为空）最危险：`{0}個` 会把「あと5」整个人吃进 `{0}`。
+
+**代码层已根治（2026-12-12）**：`TemplatePattern.IsNumericTemplate` —— 凡「`{0}` + 数值单位」的模板，
+占位符收紧为 `[\d,，.．]+`。数值单位 24 个：
+日 / 時間 / 分 / 秒 / 週間 / ヶ月 / か月 / 年 / 回 / 体 / 人 / 個 / 枚 / 話 / フロア / 層 / 階 / 円 / Lv / pt / Pt / % / ％ / F / G
+
+改了这套规则后**必须跑** `tests/UIDumpMod.SelfTest`（有 7 条专项用例）。
+
+**新增译文时要注意的两件事**：
+1. 新模板若是「`{0}` + 数值单位」，匹配行为已自动收紧 —— 碰到「日文前缀+数字」时会落回原文，不会吐半翻译（此时补一个 `前缀{0}单位` 的显式变体）。
+2. 新模板若是「`{0}` + 非数值」（`{0}に出撃します。`，`{0}` 是地名），保持宽松，**不要**把它写进数值单位表。
+3. 译文值里的「第」「还剩」这类前缀只加在**原文没有该前缀**的时候：`{0}フロア` 译「{0}层」（原文无「第」），`{0}フロア目` 才译「第{0}层」。
 
 ### 形态归一（B 类）—— 三种分隔符 + 空白 + 全半角冒号
 
@@ -252,24 +269,62 @@ PreferLocalFiles = false
 - `ui_texts` / `static` / `names` → **启动时整表拉**
 - `novels` → **打开那一话时才按 manifest 哈希按需拉**
 
-提交后需走 GitHub Git Data API（blob→tree→commit）绕开 `git push` 的 TLS 掐断，
-再用 raw 逐字节比对确认云端 == 本地。
+提交后需走 GitHub Git Data API 绕开 `git push` 的 TLS 掐断：
+
+```bash
+py -3 tools/gh_commit.py                    # 提交本地 HEAD 那次 commit 里的文件
+py -3 tools/gh_commit.py README.md docs/*.md  # 或指定路径
+```
+
+完了用 raw 逐字节比对确认云端 == 本地：
+
+```python
+requests.get('https://raw.githubusercontent.com/ztztfdsf/dotabyss-x-mod/main/'+p)
+# md5(响应体) 必须 == md5(本地文件)
+```
 
 ### 路线 B：重烤 APK
 
 ```bash
-py -3 rebake_v25_zh.py                       # 只换 assets 下的 译文 + cfg + UIDumpMod.dll
-zipalign -p -f 4 <unsigned>.apk <aligned>.apk
-apksigner sign --ks keys/modkey-v2.jks --ks-key-alias abyssmod \
-  --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
-  --out <final>.apk <aligned>.apk
-apksigner verify --print-certs <final>.apk   # 证书必须是 8fb9c845…
+cd D:\- 酒馆\比较正常\dotabyss-mod
+py -3 tools/rebake_v25_zh.py                 # 默认读 release/ 里的 untl 母包 → build/ 下输出
 ```
+
+然后 zipalign → apksigner sign（命令见 `docs/SIGNING.md`，密钥密码在 `keys/README.txt`）
+→ `apksigner verify --print-certs`（证书必须是 `8fb9c845…`）。
+
+**不要用 md5 对比新旧包** —— 时间戳不同 md5 必然不同。要**逐条目比 zip 的 CRC**：
+
+```python
+A=zipfile.ZipFile('new.apk'); B=zipfile.ZipFile('old.apk')
+na={i.filename:i.CRC for i in A.infolist()}; nb={i.filename:i.CRC for i in B.infolist()}
+diff=[k for k in set(na)&set(nb) if na[k]!=nb[k]]   # 应当只有 DLL、表、签名这几项
+```
+
+### 上传（Github Release）
+
+```bash
+py -3 tools/upload_release.py release/xxx.apk <release_id> [asset名]
+```
+
+**节点选择很关键**：大量节点对 `uploads.github.com` 直接 TLS 握手失败（返回 000）。
+先逐节点探一下，能用再传：
+
+```bash
+curl -s -o /dev/null -w '%{http_code}' --max-time 12 -x http://127.0.0.1:7890 \
+  -H "Authorization: Bearer $TOK" https://uploads.github.com/     # 要 302/200
+```
+
+实测（2026-12）：台湾_03、韩国02 能通；日本全系、香港、新加坡、美国大多不能。
+带宽不足时 232MB 会在中途 `Connection was reset`，只能换节点重试。
 
 上传后三重校验：
 1. GitHub API `digest`（sha256）逐位一致
-2. 头/中两处 Range 抽检 md5 一致
+2. 头/中两处 Range 抽检 md5 一致（**注意** `browser_download_url` 会 302 到 CDN，range 必须加 `-L`）
 3. `size` 逐字节一致
+
+**改 Release 说明时当心**：用 API PATCH 只传 `body`，先把原 body 读回来拼接再写；
+传空 body 会把原说明整个抹掉。
 
 ### 路线 C：本地直推（断网/紧急）
 
@@ -293,9 +348,10 @@ adb shell md5sum …    # 必须与本地逐位一致
 [ ] 5  catalog 全量剧本清单 → 5 种行类型全抽 → 缺失清单 → 翻译 → 复审
 [ ] 5b 尾部空白别名键已补
 [ ] 6  names 新增角色名
-[ ] 7  设备实跑抓 LEAK，按 A~E 五类归因，逐条修
+[ ] 7  设备实跑抓 LEAK，按 A~F 六类归因，逐条修
+[ ] 7b 模板自查：新增/修改的 {0} 模板有没有吐半翻译（数值单位是否已收紧、前缀变体是否齐）
 [ ] 8  build_global_fallback 兜底合并
 [ ] 9  jp_lint 四项 0 / SelfTest PASS / glossary / manifest / publish 全绿
-[ ] 10 云端已推 + md5 逐字节一致；或重烤包 + 三重校验
+[ ] 10 云端已推 + md5 逐字节一致；或重烤包 + 逐条目 CRC 对比 + 三重校验
 [ ] 11 设备实测：LEAK 只剩美术占位，Scenario is not translated 归零
 ```
