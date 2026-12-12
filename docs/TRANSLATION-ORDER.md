@@ -323,6 +323,25 @@ py -3 tools/rebake_v25_zh.py                 # 默认读 release/ 里的 untl �
 然后 zipalign → apksigner sign（命令见 `docs/SIGNING.md`，密钥密码在 `keys/README.txt`）
 → `apksigner verify --print-certs`（证书必须是 `8fb9c845…`）。
 
+**顺序不能变：组装 → zipalign → apksigner → 终检。**
+`resources.arsc` 必须 **STORE（不压缩）+ 4 字节对齐**，否则 targetSdk ≥ 30 的包在 Android 11+
+全新安装会被系统直接拒掉（`-124 ... requires the resources.arsc ... stored uncompressed
+and aligned on a 4-byte boundary`）。三条铁律：
+- 组装时 `resources.arsc` 用 `ZIP_STORED` 写入（不是靠 zipalign 事后救）
+- apksigner 之后**绝对不能再 zipalign**（碎签名）；zipalign 之后**也不能再改 zip**（碎对齐）
+- 小米等机型的**增量安装会跳过 arsc 检查**，本地 `install -r` 成功说明不了什么，
+  验证加 `--no-incremental`
+
+签名后跑终检门禁（任何一项不过不发）：
+
+```bash
+py -3 tools/check_apk.py build/out-v<N>.apk
+```
+
+查 arsc STORE + 对齐、包名、显示名、包内 `PreferLocalFiles=false`、CDN 非死源、
+译文条目与 `__global__` 计数、zip 完整性、签名证书——这些都是“包能签出来、本地也能装上，
+但别人装不上或自动更新失效”的隐形坑。
+
 **不要用 md5 对比新旧包** —— 时间戳不同 md5 必然不同。要**逐条目比 zip 的 CRC**：
 
 ```python
@@ -383,5 +402,6 @@ adb shell md5sum …    # 必须与本地逐位一致
 [ ] 8  build_global_fallback 兜底合并
 [ ] 9  jp_lint 四项 0 / SelfTest PASS / glossary / manifest / publish 全绿
 [ ] 10 云端已推 + md5 逐字节一致；或重烤包 + 逐条目 CRC 对比 + 三重校验
+[ ] 10b 包内 `resources.arsc` = STORE + 4 字节对齐，`tools/check_apk.py` 全绿（不过不发）
 [ ] 11 设备实测：LEAK 只剩美术占位，Scenario is not translated 归零
 ```

@@ -53,6 +53,22 @@ def main():
     exported = set()
     stats = {"official": 0, "replaced": 0, "lemon": 0, "trans": 0}
 
+    # Android 11+ 硬要求：resources.arsc 必须 STORE（不压缩）+ 4 字节对齐，
+    # 否则装包直接报 -124 `Targeting R+ (version 30 and above) requires the
+    # resources.arsc of installed APKs to be stored uncompressed and aligned on a 4-byte boundary`。
+    MUST_STORE = {"resources.arsc"}
+
+    def put(name, data, src=None):
+        """写条目；MUST_STORE 里的用 STORED，其余兼容源条目的压缩方式。"""
+        if name in MUST_STORE or (src is not None and src.compress_type == zipfile.ZIP_STORED):
+            zi = zipfile.ZipInfo(name, (src.date_time if src else time.localtime()[:6]))
+            zi.compress_type = zipfile.ZIP_STORED
+        else:
+            zi = zipfile.ZipInfo(name, (src.date_time if src else time.localtime()[:6]))
+            zi.compress_type = zipfile.ZIP_DEFLATED
+        zi.external_attr = 0o644 << 16
+        out.writestr(zi, data)
+
     with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as out:
         # 1) 官方包全量（跳 META-INF / 32 位库 / res）
         #    res 必须整体用 apktool 重编的：官方包 res 是混淆文件名（res/0C.xml），
@@ -66,7 +82,7 @@ def main():
                 continue
             if i.filename.startswith("res/") or i.filename in REPLACE:
                 continue  # 从 rebuilt 写
-            out.writestr(i.filename, zo.read(i.filename))
+            put(i.filename, zo.read(i.filename), i)
             stats["official"] += 1
             exported.add(i.filename)
 
@@ -76,7 +92,7 @@ def main():
                 continue
             if not (i.filename.startswith("res/") or i.filename in REPLACE):
                 continue
-            out.writestr(i.filename, zr.read(i.filename))
+            put(i.filename, zr.read(i.filename), i)
             stats["replaced"] += 1
             exported.add(i.filename)
 
@@ -90,11 +106,11 @@ def main():
             # 包内 cfg 必须开启云端覆盖本地（上游 untl 包里是 true，不能照抄）
             if i.filename.endswith("AbyssMod.cfg"):
                 data = _force_cloud_cfg(data)
-            out.writestr(i.filename, data)
+            put(i.filename, data, i)
             stats["lemon"] += 1
 
         # 3) libmain.so：arm64 用旧 mod 的引导库
-        out.writestr(LIBMAIN, zp.read(LIBMAIN))
+        put(LIBMAIN, zp.read(LIBMAIN), zp.getinfo(LIBMAIN))
         print(f"libmain.so <- 旧 mod，{len(zp.read(LIBMAIN))} B")
 
         # 4) 译文全量
@@ -102,7 +118,7 @@ def main():
             for f in fs:
                 p = os.path.join(root, f)
                 rel = os.path.relpath(p, TRANS).replace(os.sep, "/")
-                out.writestr(PREFIX + rel, open(p, "rb").read())
+                put(PREFIX + rel, open(p, "rb").read())
                 stats["trans"] += 1
 
     print("组装完成:", {k: v for k, v in stats.items()})
@@ -110,6 +126,27 @@ def main():
 
     # 5) Toast 版本串（必须在 zip 外改，单独重写那个条目）
     _bump_toast(OUT)
+
+    # 6) 硬门禁：arsc 必须 STORE（对齐交给后面的 zipalign）
+    _verify_arsc(OUT)
+
+
+def _verify_arsc(apk):
+    """resources.arsc 必须是 STORE（不压缩），否则 Android 11+ 直接拒装。
+
+    报错现场：`-124: Failed parse during installPackageLI: Targeting R+ (version 30
+    and above) requires the resources.arsc of installed APKs to be stored uncompressed
+    and aligned on a 4-byte boundary`。
+    压缩方式在打包阶段定，4 字节对齐由随后的 zipalign 做，两者都不做就装不上。
+    """
+    with zipfile.ZipFile(apk) as z:
+        try:
+            i = z.getinfo("resources.arsc")
+        except KeyError:
+            sys.exit("包内没有 resources.arsc")
+        if i.compress_type != zipfile.ZIP_STORED:
+            sys.exit("resources.arsc 不是 STORE，Android 11+ 会拒装（-124）")
+    print("resources.arsc = STORE OK（4 字节对齐由 zipalign -p -f 4 完成）")
 
 
 def _force_cloud_cfg(data):

@@ -115,14 +115,31 @@ cp -r trans-out/novels/*            dl-<ver>.out/assets/LemonLoader/deployment/U
    全改完才能和官方包**同时装在设备上**（v26 / 1.19.1 起已实测通过）。
    顺手可把 `android:label` 从 `@string/app_name` 改成写死的区分名（如「ドットアビスX 汉化」）。
    + `AuthWebViewKt` UA 正则剥 `.mod`（smali 里要写 `\\.mod`，双层转义）
-3. Toast 版本串：AbyssMod.dll `#US` 堆同长替换（字符数必须一致，否则元数据位移）
-4. 只留 arm64（删 armeabi-v7a / x86）
-5. `zipalign -p -f 4` → `apksigner` 用 `keys/modkey-v2.jks`（CN=AbyssMod Archive v2，alias `abyssmod`，密码见 `keys/README.txt`）
+3. **`resources.arsc` 必须 STORE（不压缩）** —— 这是 Android 11+ 的硬规则，不是可选项：
+   targetSdk ≥ 30 时系统要求 `resources.arsc` 未压缩且 4 字节对齐，否则拒装，报
+   `-124: Failed parse during installPackageLI: Targeting R+ (version 30 and above) requires
+   the resources.arsc of installed APKs to be stored uncompressed and aligned on a 4-byte boundary`
+   - 用 `zipfile` 组装时对 `resources.arsc` 用 `ZipInfo.compress_type = ZIP_STORED`
+     （`tools/port_1191.py` 的 `put()` 已处理，`MUST_STORE = {"resources.arsc"}`）
+   - 4 字节对齐由 `zipalign` 保证；**顺序必须是 组装 → zipalign → apksigner**，
+     反过来（apksigner 后再 zipalign）会碎签名，中间改 zip 也会碎对齐
+   - 装机能过不代表没问题：小米等机型的 **增量安装会跳过 arsc 检查**，
+     本地 `install -r` 成功也说明不了什么，验证要加 `--no-incremental`
+4. Toast 版本串：AbyssMod.dll `#US` 堆同长替换（字符数必须一致，否则元数据位移）
+5. 只留 arm64（删 armeabi-v7a / x86）
+6. `zipalign -p -f 4` → `apksigner` 用 `keys/modkey-v2.jks`（CN=AbyssMod Archive v2，alias `abyssmod`，密码见 `keys/README.txt`）
    证书 SHA-256 必须是 `8fb9c84540bd6210c41bfe35dd6ec54f24c1588f207630bb72ef4c87c8bdf8b1`。
    **同一签名线内必须同一把钥匙**，否则不能 `install -r` 覆盖。
    ⚠️ 旧线（`CN=AbyssMod Archive`，指纹 `774a4955…`）密钥已于 2026-11-02 事故中丢失，
    **从下一版起改用新线 v2；换线首发无法覆盖安装，Release 说明必须写“先卸载再装”**。细节见 [`SIGNING.md`](SIGNING.md)。
-6. **unzip 三项实检**：`deployment/Mods/` 只含预期 mod、零凭据（.jks/keystore）、翻译表条数对得上
+7. **签名后终检门禁**（必跑，不过不发）：
+   ```bash
+   py -3 tools/check_apk.py build/out-v<N>.apk
+   ```
+   一次查完：arsc STORE + 4 字节对齐、包名、显示名、包内 `PreferLocalFiles=false`、
+   CDN 不是死源、译文条目与 `__global__` 计数、zip 完整性、签名证书。
+   **这些项任一漏了，包都能签出来、本地也能装上，但别人装不上或自动更新失效。**
+8. **unzip 两项实检**：`deployment/Mods/` 只含预期 mod、零凭据（.jks/keystore）、翻译表条数对得上
 
 ## 第 8 步｜装机验证（全绿才发版）
 

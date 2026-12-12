@@ -301,6 +301,7 @@ MSYS 对含中文的绝对路径会丢盘符前缀（`D:\…` 变相对路径 `d
 | 改 Release 说明后原说明消失 | API PATCH 只传 `body` 会整体覆盖，必须先把原 body 读回来拼接 |
 | 设备锁屏停在通知栏 | 游戏进程活着但日志只写 50 字节 bootstrap，必须先解锁进主界面 |
 | 官方说“新增 N 个类型”≠有 N 张可翻译表 | 1.19.0 新增 22 类型实际只 6 张纯 ID 零文本表（表数 424→430），以 `audit_missing.py` 逐表逐字段 diff 为准 |
+| 别人装不上报 `-124`，本地 `install -r` 却成功 | `resources.arsc` 必须是 **STORE（不压缩）+ 4 字节对齐**，targetSdk ≥ 30 的硬规则。小米等机型的**增量安装会跳过该检查**，所以本地装得上不代表别人装得上；验证加 `--no-incremental`。顺序必须 组装 → `zipalign -p -f 4` → `apksigner`，反了或中间改 zip 都会破坏。发布前跑 `tools/check_apk.py` 门禁 |
 | 装机后启动秒退（`network_security_config` 找不到） | 官方包的 `res/` 是**混淆文件名**（`res/0C.xml`），apktool 重编的 `resources.arsc` 指向**标准路径**（`res/xml/network_security_config.xml`）。只换 arsc 不换 res 必崩 → `res/` + `resources.arsc` + `AndroidManifest.xml` + `classes*.dex` 必须**整套来自 apktool 重编产物**，其余（assets/lib）才从官方包拿 |
 | 装官方包报 `INSTALL_FAILED_DUPLICATE_PERMISSION` | 不是包名冲突，是权限名冲突：`<包名>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` 和 `<包名>.permission.C2D_MESSAGE` 两个包都声明了 → 权限名也要加 `.mod`；另外 3 个 provider authority 不加会 `CONFLICTING_PROVIDER` |
 | MasterData 首启拉不下来卡 NOW LOADING | 出口带宽十几 KB/s 时 `MasterDataStore.DownloadFirstAsync` 连接超时，官方原装包同样卡 |
