@@ -25,13 +25,19 @@ What was exposed:
                                      signing private key)
 - keys/abyssmod-v2-key.pem          (same key, unencrypted PKCS#8 PEM)
 - the .b64.txt base64 copies of both
+- dotabyss-mod-backup-20261212.bundle  (a git bundle accidentally committed in
+                                     commit 264a1c89 and removed 4 minutes later;
+                                     it contains the full old history including
+                                     the key files above)
 
 These files existed in the history until commit [OLD_TIP_SHA] and are no longer
 reachable from any branch or tag after the rewrite. Verification:
 
 - current main tree no longer contains them
 - they are still retrievable by old commit SHAs through the REST API, e.g.
-  GET /repos/ztztfdsf/dotabyss-x-mod/git/blobs/[PRIVATE_KEY_BLOB_SHA]  -> 200
+  GET /repos/.../git/blobs/03ddf7b07834757a62d8ee4402e4d100535a6ad3   -> 200  (jks)
+  GET /repos/.../git/blobs/81c57d9dd55d60517a53cb5daab50269ae81b171   -> 200  (bundle)
+  GET raw.githubusercontent.com/.../6d17e48/keys/modkey-v2.jks        -> 200
 
 What I am asking for:
 
@@ -59,7 +65,8 @@ Thank you.
 | 占位 | 从哪拿 |
 |---|---|
 | `[OLD_TIP_SHA]` | force push 之前远端的最后提交。本次是 `47b669803f9dcd5edc485d2b01408c91f31ca4c0` 的前一条链顶端，用备份 bundle 查：`git log --all --format='%H %s' -- keys/modkey-v2.jks` |
-| `[PRIVATE_KEY_BLOB_SHA]` | 备份仓库里 `git rev-parse <旧commit>:keys/modkey-v2.jks` → `03ddf7b07834757a62d8ee4402e4d100535a6ad3` |
+| 私钥 blob SHA | 固定值 `03ddf7b07834757a62d8ee4402e4d100535a6ad3` |
+| bundle blob SHA | 固定值 `81c57d9dd55d60517a53cb5daab50269ae81b171`（已被移出当前树，但仍可按 SHA 取） |
 | `[YOUR NAME]` | 你的 GitHub 用户名 |
 
 ## 发完之后的动作

@@ -51,19 +51,25 @@ force push 覆盖远端，工作区文件保留在本地（`.gitignore` 已排�
 
 **仓库 0 fork**，所以 GitHub 上没有下游副本。
 
+> ⚠️ 同日操作失误：备份用的 `*.bundle`（含完整旧历史与私钥）因 `git bundle create "../x"`
+> 在 Git Bash 里被解析到仓库根，随 `git add -A` 误提交并推送，4 分钟后发现并再次重写历史移除。
+> 现已加 `.gitignore` 规则 `*.bundle`。但它的 blob 同样只能靠 GitHub GC 清掉，
+> 所以 GC 请求里一并列出。**备份文件永远不要放在仓库目录内。**
+
 ### 但 A 方案不等于安全 —— 实测证据
 
 重写后旧提交变成 unreachable，GitHub 仍保留约 90 天。实测：
 
 ```
 GET /git/blobs/03ddf7b0…（私钥 blob）        → 200, 3943 B
+GET /git/blobs/81c57d9d…（误推的 bundle）     → 200, 13.5 MB
 GET raw.githubusercontent.com/.../6d17e48/keys/modkey-v2.jks → 200, 2652 B
 ```
 
 也就是说**知道旧 commit SHA 的人仍能下载到私钥**。要彻底清掉必须：
 
 1. 向 GitHub Support 提交请求，说明已重写历史、请求 GC 不可达对象
-   （模板见 `docs/GITHUB-PURGE-REQUEST.md`）
+   （模板见 `docs/GITHUB-PURGE-REQUEST.md`，含两个待清 blob 的 SHA）
 2. 同时撤销任何曾暴露的 token（已做）
 
 ### 三个选项的取舍

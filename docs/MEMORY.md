@@ -331,7 +331,10 @@ MSYS 对含中文的绝对路径会丢盘符前缀（`D:\…` 变相对路径 `d
   处置：2026-12-12 已按 A 方案 `git filter-repo` 重写全部 126 个提交、force push 覆盖远端，
   工作区文件保留（`.gitignore` 已排除），证书三件保留。仓库 0 fork。
   **但旧 commit 变 unreachable 后仍可通过 SHA 下载私钥**（实测 blob API 返 200，GitHub 保留 ~90 天），
-  彻底清除须向 GitHub Support 请求 GC，模板在 `docs/GITHUB-PURGE-REQUEST.md`。
+  彻底清除须向 GitHub Support 请求 GC，模板在 `docs/GITHUB-PURGE-REQUEST.md`
+  （待清 blob 两个：私钥 `03ddf7b0…`、误推的备份 bundle `81c57d9d…`）。
+  **踩坑**：`git bundle create "../x"` 在 Git Bash 里会落到仓库根，被 `git add -A` 提交；
+  备份文件必须放仓库外，`.gitignore` 已加 `*.bundle`。
   三个方案取舍与减损措施见 `docs/SIGNING.md`「已经泄露过怎么办」。
 - `gh_commit.py` 的删除判断必须排在 `os.path.isfile` **之前**：`git rm --cached` 只移出索引、
   本地文件还在，先判 isfile 会把私钥当成待上传内容再推一遍（本轮中招两次）。
