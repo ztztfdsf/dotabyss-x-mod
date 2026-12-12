@@ -1,4 +1,9 @@
-# 给 GitHub Support 的清理请求（模板）
+# 给 GitHub Support 的清理请求（模板 · 当前决定不发，留档备用）
+
+> **状态：未提交。** 2026-12-12 评估后决定不发，理由与最终防线见
+> `docs/SIGNING.md`「威胁模型与最终防线」。
+> 触发条件（发现伪造包在流传 / 出现非本人的 Release）见同文件「什么情况下必须改主意」。
+> 真到那天，按下面的步骤发即可，占位都已填好。
 
 **怎么发**：打开 https://support.github.com/contact → 选
 「Repository / Sensitive data」→ 粘贴下面的内容（把方括号里的填上）。
