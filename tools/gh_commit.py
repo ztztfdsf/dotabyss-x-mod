@@ -67,17 +67,34 @@ def changed_files():
     return [p for p in out.splitlines() if p.strip()]
 
 
+def deleted_files():
+    """本地 HEAD 里被删掉的路径（git rm --cached 或真删）。这些需要从远端 tree 里移除。"""
+    out = subprocess.check_output(
+        ['git', 'diff-tree', '--no-commit-id', '--name-only', '--diff-filter=D', '-r', 'HEAD'],
+        cwd=ROOT, text=True)
+    return [p for p in out.splitlines() if p.strip()]
+
+
 def main():
     files = sys.argv[1:] or changed_files()
-    if not files:
+    # 删除集合与「是否显式传参」无关：`git rm --cached` 后本地文件还在，
+    # 只看 isfile 会把它当成待上传内容（历史踩过：私钥被反复推回公开仓库）。
+    gone = set(deleted_files())
+    if not files and not gone:
         sys.exit('没有待提交文件')
-    print('待提交文件', len(files))
+    print('待提交文件', len(files), '待删除', len(gone))
     tip = remote_tip()
     base_tree = gh('GET', f'/git/commits/{tip}')['tree']['sha']
     tree = []
     for p in files:
         p = p.replace('\\', '/')
         full = os.path.join(ROOT, p)
+        # 删除判断必须放在最前：`git rm --cached` 只把文件移出索引，本地文件还在，
+        # 先判 isfile 会把私钥当成“要上传的内容”再推一遍（历史踩过）。
+        if p in gone:
+            tree.append({'path': p, 'mode': '100644', 'type': 'blob', 'sha': None})
+            print(' 删除', p)
+            continue
         if not os.path.isfile(full):
             print(' 跳过（不存在）', p)
             continue
@@ -86,6 +103,12 @@ def main():
                   json={'content': base64.b64encode(data).decode(), 'encoding': 'base64'})
         tree.append({'path': p, 'mode': '100644', 'type': 'blob', 'sha': blob['sha']})
         print(' blob', p, len(data))
+    # 显式指定的路径列表里可能漏掉被删的，补上
+    present = {t['path'] for t in tree}
+    for p in gone:
+        if p not in present:
+            tree.append({'path': p, 'mode': '100644', 'type': 'blob', 'sha': None})
+            print(' 删除(补)', p)
     if not tree:
         sys.exit('没有可提交内容')
     new_tree = gh('POST', '/git/trees', json={'base_tree': base_tree, 'tree': tree})
