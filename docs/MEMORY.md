@@ -323,3 +323,13 @@ MSYS 对含中文的绝对路径会丢盘符前缀（`D:\…` 变相对路径 `d
 | 大 APK 上传中途被 reset | 不是 GitHub 的问题。先测节点上行，逐节点探 `uploads.github.com`（返回 302/200 才可用）再传 |
 | Clash 切节点 | `PUT http://127.0.0.1:9090/proxies/<组名>`，body `{"name":"<节点>"}`，Header `Authorization: Bearer <secret>`（secret 在 `%APPDATA%\com.follow\clash\shared_preferences.json` 或 `config.yaml`） |
 | 文件名为 Windows 保留名（`nul`）或尾部带空格 | `Test-Path`/`Move-Item` 会被路径规整裁掉；需 `\\?\` 前缀，且源和目标**都**要带（否则 .NET 报跨卷移动无效）。注意 `nul.bak` 也是保留名，Move 会写进空设备 |
+
+## 十三、密钥与发布安全（2026-12-12 补）
+
+- `keys/` 下的私钥（`modkey-v2.jks`、`abyssmod-v2-key.pem` 及 `.b64.txt`）曾在公开仓库跟踪过，
+  现在已 `git rm --cached` + `.gitignore` + 从云端树删除，但 **git 历史里仍有**。
+  三个处置方案见 `docs/SIGNING.md`「已经泄露过怎么办」，换不换签名线是产品决策。
+- `gh_commit.py` 的删除判断必须排在 `os.path.isfile` **之前**：`git rm --cached` 只移出索引、
+  本地文件还在，先判 isfile 会把私钥当成待上传内容再推一遍（本轮中招两次）。
+- 打包时 `UIDumpMod.dll` 用本地编译产物覆盖包内旧款（`port_1191.py` 的 `OUR_DLLS`），
+  缺文件直接 `sys.exit`。否则"改了代码、包肉还是旧的"。
