@@ -29,19 +29,12 @@
 
 ## 第 1 步：版本手术面（确认能不能动）
 
-```bash
+```powershell
 # 官方包信息：包名 / versionCode / minSdk / ABI
-aapt2 dump badging official-<ver>.apk | head -5
+aapt2 dump badging official-<ver>.apk | Select-Object -First 5
 
-# 与上一版逐条目比 zip，看差异落在哪（manifest 只差版本号？dex 是否重排？metadata 多了几张表？）
-python - <<'PY'
-import zipfile,hashlib
-a=zipfile.ZipFile('official-<旧>.apk'); b=zipfile.ZipFile('official-<新>.apk')
-for n in sorted(set(a.namelist())|set(b.namelist())):
-    ha=hashlib.md5(a.read(n)).hexdigest() if n in a.namelist() else None
-    hb=hashlib.md5(b.read(n)).hexdigest() if n in b.namelist() else None
-    if ha!=hb: print('DIFF',n)
-PY
+# 与上一版逐条目比 zip（新增/删除/内容变化；默认忽略 LemonLoader 注入层）
+py -3 tools/diff_apk.py build\official-<旧>.apk build\official-<新>.apk
 ```
 
 **必须确认的三件事**：
@@ -53,13 +46,13 @@ PY
 
 ## 第 2 步：MasterData（`static/` 表）—— 能全量 diff，先做这个
 
-```bash
+```powershell
 # 从设备拿新版 MasterData（游戏跑过一次新版后才会落盘）
 adb shell ls -l /sdcard/Android/data/<pkg>/files/DownloadCache/ | sort -k5 -n | tail -3
 adb pull /sdcard/Android/data/<pkg>/files/DownloadCache/<hash>.dat md<ver>.dat
 
 # 与旧版逐字段 diff，列出新增原文
-python tools/audit_missing.py \
+py -3 tools/audit_missing.py \
   --masterdata md<ver>.dat --interop interop/Il2CppProject.dll \
   --static trans_latest/static --out _audit/
 ```
@@ -78,9 +71,9 @@ python tools/audit_missing.py \
 这类是服务器下发、没有 UI 路径的格式串（兑换码三态、倒计时、错误提示）。
 从 CDN 的 `textdata` bundle 提取日文列，与现有 `__global__` 的 key 比对。
 
-```bash
+```powershell
 # 新增的日文串 → 翻译 → 写进 ui_texts 的 __global__
-python tools/build_global_fallback.py --root trans_latest --dry-run   # 先看会补多少
+py -3 tools/build_global_fallback.py --root trans_latest --dry-run   # 先看会补多少
 ```
 
 **注意**：`__global__` 里**禁止出现「单字 key → 多字译文」**。剧情正文是「一个字一个 TMP 对象」
@@ -102,13 +95,13 @@ python tools/build_global_fallback.py --root trans_latest --dry-run   # 先看�
 
 ### 5.1 拿全量剧本清单
 
-```bash
+```powershell
 # 设备上的 Addressables catalog 明文可读（约 16MB），里面就是全量资源清单
 adb shell ls /sdcard/Android/data/<pkg>/files/com.unity.addressables/
-adb pull /sdcard/Android/data/<pkg>/files/com.unity.addressables/-<id>.bin _cat_local.bin
+adb pull /sdcard/Android/data/<pkg>/files/com.unity.addressables/-<id>.bin build\catalog\_cat_local.bin
 
 # 抽出所有剧情 bundle 名（形如 ..._<剧本ID>_<剧本ID>.txt_<hash>.bundle）
-python _cat_ids.py     # → _cat_names.txt
+py -3 tools/cat_ids.py build\catalog\_cat_local.bin build\catalog\_cat_names.txt
 ```
 
 CDN 路径模板：
@@ -138,15 +131,26 @@ if ',' in body: body = body.split(',')[0]
 
 ### 5.3 与现有 `novels/` 比对，得出缺失清单
 
-```bash
-python tools/audit_novels.py --raw _alldl_raw --novels trans_latest/novels
+```powershell
+py -3 tools/audit_novels.py --raw build\novel_src\_alldl_raw --novels trans_latest\novels
 ```
+
+有缺口时退出码 = 1（可串进门禁）。加 `--json <文件>` 把清单落盘。
+`--type messageTextCenter` 可以只看某一类行。
 
 ### 5.4 翻译
 
 大批量用多路并行子代理（每路约 40 话 / 750 行），产出 `zh/<剧本ID>.json`（行数组，
-与 `src/<剧本ID>.json` 行序严格对齐），再 `merge.py` 按行数组回并 —— **只补真缺的键，
-绝不覆盖已审定译文**。
+与 `src/<剧本ID>.json` 行序严格对齐），再 `merge_novels.py` 回并 —— **只补真缺的键，
+绝不覆盖已审定译文**（默认就是不覆盖，要覆写得显式加 `--overwrite`）。
+
+```powershell
+py -3 tools/merge_novels.py --src <翻译目录>           # 预览
+py -3 tools/merge_novels.py --src <翻译目录> --apply   # 写盘
+```
+
+合并时会自动校验：残留假名、`<br>`/`♪`/`♡`/`<size=`/`{0}` 个数与原文一致，
+任一不过就整篇不写盘并列出来。
 
 **尾部空白坑**：AbyssMod 查 novels 表是整行精确匹配、不 trim。
 原文尾部多一个全角空格 `　` 就查不到。扫全量：任何尾部带 `\u3000` / 空格的原文，
@@ -168,10 +172,10 @@ python tools/audit_novels.py --raw _alldl_raw --novels trans_latest/novels
 
 ## 第 7 步：运行时残漏（只能实测，不能枚举）
 
-```bash
+```powershell
 adb pull /sdcard/Android/data/<pkg>/files/MelonLoader/MelonLoader/Latest.log
-grep -a '\[LEAK\]' Latest.log | grep -v 'MessageMaterialNovelText'
-grep -a 'Scenario is not translated yet' Latest.log
+Select-String -Path Latest.log -Pattern '\[LEAK\]' | Where-Object { $_.Line -notmatch 'MessageMaterialNovelText' }
+Select-String -Path Latest.log -Pattern 'Scenario is not translated yet'
 ```
 
 ### 漏翻的七类根因（按出现频率排序）
@@ -192,21 +196,12 @@ grep -a 'Scenario is not translated yet' Latest.log
 `l2dmessage` / `dotmessage` 同样第 2 列是说话人名。以前只抽第 3 列正文，名字框走 UIDumpMod 的 TMP 查表，
 表里没有就原样显日文——**日志也不会报 LEAK**（名字框被 hook 了但查不到不记日志），所以只能主动扫。
 
-```bash
-py -3 - <<'PY'
-import json,glob,os,sys,collections
-sp=collections.Counter()
-for f in glob.glob('build/novel_src/_alldl_raw/*.txt'):
-    for line in open(f,encoding='utf-8',errors='replace'):
-        p=line.rstrip('\n').split(',')
-        if p and p[0] in ('message','l2dmessage','dotmessage') and len(p)>1 and p[1].strip():
-            sp[p[1]]+=1
-gl=json.load(open('trans_latest/ui_texts/zh_Hans.json',encoding='utf-8'))['__global__']
-nm=json.load(open('trans_latest/names/zh_Hans.json',encoding='utf-8'))
-for k,v in sp.items():
-    if k not in gl and k not in nm: print(v,k)
-PY
+```powershell
+py -3 tools/spk_names.py --raw build\novel_src\_alldl_raw
 ```
+
+它会同时查 `__global__` 与 `names` 表，列出两边都没有的说话人（退出码 1 便于串门禁）。
+`--json <文件>` 落清单，`--add` 直接把缺的键写进 names 表（值先留原文，由 `jp_lint` ① 报出来提醒人填）。
 
 规范（与项目既有惯例一致）：
 - **ruby 标签保留、里面译中文**：`イライザ<娼館>` → `伊莱莎<娼馆>`、`ハツネ<コスチューム>` → `初音<服装>`
@@ -247,9 +242,9 @@ PY
 
 ## 第 8 步：兜底合并（**最容易漏的一步，必须做**）
 
-```bash
+```powershell
 # static + names + ui_texts 路径表 全量灌进 ui_texts.__global__（幂等，可反复跑）
-python tools/build_global_fallback.py --root trans_latest
+py -3 tools/build_global_fallback.py --root trans_latest
 ```
 
 规则：
@@ -264,7 +259,7 @@ python tools/build_global_fallback.py --root trans_latest
 
 ## 第 9 步：收口校验（四项全绿才能发版）
 
-```bash
+```powershell
 # ① 数据健康：假名 / 汉字标记字 / 占位符越界 / 单字多译 —— 四项全 0
 py -3 tools/jp_lint.py lint --root trans_latest
 
@@ -301,7 +296,7 @@ PreferLocalFiles = false
 
 提交后需走 GitHub Git Data API 绕开 `git push` 的 TLS 掐断：
 
-```bash
+```powershell
 py -3 tools/gh_commit.py                    # 提交本地 HEAD 那次 commit 里的文件
 py -3 tools/gh_commit.py README.md docs/*.md  # 或指定路径
 ```
@@ -315,7 +310,7 @@ requests.get('https://raw.githubusercontent.com/ztztfdsf/dotabyss-x-mod/main/'+p
 
 ### 路线 B：重烤 APK
 
-```bash
+```powershell
 cd D:\- 酒馆\比较正常\dotabyss-mod
 py -3 tools/rebake_v25_zh.py                 # 默认读 release/ 里的 untl 母包 → build/ 下输出
 ```
@@ -334,7 +329,7 @@ and aligned on a 4-byte boundary`）。三条铁律：
 
 签名后跑终检门禁（任何一项不过不发）：
 
-```bash
+```powershell
 py -3 tools/check_apk.py build/out-v<N>.apk
 ```
 
@@ -352,14 +347,14 @@ diff=[k for k in set(na)&set(nb) if na[k]!=nb[k]]   # 应当只有 DLL、表、�
 
 ### 上传（Github Release）
 
-```bash
+```powershell
 py -3 tools/upload_release.py release/xxx.apk <release_id> [asset名]
 ```
 
 **节点选择很关键**：大量节点对 `uploads.github.com` 直接 TLS 握手失败（返回 000）。
 先逐节点探一下，能用再传：
 
-```bash
+```powershell
 curl -s -o /dev/null -w '%{http_code}' --max-time 12 -x http://127.0.0.1:7890 \
   -H "Authorization: Bearer $TOK" https://uploads.github.com/     # 要 302/200
 ```
@@ -377,9 +372,9 @@ curl -s -o /dev/null -w '%{http_code}' --max-time 12 -x http://127.0.0.1:7890 \
 
 ### 路线 C：本地直推（断网/紧急）
 
-```bash
+```powershell
 adb push trans_latest/<表>/zh_Hans.json <设备>/UserData/AbyssMod/translations/<表>/zh_Hans.json
-adb shell md5sum …    # 必须与本地逐位一致
+adb shell md5sum …    # 必须与本地逐位一致（在 PowerShell 里跑 adb 没问题，md5sum 是设备上的命令）
 ```
 
 **注意**：`ui_texts` / `static` / `names` 只在启动时加载一次，进程内不重读；

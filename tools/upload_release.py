@@ -22,7 +22,7 @@ P = {'http': 'http://127.0.0.1:7890', 'https': 'http://127.0.0.1:7890'}
 H = {"Authorization": "Bearer " + T, "Accept": "application/vnd.github+json"}
 
 # 用法：py -3 tools/upload_release.py <apk路径> <release_id> [asset名]
-APK = sys.argv[1] if len(sys.argv) > 2 else os.path.join(REPO, "release", "dotabyss-1.19.0-mod-v25-zh.apk")
+APK = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO, "release", "dotabyss-1.19.1-mod-v26-zh_V2.apk")
 RID = int(sys.argv[2]) if len(sys.argv) > 2 else 0
 NAME = sys.argv[3] if len(sys.argv) > 3 else os.path.basename(APK)
 if not RID:
@@ -60,6 +60,10 @@ with open(APK, "rb") as f:
                       proxies=P, timeout=(20, 2400))
 print("status", r.status_code, flush=True)
 print(r.text[:400], flush=True)
-if r.status_code == 201:
-    d = r.json()
-    print("ASSET_OK", d['id'], d['name'], d['state'], d['size'], d.get('digest'))
+if r.status_code != 201:
+    # 发布链路最后一跳，失败必须硬报：否则 `py ... && 下一步` 会把空 Release 当成功发出去
+    sys.exit(f"上传失败 {r.status_code}: {r.text[:400]}")
+d = r.json()
+print("ASSET_OK", d['id'], d['name'], d['state'], d['size'], d.get('digest'))
+if d['size'] != size:
+    sys.exit(f"远端 size {d['size']} != 本地 {size}")

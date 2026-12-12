@@ -17,9 +17,15 @@
       dotnet build -c Release -p:GameTree="D:\path\to\decoded-apk"
   -->
   <PropertyGroup>
-    <GameTree Condition="'$(GameTree)'==''">$(MSBuildThisFileDirectory)..\..\..\dl-1150.out</GameTree>
-    <LoaderDir>$(GameTree)\assets\LemonLoader\runtime\loader\net6</LoaderDir>
-    <InteropDir>$(GameTree)\assets\LemonLoader\runtime\interop</InteropDir>
+    <!-- 注意：命令行 -p:GameTree=... 传入的是**全局属性**，项目里再给它赋值是无效的（全局属性优先）。
+         所以先把值转存到普通属性 GameTreeAbs，在它上面做“相对路径转相对仓库根”。
+         否则文档里写的 `-p:GameTree=build/dl-1190.out` 会被当成相对 src/UIDrimpMod/ 而报找不到 interop。 -->
+    <GameTreeIn>$(GameTree)</GameTreeIn>
+    <GameTreeAbs Condition="'$(GameTreeIn)'==''">$(MSBuildThisFileDirectory)..\..\..\dl-1150.out</GameTreeAbs>
+    <GameTreeAbs Condition="'$(GameTreeIn)'!='' AND !$([System.IO.Path]::IsPathRooted('$(GameTreeIn)'))">$(MSBuildThisFileDirectory)..\..\$(GameTreeIn)</GameTreeAbs>
+    <GameTreeAbs Condition="'$(GameTreeIn)'!='' AND $([System.IO.Path]::IsPathRooted('$(GameTreeIn)'))">$(GameTreeIn)</GameTreeAbs>
+    <LoaderDir>$(GameTreeAbs)\assets\LemonLoader\runtime\loader\net6</LoaderDir>
+    <InteropDir>$(GameTreeAbs)\assets\LemonLoader\runtime\interop</InteropDir>
   </PropertyGroup>
 
   <Target Name="CheckGameTree" BeforeTargets="ResolveAssemblyReferences">

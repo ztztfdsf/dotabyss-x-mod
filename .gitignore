@@ -11,7 +11,9 @@ _patchtest*/
 _patchtest_in/
 _patchtest_out/
 _*
+# 本地凭据
 _gh_token.txt
+_gitconfig.bak
 WORKSPACE.md
 trans/
 trans_latest/
@@ -36,7 +38,14 @@ mover/gen/
 mover/*.ap_
 mover/*.apk
 
-# 签名密钥（keys/ 已在库中，见 docs/SIGNING.md）
+# 签名密钥
+# 私钥/keystore **不入库**（曾一度入库，已 2026-12-12 移出）。
+# 公开仓库里的私钥等于允许任何人伪造同签名线的安装包。
+# 公开可验证的只有证 chirp（*.cert.pem / *.certchain.pem），签名时从离线介质取私钥。
+keys/*.jks
+keys/*.jks.b64.txt
+keys/*-key.pem
+keys/*-key.pem.b64.txt
 *.p12
 *.pfx
 

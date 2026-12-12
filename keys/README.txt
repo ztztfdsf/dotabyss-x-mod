@@ -3,7 +3,7 @@
 
 keystore : modkey-v2.jks   (PKCS12, 2652 B)
 alias    : abyssmod
-password : dotabyss        (storepass 与 keypass 相同)
+password : 见环境变量 KS_PASS（**不再写在本文件**，口令已从仓库移除）
 dname    : CN=AbyssMod Archive v2, O=ntr.best, C=JP
 validity : 10950 天 (2026-11-03 ~ 2056-10-26)
 RSA 2048 / SHA256withRSA
@@ -21,6 +21,7 @@ sha256(modkey-v2.jks) :
 
 keystore 万一损坏，用同目录的 PEM 重建：
   openssl pkcs12 -export -inkey abyssmod-v2-key.pem -in abyssmod-v2-certchain.pem \
-      -name abyssmod -out modkey-v2-rebuilt.jks -passout pass:dotabyss
+      -name abyssmod -out modkey-v2-rebuilt.jks -passout env:KS_PASS
 
 禁止：把本目录任何文件放进 APK 或发到公开渠道。
+本目录**已从 git 索引移除**（2026-12-12）：.jks 与 *-key.pem 不再入库，只有证书可公开。

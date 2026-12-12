@@ -1,21 +1,21 @@
 # 翻译状态总览
 
 > 数据来源：`trans_latest/`（权威译文树）→ `translations/`（云端镜像）→ APK 内 `assets/LemonLoader/deployment/UserData/AbyssMod/translations/`
-> 最后更新：**2026-12-11（游戏 1.19.0 / v25-zh 完整翻译版）**
+> 最后更新：**2026-12-12（游戏 1.19.1 / v26-zh V2）—— 全量体检后刷新**
 >
 > 相关文档：[`MEMORY.md`](MEMORY.md) 项目记忆总档 · [`TRANSLATION-ORDER.md`](TRANSLATION-ORDER.md) 每次更新后的翻译顺序表 · [`TRANSLATION.md`](TRANSLATION.md) 机制说明 · [`GLOSSARY.md`](GLOSSARY.md) 术语表
 
 ---
 
-## 一、当前总量（1.19.0）
+## 一、当前总量（1.19.1）
 
 | 表 | 文件位置 | 单位 | 数量 |
 |---|---|---|---|
-| names（专有名词） | `names/zh_Hans.json` | 条 | **539** |
+| names（专有名词） | `names/zh_Hans.json` | 条 | **540** |
 | static（MasterData 静态文本） | `static/zh_Hans.json` | 表 / 条 | **156 表 / 21,250 条** |
-| ui_texts（界面文本） | `ui_texts/zh_Hans.json` | 路径 / 条 | **7,534 路径 / 12,465 条** + `__global__` **18,874 条** = 31,339 条 |
-| novels（剧情正文） | `novels/<剧本ID>/zh_Hans.json` | 话 / 条 | **1,537 话 / 67,610 条** |
-| **合计** | | **条** | **120,738** |
+| ui_texts（界面文本） | `ui_texts/zh_Hans.json` | 路径 / 条 | **7,534 路径 / 12,465 条** + `__global__` **18,917 条** = 31,382 条 |
+| novels（剧情正文） | `novels/<剧本ID>/zh_Hans.json` | 话 / 条 | **1,537 话 / 67,640 条** |
+| **合计** | | **条** | **120,812** |
 
 质量门禁（`tools/jp_lint.py lint --root trans_latest`）四项全 0：
 
@@ -63,7 +63,8 @@ DMM SDK 用 **Android 原生 `res/strings.xml`** 渲染的系统级弹窗（登�
 | v20 | 1.16.1 | +Scene_ 前缀系统性修复 1,194 条（1.16.1 本身零新增可译） | 已发布 |
 | v24 | 1.18.0 | 见历史 | 已发布 |
 | v25（untl） | 1.19.0 | 移植未翻译版，已被取代 | 已发布（作废） |
-| **v25-zh** | **1.19.0** | **完整汉化**：242,897,386 B，`__global__` 18,874 条，novels 1,537 话 | **当前对外版本** |
+| v25-zh | 1.19.0 | 完整汉化：242,897,386 B（V3），`__global__` 18,917 条，novels 1,537 话 | 已发布（旧版） |
+| **v26-zh V2** | **1.19.1** | **完整汉化**：242,913,213 B，`__global__` 18,917 条，novels 1,537 话；**首次可与官方包共存** | **当前对外版本** |
 
 ---
 

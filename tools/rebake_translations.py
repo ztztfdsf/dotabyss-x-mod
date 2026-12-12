@@ -65,6 +65,12 @@ def main():
                 zout.writestr(zi, f.read())
 
     print(f"写出: {a.out_apk}  {os.path.getsize(a.out_apk)} B")
+    # Android 11+ 硬要求：resources.arsc 必须 STORE，压缩了会 -124 装不上。
+    # 本脚本靠继承源条目的 compress_type，母包若是压缩的就直接带出去——所以必须断言。
+    with zipfile.ZipFile(a.out_apk) as zc:
+        if zc.getinfo("resources.arsc").compress_type != zipfile.ZIP_STORED:
+            sys.exit("resources.arsc 不是 STORE，Android 11+ 会拒装（-124）。母包可能本身就是压的，先用 check_apk.py 查")
+    print("resources.arsc = STORE OK")
 
 
 if __name__ == "__main__":

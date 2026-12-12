@@ -20,6 +20,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(REPO, "trans_latest")
@@ -35,10 +36,14 @@ def run(script, *args):
         print(r.stderr or "", file=sys.stderr)
         sys.exit(r.returncode)
 
-def mirror(src, dst):
+def mirror(src, dst, force=False):
     """单向镜像：src 覆盖 dst，删除 dst 多余文件。返回 (复制数, 删除数)。
-    文本统一 LF 行尾（与 git 远端逐字节一致，md5 可自验）。"""
-    copied = deleted = 0
+    文本统一 LF 行尾（与 git 远端逐字节一致，md5 可自验）。
+
+    删除是有门禁的：先收集清单全部打印，超阈值必须 --force 才动；
+    真正删的时候移入 G:\\回收站\\，而不是 os.remove（项目铁律：删=转移）。
+    """
+    copied = 0
     for root, dirs, files in os.walk(src):
         rel = os.path.relpath(root, src)
         target = os.path.join(dst, rel) if rel != "." else dst
@@ -50,23 +55,57 @@ def mirror(src, dst):
             if old != data:
                 open(d, "wb").write(data)
                 copied += 1
+
+    victims = []
     for root, dirs, files in os.walk(dst):
-        rel = os.path.relpath(root, src) if False else os.path.relpath(root, dst)
+        rel = os.path.relpath(root, dst)
         source = os.path.join(src, rel) if rel != "." else src
         for f in files:
             d, s = os.path.join(root, f), os.path.join(source, f)
             if not os.path.exists(s):
-                os.remove(d)
-                deleted += 1
-    return copied, deleted
+                victims.append(d)
+
+    if not victims:
+        return copied, 0
+
+    print(f"   镜像里多出 {len(victims)} 个文件（权威树里没有）：")
+    for v in victims[:20]:
+        print("     -", os.path.relpath(v, dst))
+    if len(victims) > 20:
+        print(f"     …… 其余 {len(victims) - 20} 个从略")
+
+    LIMIT = 20
+    if len(victims) > LIMIT and not force:
+        sys.exit(f"待删 {len(victims)} 个 > {LIMIT}，疑似权威树不完整。"
+                 f"先跑 --check 复核，确认无误后加 --force")
+
+    # 删=转移：移进回收站，不直接抹掉
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    trash = os.path.join("G:\\回收站", f"{stamp}-publish-mirror")
+    moved = 0
+    for v in victims:
+        rel = os.path.relpath(v, dst)
+        tgt = os.path.join(trash, rel)
+        os.makedirs(os.path.dirname(tgt), exist_ok=True)
+        shutil.move(v, tgt)
+        moved += 1
+    print(f"   已移入回收站：{trash}")
+    return copied, moved
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="只校验，不写 translations/")
+    ap.add_argument("--force", action="store_true", help="镜像多余文件超过 20 个时仍允许删除（会先列清单）")
     a = ap.parse_args()
 
     if not os.path.isdir(SRC):
         sys.exit(f"权威树不存在: {SRC}")
+
+    # 权威树完整性门禁：换机器/新克隆/只同步了一部分时，SRC 目录存在但内容是空壳，
+    # 直接镜像会把 translations/ 里几千个文件当“多余”清光。
+    n_src = sum(len(fs) for _, _, fs in os.walk(SRC))
+    if n_src < 100:
+        sys.exit(f"权威树只有 {n_src} 个文件（正常 1500+），疑似不完整，拒绝镜像删除")
 
     print("① 重算 manifest …")
     run("build_manifest.py", "--root", SRC)
@@ -75,8 +114,8 @@ def main():
         print("② --check：跳过镜像")
     else:
         print("② 镜像 trans_latest/ -> translations/ …")
-        copied, deleted = mirror(SRC, DST)
-        print(f"   复制 {copied} 个，删除 {deleted} 个多余文件")
+        copied, deleted = mirror(SRC, DST, force=a.force)
+        print(f"   复制 {copied} 个，移出 {deleted} 个多余文件")
 
     print("③ 校验 translations/ …")
     run("check_manifest.py", "--root", DST)

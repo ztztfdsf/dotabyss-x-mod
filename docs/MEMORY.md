@@ -38,16 +38,24 @@
 
 **构建铁律**：
 - 不能在 zip 层直接改 `AndroidManifest.xml` 二进制字节（字符串池容量/chunk 大小/偏移表会失配，aapt2 判损坏）→ 必须 apktool 重编译。
-- apktool 解码/重编译**必须带 `--no-res`**，否则 `assets/aa/` 被改名或丢弃，Addressables 在 `base.apk!/assets/aa/settings.json` 取不到文件（404）。
+- apktool 解码/重编译**不能带 `--no-res`**：带 `--no-res` 虽然快，但重编时 `res/` 与 `resources.arsc` 会与官方包不一致（官方 res 是混淆名如 `res/0C.xml`，apktool 重编的 arsc 指向标准路径）→ **启动秒崩**。必须整套 res/arsc/manifest/dex 都来自 apktool 重编产物，只有 `assets/` 与 `lib/` 从官方包拿。
+- **`resources.arsc` 必须 `ZIP_STORED` + 4 字节对齐**（Android 11+ / targetSdk≥30 硬要求），压缩了会 `-124` 装不上。
 - 官方每次新包会带回 `armeabi-v7a` 32 位库和 6.7KB 的 `libmain.so` stub；打 mod 要删 32 位库、把 `libmain.so` 换回 LemonLoader 1.27MB 引导库。
 - dex 里 UA 补丁点 `^com\.dmm\.(app\.)*` 是 19 字节（长度前缀 `0x13`），追加 `\.mod$|` 后 26 字节（前缀 `0x1a`）；字符串变长后所有偏移要完整重算。
 
-**只换译文的出包流程**（结构不变时，不重跑 apktool）：
+**出包流程**（1.19.1 / v26 起走这个；`port_1191.py` 是当前版本的入口，下次升级按它改）：
 ```
-py -3 tools/rebake_v25_zh.py                # 默认读 release/ 里的 untl 母包 → build/ 下输出
-zipalign -p -f 4 → apksigner sign（v1+v2+v3，密钥密码见 keys/README.txt）
+py -3 tools/port_1191.py     # 官方包 → 改 manifest 包名/权限/authority → 注入 LemonLoader 树
+                             # → 塞译文 + UIDumpMod.dll → 强制 cfg PreferLocalFiles=false
+                             # → 断言 resources.arsc 是 STORE → build/out-v26-unsigned.apk
+zipalign -p -f 4 → apksigner sign（v1+v2+v3，口令走环境变量 KS_PASS）
 → apksigner verify --print-certs（证书必须是 8fb9c845…）
+→ py -3 tools/check_apk.py   # 10 项终检，不过不发
 ```
+打包顺序固定死：**组装 → zipalign → apksigner → 终检**。颠倒任何一步都会产生能签出但装不上的包。
+
+只换译文、不动其他东西时，用 `py -3 tools/rebake_v25_zh.py`（注意：它常量写死 1.19.0，升级版本要先改它，或者直接重跑 `port_1191.py`）。
+
 注意：重烤出来的包与旧成品 **zip 条目 CRC 全同、md5 不同**是正常的（打包时间戳差异），验收看条目 CRC 不看 md5。
 
 **发布工具**：`tools/upload_release.py <apk> <release_id>`、`tools/gh_commit.py [文件…]`。两者都要 GitHub token —— 优先环境变量 `GH_TOKEN`，否则读项目根 `_gh_token.txt`（不入库）。
@@ -76,7 +84,7 @@ zipalign -p -f 4 → apksigner sign（v1+v2+v3，密钥密码见 keys/README.txt
 
 ### 3.2 核心机制（多次踩坑总结）
 
-1. **TMP 钩子只查 `ui_texts`**，不查 `static`/`names`。static 只服务 MasterData 字段，两套通路不通 → 必须把 static 全表 + names 全表 + ui_texts 路径表全量兜底灌进 `__global__`（`tools/build_global_fallback.py`，幂等）。合并规则：只补缺失不覆盖精修、同原文多译法取多数、跳过单字 key / 无汉字编号型 / 占位假文 / 自映射。做完 `__global__` ≈ 1.8 万条。
+1. **TMP 钩子只查 `ui_texts`**，不查 `static`/`names`。static 只服务 MasterData 字段，两套通路不通 → 必须把 static 全表 + names 全表 + ui_texts 路径表全量兜底灌进 `__global__`（`tools/build_global_fallback.py`，幂等）。合并规则：只补缺失不覆盖精修、同原文多译法取多数、跳过单字 key / 无汉字编号型 / 占位假文 / 自映射。做完 `__global__` ≈ 1.89 万条。
 2. **剧情正文是逐字渲染**：`Novel/.../MessageArea/MessageMaterialNovelText(Clone)` 每个 TMP 对象只 set 一个字。所以 `__global__` 里任何「单字 key → 多字译文」会让第二字折行竖排、叠压对话框（实例：`朝`→`早上`）。`jp_lint` 第 ④ 项专查这个。
 3. **模板必须按具体度降序匹配**：通用模板先匹配会吞掉更具体前缀，留下半翻译（`ミッション終了まで あと27天`）。另需先剥掉「×N」数量后缀、做全半角冒号归一。
 4. **三种分隔符形态两两互通**：`<br>` / 真换行 / 字面 `\n`（反斜杠+n 两个字符）。`SepNormalize.TryMatch` 已支持。
@@ -160,7 +168,7 @@ adb shell su -c 'ls /sdcard/Android/data/jp.co.fanzagames.dotabyss_x_a.mod/files
 ```
 UnityPy 抽 TextAsset → src/<剧本ID>.json（日文行数组）
                      → zh/<剧本ID>.json（译文行数组，行序严格对齐）
-                     → merge.py 按行数组回并进 trans_latest/novels
+                     → py -3 tools/merge_novels.py --src <翻译目录> --apply
 ```
 - 大批量用多路并行子代理（每路约 40 话 / 750 行）。
 - 合并时**只补真正缺的键，绝不覆盖已审定译文**。
@@ -246,8 +254,8 @@ py -3 tools/build_manifest.py --root trans_latest && py -3 tools/publish_transla
 |---|---|
 | v24 | 1.18.0 |
 | v25（untl） | 1.19.0 移植，未翻译版（已被取代） |
-| v25-zh | 1.19.0 完整汉化，242,897,386 B（V3），`__global__` 18874 条，novels 1537 话 |
-| v26-zh | 1.19.1 完整汉化，240,865,213 B，`__global__` 18883 条，novels 1537 话；**首次可与官方包共存**（权限/provider 改 `.mod` 命名空间）+ 显示名「ドットアビスX 汉化」 |
+| v25-zh | 1.19.0 完整汉化，242,897,386 B（V3），`__global__` 18917 条，novels 1537 话 |
+| v26-zh | 1.19.1 完整汉化，242,913,213 B（V2，修 arsc STORE），`__global__` 18917 条，novels 1537 话；**首次可与官方包共存**（权限/provider 改 `.mod` 命名空间）+ 显示名「ドットアビスX 汉化」 |
 
 ---
 
@@ -263,12 +271,19 @@ py -3 tools/build_manifest.py --root trans_latest && py -3 tools/publish_transla
 | 脚本 | 作用 |
 |---|---|
 | `jp_lint.py lint --root trans_latest` | 四项质量扫描（假名/汉字标记/占位符越界/单字多译） |
+| `audit_novels.py --raw build\novel_src\_alldl_raw --novels trans_latest\novels` | 剧本覆盖率审计（五种行类型；有缺口 exit 1） |
+| `spk_names.py --raw build\novel_src\_alldl_raw` | 扫说话人名（CSV 第 2 列），G 类漏翻专用 |
+| `merge_novels.py --src <翻译目录> --apply` | 把批量翻译结果并回 novels（默认不覆盖已审定） |
+| `unify_terms.py` | 专名/未翻译词统一（按原文词位对齐替换，不误伤） |
+| `check_apk.py` | 发布前 10 项终检（arsc STORE/对齐/cfg/CDN/条目数/包名/签名…） |
+| `fetch_range.py` | 分块 Range 下载官方包（`.parts` 断点续传，经单次 curl 常被掐） |
 | `build_manifest.py --root trans_latest` | 重算 manifest 哈希 |
 | `publish_translations.py` | `trans_latest` → `translations/` 镜像 + 摘要校验 |
 | `build_global_fallback.py` | static + names + 路径表 全量兜底灌进 `__global__`（幂等） |
 | `glossary.py --root trans_latest --report docs` | 专名一致性校验/重建对照表 |
-| `rebake_v25_zh.py` | 只换译文的 zip 层重烤（+ 同步新 DLL、cfg） |
-| `port_v25.py` | 版本移植脚本（下次升级当模板改） |
+| `rebake_v25_zh.py` | 只换译文的 zip 层重烤（+ 同步新 DLL、cfg）※ 常量写死 1.19.0 |
+| `port_1191.py` | **当前版本的出包入口**（1.19.1）：改 manifest/注入/塞译文/断言 arsc |
+| `port_v25.py` | 上一版移植脚本（当模板参考） |
 | `dl_all.py` / `dl_miss.py` | 按 bundle 名清单从 CDN 拉剧本（经 CF Worker） |
 | `extract_all.py` | UnityPy 抽 TextAsset → 日文原文 txt |
 | `cat_ids.py` / `cat_hdr.py` | 从设备 catalog 抽全部剧本 bundle 名 / 解 catalog 头 |

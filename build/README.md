@@ -1,20 +1,22 @@
 # build/ — 版本手术面与构建现场
 
-> **整个目录除本 README 外都不入 git**（见根 `.gitignore`），体积约 1.7 GB。
+> **整个目录除本 README 外都不入 git**（见根 `.gitignore`），体积约 3.5 GB（含一次性中间产物；按下方规则清掉后回落到 1.7 GB）。
 > 这里放的都是「能重建但重建很贵」的东西；纯中间产物（打包出来的 apk、下载的 bundle）用完就清。
 
 ## 目录
 
 | 目录 | 是什么 | 体积 | 谁在用 |
 |---|---|---|---|
-| `dl-1190.out/` | 1.19.0 的 apktool 解码树（`--no-res` 解出来的完整包内容） | 773 MB | `tools/noaunpack.py`、MasterData 审计、重编译 |
+| `dl-1190.out/` | 1.19.0 的 apktool 解码树（**带资源**解出来的完整包内容） | 773 MB | `tools/noaunpack.py`、MasterData 审计、重编译 |
 | `tree-1190-mod/` | 1.19.0 的 mod 装配树（官方包 + LemonLoader 树 + 译文，未压缩状态） | 652 MB | `tools/port_v25.py` 产出、重烤包对照 |
 | `interop1190/` | 从 `Il2CppProject.dll` 生成的 interop 程序集（198 个 dll） | 112 MB | `tools/audit_missing.py --interop`、`dotnet build -p:GameTree=` |
 | `dex/` | 反编译出的 smali（UA 补丁点、dex 重汇编参考） | 32 MB | 二进制手术、`AuthWebViewKt` UA 正则定位 |
 | `md1190/` | 1.19.0 的 MasterData 原始 `.dat`（MessagePack） | 15 MB | `tools/noaunpack.py`、`tools/audit_missing.py --masterdata` |
 | `novel_src/` | catalog 全量枚举的 1537 篇剧本**日文原文** txt | 24 MB | 与 `trans_latest/novels` 对照、错位审查 |
 | `catalog/` | Addressables catalog 与清单（`cat_local.bin`、`cat_names.txt` 1537 个 bundle 名、`miss_bundles.json`） | 17 MB | `tools/cat_ids.py`、`tools/dl_all.py`、`tools/dl_miss.py` |
-| `audit/` | 1.19.0 增量审计报告与修复脚本（missing.tsv / report.txt / fix_*.py） | 12 MB | 历史证据，出问题可回溯 |
+| `audit/` | 1.19.0 增量审计报告与修复脚本（missing.tsv / report.txt / fix_*.py）；`audit/health/` 是 2026-12-12 全量体检报告 | 12 MB | 历史证据，出问题可回溯 |
+| `official-1.19.1.apk` | 官方 1.19.1 原包（二进制 sha256 对比基准） | 218 MB | `tools/diff_apk.py`、`tools/port_1191.py` |
+| `dl-1191.out/` | 1.19.1 的 apktool 解码树（带资源，当前版本的手术面） | 176 MB | `tools/port_1191.py` |
 
 ## 会在这里生成、用完就清的
 

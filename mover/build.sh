@@ -31,7 +31,7 @@ echo "[4/5] pack"
 echo "[5/5] align + sign"
 "$BT/zipalign.exe" -p -f 4 unsigned.apk aligned.apk
 "$BT/apksigner.bat" sign --ks ../keys/modkey-v2.jks --ks-key-alias abyssmod \
-  --ks-pass pass:dotabyss --key-pass pass:dotabyss --min-sdk-version 25 \
+  --ks-pass env:KS_PASS --key-pass env:KS_PASS --min-sdk-version 25 \
   --out "$OUT" aligned.apk
 "$BT/apksigner.bat" verify --print-certs "$OUT" | head -3
 ls -la "$OUT"

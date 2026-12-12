@@ -39,9 +39,8 @@ assets/LemonLoader/deployment/UserData/AbyssMod/
 
 | 路径 | 角色 |
 |---|---|
-| `trans_latest/` | 当前最新译文树（合并后的权威源） |
-| `trans/` | 上一发布版基线（从 Release APK 里解出的 v17B 快照） |
-| `cloud/translations/` | 由 `trans_latest/` 生成的云端分发形态（manifest 摘要已重算） |
+| `trans_latest/` | **权威工作树**（所有译文在这里改，然后 publish 出去；不入库，体积大） |
+| `translations/` | 由 `trans_latest/` 镜像出的云端分发形态（入库，游戏热更从这里拉） |
 
 ---
 
@@ -100,8 +99,8 @@ foreach (var (key, value) in entries) {   // entries 已按 StringComparer.Ordin
 
 ```bash
 # 改了任何表之后：重算并写回 manifest
-python tools/build_manifest.py --root cloud/translations          # --dry-run 只算不写
-python tools/check_manifest.py --root cloud/translations          # 全绿才算对
+py -3 tools/build_manifest.py --root translations          # --dry-run 只算不写
+py -3 tools/check_manifest.py --root translations          # 全绿才算对
 ```
 
 > 历史坑：早期 manifest 摘要是手写的过期值，与真实数据永远对不上，导致每次启动都
@@ -119,7 +118,7 @@ python tools/check_manifest.py --root cloud/translations          # 全绿才算
 
 ```bash
 # 一条命令：重算 manifest + 镜像 trans_latest/ -> translations/ + 校验
-python tools/publish_translations.py
+py -3 tools/publish_translations.py
 
 git add translations/ && git commit -m "…" && git push
 # 设备下次重启游戏自动拉新，无需重装 APK、无需 adb
@@ -143,7 +142,7 @@ https://raw.githubusercontent.com/ztztfdsf/dotabyss-x-mod/refs/heads/main/transl
 
 ```bash
 # 1) 权威树 → 解码树（打新包时烤进去）
-python tools/publish_translations.py   # 先保证 translations/ 最新
+py -3 tools/publish_translations.py   # 先保证 translations/ 最新
 # 打包时 cp translations/… dl-<ver>.out/assets/LemonLoader/deployment/UserData/AbyssMod/translations/…
 
 # 2) 权威树 → 设备（不重装 APK 的即时生效路径）
@@ -175,10 +174,10 @@ adb push trans_latest/ /sdcard/Android/data/<包名>/files/MelonLoader/UserData/
 发版前四条必须全绿：
 
 ```bash
-python tools/jp_lint.py lint --root trans_latest --show 20   # 假名 0 / 标记字 0 / 繁体残留 0
-python tools/check_manifest.py --root cloud/translations      # 摘要全一致
-python tools/glossary.py --root trans_latest                  # 译名一致，无旧写法残留
-python tools/glossary.py --root trans_latest --fix            # 有残留时才跑，自动统一为 names 表主译名
+py -3 tools/jp_lint.py lint --root trans_latest --show 20   # 四项：假名 0 / 汉字标记 0 / 占位符越界 0 / 单字多译 0
+py -3 tools/check_manifest.py --root translations      # 摘要全一致
+py -3 tools/glossary.py --root trans_latest                  # 译名一致，无旧写法残留
+py -3 tools/glossary.py --root trans_latest --fix            # 有残留时才跑，自动统一为 names 表主译名
 dotnet run --project tests/UIDumpMod.SelfTest -- <ui_texts>   # 35 passed, 0 failed
 ```
 

@@ -49,15 +49,26 @@ def fetch(name, tries=4):
 
 
 def main():
+    """用法：py -3 tools/dl_miss.py <清单.json> [lo] [hi]
+
+    清单.json 是 {key: {'name': bundle名}, ...}；lo/hi 是切片下标（默认 0/len）。
+    """
+    if len(sys.argv) < 2:
+        sys.exit("用法: py -3 tools/dl_miss.py <清单.json> [lo] [hi]")
     os.makedirs(OUT, exist_ok=True)
     lst = json.load(open(sys.argv[1], encoding='utf-8'))
     keys = sorted(lst)
-    lo = int(sys.argv[1]) if len(sys.argv) > 1 else 0
-    hi = int(sys.argv[2]) if len(sys.argv) > 2 else len(keys)
+    lo = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+    hi = int(sys.argv[3]) if len(sys.argv) > 3 else len(keys)
+    fail = 0
     for k in keys[lo:hi]:
         st, sz = fetch(lst[k]['name'])
         print(f'{st:7} {sz:>7} {k}', flush=True)
+        if st == 'fail':
+            fail += 1
         time.sleep(0.4)
+    if fail:
+        sys.exit(f"{fail} 个下载失败")
 
 
 if __name__ == '__main__':

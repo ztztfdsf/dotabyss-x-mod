@@ -39,6 +39,14 @@ LIBMAIN = "lib/arm64-v8a/libmain.so"
 OLD_VER, NEW_VER = "1.19.0", "1.19.1"
 SKIP_PREFIX = ("META-INF/", "lib/armeabi-v7a/", "lib/x86/", "lib/x86_64/")
 
+# 我们自己写的 mod（hook 代码）用本地最新编译产物，**不用**上一版包里那份旧 DLL。
+# 不同步就会“改了代码、包肉还是旧的”——历史踩过：
+# 改成修纹章名后重打包，装上去 LEAK 照旧，因为包里还是旧 DLL。
+OUR_DLLS = {
+    "assets/LemonLoader/deployment/Mods/UIDumpMod/UIDumpMod.dll":
+        os.path.join(REPO, "src", "UIDumpMod", "bin", "Release", "net10.0", "UIDumpMod.dll"),
+}
+
 
 def main():
     zo = zipfile.ZipFile(OFFICIAL)
@@ -103,6 +111,13 @@ def main():
             if i.filename.startswith(PREFIX):
                 continue
             data = zp.read(i.filename)
+            # 我们自己写的 mod DLL：用本地编译产物替换（缺了直接报错，不允许静默用旧款）
+            if i.filename in OUR_DLLS:
+                src_dll = OUR_DLLS[i.filename]
+                if not os.path.exists(src_dll):
+                    sys.exit(f"找不到本地编译产物 {src_dll}\n先跑：dotnet build src/UIDumpMod -c Release -p:GameTree=build/dl-1190.out")
+                data = open(src_dll, "rb").read()
+                print(f"{i.filename} <- 本地编译产物 {len(data):,} B")
             # 包内 cfg 必须开启云端覆盖本地（上游 untl 包里是 true，不能照抄）
             if i.filename.endswith("AbyssMod.cfg"):
                 data = _force_cloud_cfg(data)

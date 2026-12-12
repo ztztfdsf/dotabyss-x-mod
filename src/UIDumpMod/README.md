@@ -63,9 +63,10 @@ TMP_Text.set_text ──prefix──> AbyssMod 翻译（原逻辑）
 需要 .NET 10 SDK。引用当前游戏版本解码树里的 interop 代理（见 csproj 注释），默认按工作区约定路径，
 换机器/换版本用 `-p:GameTree=` 覆盖：
 
-```bash
+```powershell
 dotnet run --project tests/UIDumpMod.SelfTest -c Release   # ① 自测
-dotnet build src/UIDumpMod -c Release                      # ② 编 mod
+dotnet build src/UIDumpMod -c Release -p:GameTree=build/dl-1190.out   # ② 编 mod
+# GameTree 传相对路径时按「仓库根」解析；绝对路径照直用。不传会指向不存在的 dl-1150.out 而报错。
 # 产物 bin/Release/net10.0/UIDumpMod.dll → APK 的 assets/LemonLoader/deployment/Mods/UIDumpMod/
 #             （或直接 adb push 到设备 files/MelonLoader/Mods/UIDumpMod/ 热更）
 ```

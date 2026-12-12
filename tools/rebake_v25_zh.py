@@ -80,6 +80,11 @@ def main():
     print('输出', OUT, os.path.getsize(OUT), '字节')
     print('UIDumpMod.dll md5', hashlib.md5(open(UIDUMP, 'rb').read()).hexdigest())
     print('cfg PreferLocalFiles 行:', [l for l in cfg_new.decode().splitlines() if 'PreferLocal' in l])
+    # Android 11+ 硬要求：resources.arsc 必须 STORE，压缩了会 -124 装不上。
+    # 本脚本靠继承源条目的 compress_type，母包若是压缩的就直接带出去——所以必须断言。
+    with zipfile.ZipFile(OUT) as zc:
+        if zc.getinfo('resources.arsc').compress_type != zipfile.ZIP_STORED:
+            sys.exit('resources.arsc 不是 STORE，Android 11+ 会拒装（-124）。母包本身可能被压了，先跑 tools/check_apk.py 查')
 
 
 if __name__ == '__main__':

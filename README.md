@@ -56,6 +56,7 @@ APK 内置译文
 | [`docs/TRANSLATION-ORDER.md`](docs/TRANSLATION-ORDER.md) | **每次游戏更新后照这个顺序翻，才不会漏**：十步流程 + 漏翻七类根因 + 发布 checklist |
 | [`docs/UPDATE_SOP.md`](docs/UPDATE_SOP.md) | 新版本移植：APK 手术面、interop 重生成、manifest 改名、签名 |
 | [`docs/TRANSLATION.md`](docs/TRANSLATION.md) | 翻译数据的加载机制、文件布局、摘要算法、热更与排障 |
+| [`docs/TRANSLATION-STATUS.md`](docs/TRANSLATION-STATUS.md) | 当前覆盖状况、已修的系统性根因、遗留项 |
 | [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | **译名唯一权威来源**，改任何名字前先查这里 |
 | [`docs/SIGNING.md`](docs/SIGNING.md) | 签名线、密钥位置与备份、重签命令 |
 
@@ -68,8 +69,8 @@ dotnet run --project tests/UIDumpMod.SelfTest
 翻译数据的质量门禁（发布前必跑，四项全 0 才算翻完）：
 
 ```bash
-python tools/jp_lint.py lint --root trans_latest
-python tools/check_manifest.py --root translations
+py -3 tools/jp_lint.py lint --root trans_latest
+py -3 tools/check_manifest.py --root translations
 ```
 
 ## 目录

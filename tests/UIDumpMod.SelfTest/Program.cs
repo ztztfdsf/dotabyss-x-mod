@@ -140,6 +140,15 @@ Check("拼串: 阶级+レジェンダー", F("阶级4的レジェンダー 焰�
 Check("拼串: 保留 color 标签", F("<color=#a>探索隊A发现了银素材！</color>"), "<color=#a>探索队A发现了银素材！</color>");
 Check("拼串: 仍有假名 → 放弃", F("探索隊がなにかをした"), null);
 
+// ---------- 纹章名（1.19 新增；m_battle_situations 表 AbyssMod 加载不到）----------
+Check("纹章: 冲击", F("对最近的1个敌人造成【10HIT / 合计600%】伤害 / 对自身施加<color=#6B8CFF>紋章：衝撃</color>【1】"),
+      "对最近的1个敌人造成【10HIT / 合计600%】伤害 / 对自身施加<color=#6B8CFF>纹章：冲击</color>【1】");
+Check("纹章: 热情", F("对自身施加<color=#FF5050>紋章：情熱</color>【2】"),
+      "对自身施加<color=#FF5050>纹章：热情</color>【2】");
+Check("纹章: 觉醒效果标签", F("提升【5%】<br><color=#D7DEF8>【覚醒効果】</color>自身攻击力提升【5%】"),
+      "提升【5%】<br><color=#D7DEF8>【觉醒效果】</color>自身攻击力提升【5%】");
+Check("纹章: 混合句不吐半中半日", F("纹章：衝撃を付与"), null);
+
 // ---------- 英文残留白名单 ----------
 Check("英文标题命中", ForcedTexts.TryGet("System Message", out var fz) ? fz : null, "系统消息");
 Check("英文标题带空白也命中", ForcedTexts.TryGet(" System Message\n", out var fz2) ? fz2 : null, "系统消息");

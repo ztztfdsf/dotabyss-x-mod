@@ -25,22 +25,44 @@ D:\备份-dotabyss签名钥\                ← 异盘副本（关键，G 盘出
 
 | 文件 | 用途 |
 |---|---|
-| `modkey-v2.jks` | PKCS12 keystore，别名 `abyssmod` |
-| `abyssmod-v2-key.pem` | 私钥（PKCS#8 明文 PEM），keystore 格式损坏时的重建源 |
-| `abyssmod-v2-cert.pem` | 单张证书 |
-| `abyssmod-v2-certchain.pem` | 证书链 |
-| `*.b64.txt` | 以上四者的 base64 文本形态（便于贴到别处/跨工具传输） |
+| `modkey-v2.jks` | PKCS12 keystore，别名 `abyssmod`（**私钥，不入库**） |
+| `abyssmod-v2-key.pem` | 私钥（PKCS#8 **明文 PEM，无口令**），keystore 损坏时的重建源（**不入库**） |
+| `abyssmod-v2-cert.pem` | 单张证书（公钥，可公开） |
+| `abyssmod-v2-certchain.pem` | 证书链（公钥，可公开） |
+| `*.b64.txt` | 以上四者的 base64 文本形态；私钥的那两份同样**不入库** |
 
-密码与别名见本地 `keys/README.txt`（**不入库**）。
+口令走**环境变量 `KS_PASS`**，不写在任何文件里。
+
+> ⚠️ **2026-12-12 变更**：`modkey-v2.jks` 与 `abyssmod-v2-key.pem` 曾经在公开仓库里跟踪过
+> （当时认为本线停止维护）。现已 `git rm --cached` 移出索引、`.gitignore` 加规则、
+> `keys/README.txt` 与 `mover/build.sh` 里的明文口令一并清掉。
+> 但 **git 历史里仍能翻出来**，那把钥已经应视为公开 —— 下节「已经泄露过怎么办」给了三个方案的取舍。
+
+## 已经泄露过怎么办
+
+RSA 私钥没有撒销机制（不像证书有 CRL/OCSP）。只有三个选项：
+
+| 方案 | 实际效果 | 已安装用户影响 |
+|---|---|---|
+| **A. 重写 git 历史** | 只能从**可达历史**移除；已 clone 的副本、fork、下载过的 tag 包全部留底。密钥价值不降一分 | 0（签名验证只看 APK 内证书） |
+| **B. 换签名线（v3 新钥）** | **唯一真正止损**：新包证书不同，伪造包对已升到 v3 的设备无法覆盖安装 | 大：存量用户必须卸载重装（7 GB 资源靠 `mover/` 搬） |
+| **C. 保持现状 + 减损** | 不解决伪造，但成本≈ 0 | 0 |
+
+C 的减损三件套（已做前两件）：
+1. 私钥与口令移出仓库（2026-12-12 已做）
+2. GitHub token 轮换、不再明文落在 `.git/config`（2026-12-12 已做）
+3. 每个 Release 附 `sha256`，README 固定一句「只认这一处下载」
+
+**若选 B**：换线时必须配硬公告 —— 「v3 之后旧线永久停更，今后任何『旧签名 + 更高版本号』的包都是伪造」。否则旧钥对没升级的设备永久有效。
 
 ## 重签命令
 
-```bash
+```powershell
 # 对齐 + 签名（v1/v2/v3 全开，minSdk 25 起）
 zipalign -p -f 4 <unsigned>.apk <aligned>.apk
 apksigner sign \
   --ks keys/modkey-v2.jks --ks-key-alias abyssmod \
-  --ks-pass pass:<见本地 README> --key-pass pass:<同> \
+  --ks-pass env:KS_PASS --key-pass env:KS_PASS \
   --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
   --out dotabyss-<ver>-mod.apk <aligned>.apk
 
