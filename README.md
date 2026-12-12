@@ -22,6 +22,30 @@
 | **译文热更** | 译文改完推到仓库，游戏下次启动自动拉取，不用重装 APK |
 | **登录态对齐** | 登录 WebView 的 UA 与官方包一致，不暴露包名 |
 
+## 只从这一处下载
+
+**唯一官方发布页：[Releases](https://github.com/ztztfdsf/dotabyss-x-mod/releases)**。
+除这里之外的任何 APK（网盘、群文件、第三方站点、"加速版/破解版/整合版"）都不是本项目的产物。
+
+每个 Release 都附 `sha256`。装之前对一下：
+
+```powershell
+Get-FileHash .\dotabyss-*.apk -Algorithm SHA256
+```
+
+**签名证书指纹**（`apksigner verify --print-certs` 可查）：
+
+```
+SHA-256: 8fb9c84540bd6210…（完整值见 docs/SIGNING.md）
+```
+
+指纹不一致的一律不要装 —— 那意味着有人用自己的密钥重签了包，里面装什么无法保证。
+
+> 关于密钥历史：本项目的签名私钥曾在仓库中公开过一段时间（当时是归档公告，后来本线恢复更新）。
+> 已从当前代码和历史中移除，但**已泄露的副本无法追回**。
+> 因此：只认上面这一处下载页，只认上面的证书指纹。
+> 如果哪天真的换了签名线，会在这里明确公告。
+
 ## 安装
 
 - Android 7.1 及以上，**仅 arm64-v8a**（32 位设备不支持）
@@ -57,6 +81,7 @@ APK 内置译文
 | [`docs/UPDATE_SOP.md`](docs/UPDATE_SOP.md) | 新版本移植：APK 手术面、interop 重生成、manifest 改名、签名 |
 | [`docs/TRANSLATION.md`](docs/TRANSLATION.md) | 翻译数据的加载机制、文件布局、摘要算法、热更与排障 |
 | [`docs/TRANSLATION-STATUS.md`](docs/TRANSLATION-STATUS.md) | 当前覆盖状况、已修的系统性根因、遗留项 |
+| [`docs/SIGNING.md`](docs/SIGNING.md) | 签名线、证书指纹、密钥泄露后的处置 |
 | [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | **译名唯一权威来源**，改任何名字前先查这里 |
 | [`docs/SIGNING.md`](docs/SIGNING.md) | 签名线、密钥位置与备份、重签命令 |
 

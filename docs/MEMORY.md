@@ -328,7 +328,11 @@ MSYS 对含中文的绝对路径会丢盘符前缀（`D:\…` 变相对路径 `d
 
 - `keys/` 下的私钥（`modkey-v2.jks`、`abyssmod-v2-key.pem` 及 `.b64.txt`）曾在公开仓库跟踪过，
   现在已 `git rm --cached` + `.gitignore` + 从云端树删除，但 **git 历史里仍有**。
-  三个处置方案见 `docs/SIGNING.md`「已经泄露过怎么办」，换不换签名线是产品决策。
+  处置：2026-12-12 已按 A 方案 `git filter-repo` 重写全部 126 个提交、force push 覆盖远端，
+  工作区文件保留（`.gitignore` 已排除），证书三件保留。仓库 0 fork。
+  **但旧 commit 变 unreachable 后仍可通过 SHA 下载私钥**（实测 blob API 返 200，GitHub 保留 ~90 天），
+  彻底清除须向 GitHub Support 请求 GC，模板在 `docs/GITHUB-PURGE-REQUEST.md`。
+  三个方案取舍与减损措施见 `docs/SIGNING.md`「已经泄露过怎么办」。
 - `gh_commit.py` 的删除判断必须排在 `os.path.isfile` **之前**：`git rm --cached` 只移出索引、
   本地文件还在，先判 isfile 会把私钥当成待上传内容再推一遍（本轮中招两次）。
 - 打包时 `UIDumpMod.dll` 用本地编译产物覆盖包内旧款（`port_1191.py` 的 `OUR_DLLS`），
