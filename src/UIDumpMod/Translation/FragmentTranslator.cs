@@ -59,6 +59,12 @@ namespace UIDumpMod.Translation
             ("探索隊", "探索队"), ("レジェンダー", "传说"), ("エピック", "史诗"),
             ("コモン", "普通"), ("ランク", "阶级"), ("発見", "发现"),
             ("ミレスガルド", "米雷斯加德"), ("の", "的"),
+            // 2026-12-12：模板占位符的值来自游戏数据，不经过译表。
+            // 例「要消耗<color>アビスジェムx3000</color>...」里的宝石名永远是日文。
+            // 回写前统一再做一次词级清理，把这些残留词换掉。
+            ("有償アビスジェム", "付费深渊宝石"), ("無償アビスジェム", "无偿深渊宝石"),
+            ("アビスジェム", "深渊宝石"),
+            ("挑戦回数", "挑战次数"), ("討伐可能回数", "可讨伐次数"),
             // 纹章兜底：万一以后新增了别的纹章名（紋章：治好 之类），至少把「紋章」这个头词换掉
             ("紋章：", "纹章："), ("覚醒効果", "觉醒效果"),
         };
@@ -87,6 +93,25 @@ namespace UIDumpMod.Translation
         };
 
         private static Regex Rx(string pattern) => new Regex(pattern, RegexOptions.Compiled);
+
+        /// <summary>
+        /// 回写前词级清理：把已知日文词换成中文，不做「翻不完整就放弃」的判断。
+        /// 用途是模板回填出来的句子——框架已经是中文，只有占位符里带进日文数据。
+        /// </summary>
+        public static string CleanTokens(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return text;
+            var sb = new StringBuilder();
+            foreach (var part in ColorTag.Split(text))
+            {
+                if (part.Length == 0) { continue; }
+                if (part.StartsWith("<")) { sb.Append(part); continue; }
+                var seg = part;
+                foreach (var (jp, zhTok) in Tokens) seg = seg.Replace(jp, zhTok);
+                sb.Append(seg);
+            }
+            return sb.ToString();
+        }
 
         public static bool TryTranslate(string text, out string result)
         {

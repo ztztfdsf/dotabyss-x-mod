@@ -37,6 +37,7 @@ namespace UIDumpMod
         internal static UiTextTable Table;
 
         private int _frame;
+        private int _sweepLog;
 
         public override void OnInitializeMelon()
         {
@@ -89,8 +90,35 @@ namespace UIDumpMod
             if (++_frame % SweepIntervalFrames != 0) return;
             try
             {
-                foreach (var tmp in UnityEngine.Object.FindObjectsOfType<TextMeshProUGUI>())
-                    if (tmp != null) TextHooks.Handle(tmp, "Sweep");
+                // 2026-12-12：原来只扫 TextMeshProUGUI，漏掉一切 TextMeshPro(3D)/其它 TMP_Text 子类。
+                // 改成基类 TMP_Text 全收，并把「扫到但仍含假名」的临时上报出来定位漏 hook 的组件。
+                int nTmp = 0, nLeg = 0, kJp = 0;
+                foreach (var tmp in UnityEngine.Resources.FindObjectsOfTypeAll<Il2CppTMPro.TMP_Text>())
+                {
+                    if (tmp == null) continue;
+                    nTmp++;
+                    var before = tmp.text;
+                    if (Translation.JapaneseText.NeedsTranslation(before))
+                        TextHooks.DumpSeen(tmp, before);
+                    TextHooks.Handle(tmp, "Sweep");
+                    if (tmp.text == before && Translation.JapaneseText.NeedsTranslation(before))
+                        TextHooks.DumpUnhandled(tmp);
+                }
+                // 2026-12-12：抽卡确认弹窗用的是 Legacy UGUI Text，之前 Sweep 只扫 TMP_Text，
+                // 这类组件既不被 hook 命中也不被扫到，日志里一点痕迹都没有。
+                foreach (var leg in UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.UI.Text>())
+                {
+                    if (leg == null) continue;
+                    nLeg++;
+                    var before = leg.text;
+                    if (Translation.JapaneseText.NeedsTranslation(before))
+                        TextHooks.DumpSeenLegacy(leg, before);
+                    TextHooks.Handle(leg, "SweepLegacy");
+                    if (leg.text == before && Translation.JapaneseText.NeedsTranslation(before))
+                        TextHooks.DumpUnhandledLegacy(leg);
+                }
+                if (nTmp + nLeg > 0 && (++_sweepLog % 30 == 1))
+                    LoggerInstance.Msg($"[SWEEP] tmp={nTmp} legacy={nLeg}");
             }
             catch { }
         }

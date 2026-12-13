@@ -46166,7 +46166,9 @@
   "<color=#4CF37B>有償アビスジェム</color>が不足しています。\n<color=#4CF37B>ショップ</color>へいきますか？": "<color=#4CF37B>付费深渊宝石</color>不足。\n要前往<color=#4CF37B>商店</color>吗？",
   "<color=#4CF37B>アビスジェム</color>が不足しています。\n<color=#4CF37B>ショップ</color>へいきますか？": "<color=#4CF37B>深渊宝石</color>不足。\n要前往<color=#4CF37B>商店</color>吗？",
   "有償アビスジェムが不足しています。": "付费深渊宝石不足。",
-  "ショップへいきますか？": "要前往商店吗？"
+  "ショップへいきますか？": "要前往商店吗？",
+  "<color=#4CF37B>{0}</color>を消費して\n<color=#4CF37B>{1}</color>を<color=#4CF37B>{2}回</color>実行しますか？": "要消耗<color=#4CF37B>{0}</color>\n执行<color=#4CF37B>{1}</color>共<color=#4CF37B>{2}</color>次吗？",
+  "<color=#4cf37b>{0}</color>を消費して\n<color=#4cf37b>{1}</color>を<color=#4cf37b>{2}回</color>実行しますか？": "要消耗<color=#4cf37b>{0}</color>\n执行<color=#4cf37b>{1}</color>共<color=#4cf37b>{2}</color>次吗？"
  },
  "mileage_Stamp/Button_Stamp/RootUI/Parts/Text": {
   "ボーナススタンプ": "奖励印章"

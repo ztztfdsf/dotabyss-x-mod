@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
 using System.Text.RegularExpressions;
 using HarmonyLib;
 using MelonLoader;
@@ -50,6 +51,14 @@ namespace UIDumpMod
             Patch("TMPUGUI.OnEnable", AccessTools.Method(typeof(TextMeshProUGUI), "OnEnable"), nameof(TmpOnEnable));
             Patch("Legacy.set_text",  AccessTools.PropertySetter(typeof(Text), "text"),         nameof(LegacySetText));
             Patch("Legacy.OnEnable",  AccessTools.Method(typeof(Text), "OnEnable"),            nameof(LegacyOnEnable));
+
+            // 2026-12-12 根因：TMP_Text.SetText() 系列**不经过 text 属性 setter**，
+            // 直接写 m_text。只挂 setter 会漏掉所有用 SetText 下发的文本，
+            // 而且漏得安静（连 [LEAK] 都不记，因为 Handle 根本没被调用）。
+            // 实例：剧情解锁弹窗的「キャラクターストーリーが解放されました。/ 閲覧しますか？」
+            // 表里明明有译文，游戏里却全显日文，日志也没有任何记录。
+            Patch("TMP.SetText_str", AccessTools.Method(typeof(TMP_Text), "SetText", new[] { typeof(string) }),     nameof(TmpSetText));
+            Patch("TMP.SetText_sb",  AccessTools.Method(typeof(TMP_Text), "SetText", new[] { typeof(StringBuilder) }), nameof(TmpSetText));
             log.Msg($"UIDumpMod patched: {ok} ok, {fail} failed");
         }
 
@@ -86,6 +95,9 @@ namespace UIDumpMod
                     ok = TryWithoutCountSuffix(path, text, out zh);
                 if (!ok && JapaneseText.NeedsTranslation(text))
                     ok = FragmentTranslator.TryTranslate(text, out zh);
+                // 模板回填/自动翻译出来的句子，框架已是中文，但占位符里可能带进游戏原始数据（日文物品名）。
+                // 回写前统一做一次词级清理，避免屏幕出现「要消耗アビスジェム」这种半中半日。
+                if (ok && !string.IsNullOrEmpty(zh)) zh = FragmentTranslator.CleanTokens(zh);
                 if (ok) Write(tmp, legacy, zh, path, text);
                 else if (JapaneseText.NeedsTranslation(text)) ReportLeak(tag, path, text);
             }
@@ -116,10 +128,80 @@ namespace UIDumpMod
                 if (tmp != null) tmp.text = zh;
                 else if (legacy != null) legacy.text = zh;
                 _fixedCount++;
-                if (_fixedCount <= 20 || _fixedCount % 100 == 0)
+                // 2026-12-12：原来只打前 20 条，弹窗类的修复全被挡在后面，排查时看不见。
+                // 凡是原文/译文里出现关键残留词，或译文仍含假名，一律强制打印。
+                bool trace = original.Contains("アビスジェム") || original.Contains("実行しますか")
+                             || zh == null || Translation.JapaneseText.NeedsTranslation(zh)
+                             || original.Contains("キャラクターストーリー");
+                if (trace && !_traced.Add(path + "|" + original))
+                    trace = false;
+                if (trace)
+                    MelonLogger.Msg("[TRACE] " + path + "|" + original.Replace("\n", "\\n") + " ==> " + (zh ?? "<null>").Replace("\n", "\\n"));
+                else if (_fixedCount <= 20 || _fixedCount % 100 == 0)
                     MelonLogger.Msg("[FIXED] " + path + "|" + original.Replace("\n", "\\n"));
             }
             finally { _writing = false; }
+        }
+
+        private static readonly HashSet<string> _dumped = new HashSet<string>();
+        private static readonly HashSet<string> _traced = new HashSet<string>();
+
+        /// <summary>临时诊断：扫到但仍含假名的组件，把类型/路径/原文打出来，用于定位漏 hook 的容器。</summary>
+        public static void DumpUnhandled(TMP_Text tmp)
+        {
+            try
+            {
+                var path = PathOf(tmp.transform);
+                var typ = tmp.GetType().FullName;
+                var key = typ + "|" + path;
+                if (!_dumped.Add(key)) return;
+                var t = tmp.text ?? "";
+                if (t.Length > 200) t = t.Substring(0, 200) + "…";
+                MelonLogger.Msg("[UNHANDLED] " + typ + "|" + path + "|" + t.Replace("\n", "\\n"));
+            }
+            catch { }
+        }
+
+        /// <summary>临时诊断：扫描时把所有含假名的 TMP 原文记一次（含类型与路径），用于定位容器。</summary>
+        public static void DumpSeen(TMP_Text tmp, string text)
+        {
+            try
+            {
+                var path = PathOf(tmp.transform);
+                var typ = tmp.GetType().FullName;
+                if (!_dumped.Add("SEEN|" + typ + "|" + path)) return;
+                var t = text ?? "";
+                if (t.Length > 160) t = t.Substring(0, 160) + "…";
+                MelonLogger.Msg("[SEEN] " + typ + "|" + path + "|" + t.Replace("\n", "\\n"));
+            }
+            catch { }
+        }
+
+        /// <summary>临时诊断：Legacy UGUI Text 版本。</summary>
+        public static void DumpSeenLegacy(Text leg, string text)
+        {
+            try
+            {
+                var path = PathOf(leg.transform);
+                if (!_dumped.Add("SEENL|" + path)) return;
+                var t = text ?? "";
+                if (t.Length > 160) t = t.Substring(0, 160) + "…";
+                MelonLogger.Msg("[SEEN-L] " + path + "|" + t.Replace("\n", "\\n"));
+            }
+            catch { }
+        }
+
+        public static void DumpUnhandledLegacy(Text leg)
+        {
+            try
+            {
+                var path = PathOf(leg.transform);
+                if (!_dumped.Add("UNHL|" + path)) return;
+                var t = leg.text ?? "";
+                if (t.Length > 160) t = t.Substring(0, 160) + "…";
+                MelonLogger.Msg("[UNHANDLED-L] " + path + "|" + t.Replace("\n", "\\n"));
+            }
+            catch { }
         }
 
         private static void ReportLeak(string tag, string path, string text)
