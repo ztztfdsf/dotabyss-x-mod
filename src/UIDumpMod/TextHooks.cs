@@ -143,66 +143,8 @@ namespace UIDumpMod
             finally { _writing = false; }
         }
 
-        private static readonly HashSet<string> _dumped = new HashSet<string>();
+        /// <summary>TRACE 去重：同一路径同一原文只打一次，避免刷屏。</summary>
         private static readonly HashSet<string> _traced = new HashSet<string>();
-
-        /// <summary>临时诊断：扫到但仍含假名的组件，把类型/路径/原文打出来，用于定位漏 hook 的容器。</summary>
-        public static void DumpUnhandled(TMP_Text tmp)
-        {
-            try
-            {
-                var path = PathOf(tmp.transform);
-                var typ = tmp.GetType().FullName;
-                var key = typ + "|" + path;
-                if (!_dumped.Add(key)) return;
-                var t = tmp.text ?? "";
-                if (t.Length > 200) t = t.Substring(0, 200) + "…";
-                MelonLogger.Msg("[UNHANDLED] " + typ + "|" + path + "|" + t.Replace("\n", "\\n"));
-            }
-            catch { }
-        }
-
-        /// <summary>临时诊断：扫描时把所有含假名的 TMP 原文记一次（含类型与路径），用于定位容器。</summary>
-        public static void DumpSeen(TMP_Text tmp, string text)
-        {
-            try
-            {
-                var path = PathOf(tmp.transform);
-                var typ = tmp.GetType().FullName;
-                if (!_dumped.Add("SEEN|" + typ + "|" + path)) return;
-                var t = text ?? "";
-                if (t.Length > 160) t = t.Substring(0, 160) + "…";
-                MelonLogger.Msg("[SEEN] " + typ + "|" + path + "|" + t.Replace("\n", "\\n"));
-            }
-            catch { }
-        }
-
-        /// <summary>临时诊断：Legacy UGUI Text 版本。</summary>
-        public static void DumpSeenLegacy(Text leg, string text)
-        {
-            try
-            {
-                var path = PathOf(leg.transform);
-                if (!_dumped.Add("SEENL|" + path)) return;
-                var t = text ?? "";
-                if (t.Length > 160) t = t.Substring(0, 160) + "…";
-                MelonLogger.Msg("[SEEN-L] " + path + "|" + t.Replace("\n", "\\n"));
-            }
-            catch { }
-        }
-
-        public static void DumpUnhandledLegacy(Text leg)
-        {
-            try
-            {
-                var path = PathOf(leg.transform);
-                if (!_dumped.Add("UNHL|" + path)) return;
-                var t = leg.text ?? "";
-                if (t.Length > 160) t = t.Substring(0, 160) + "…";
-                MelonLogger.Msg("[UNHANDLED-L] " + path + "|" + t.Replace("\n", "\\n"));
-            }
-            catch { }
-        }
 
         private static void ReportLeak(string tag, string path, string text)
         {
