@@ -46168,7 +46168,8 @@
   "有償アビスジェムが不足しています。": "付费深渊宝石不足。",
   "ショップへいきますか？": "要前往商店吗？",
   "<color=#4CF37B>{0}</color>を消費して\n<color=#4CF37B>{1}</color>を<color=#4CF37B>{2}回</color>実行しますか？": "要消耗<color=#4CF37B>{0}</color>\n执行<color=#4CF37B>{1}</color>共<color=#4CF37B>{2}</color>次吗？",
-  "<color=#4cf37b>{0}</color>を消費して\n<color=#4cf37b>{1}</color>を<color=#4cf37b>{2}回</color>実行しますか？": "要消耗<color=#4cf37b>{0}</color>\n执行<color=#4cf37b>{1}</color>共<color=#4cf37b>{2}</color>次吗？"
+  "<color=#4cf37b>{0}</color>を消費して\n<color=#4cf37b>{1}</color>を<color=#4cf37b>{2}回</color>実行しますか？": "要消耗<color=#4cf37b>{0}</color>\n执行<color=#4cf37b>{1}</color>共<color=#4cf37b>{2}</color>次吗？",
+  "次のステージに挑戦": "挑战下一关卡"
  },
  "mileage_Stamp/Button_Stamp/RootUI/Parts/Text": {
   "ボーナススタンプ": "奖励印章"
@@ -46467,5 +46468,11 @@
  },
  "SkinGacha/UICanvas/RootUI/UIGroup/GachaTop/ToGachaCharacterDetail/SDChara/SDCharaRawImageWithCamera2/Waiting/RootUI/Fade/SDCharaRawImage/RawSize/Base/Text": {
   "キャラ名７文字": "角色名７字"
+ },
+ "ExploreResult/UICanvas/UIRoot/UIGroup/RightContents/ButtonSet/Layout/Button_NextStage/RootUI/Parts/Text": {
+  "次のステージに挑戦": "挑战下一关卡"
+ },
+ "ExploreResult(Clone)/UICanvas/UIRoot/UIGroup/RightContents/ButtonSet/Layout/Button_NextStage/RootUI/Parts/Text": {
+  "次のステージに挑戦": "挑战下一关卡"
  }
 }
