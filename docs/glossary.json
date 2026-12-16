@@ -1,11 +1,11 @@
 {
   "お客": {
-    "occurrences": 646,
+    "occurrences": 659,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 625,
+        "n": 638,
         "zh": "客人"
       }
     ],
@@ -48,12 +48,12 @@
     "zh": "奥拉"
   },
   "アクア": {
-    "occurrences": 273,
+    "occurrences": 278,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 260,
+        "n": 265,
         "zh": "阿库娅"
       }
     ],
@@ -84,24 +84,24 @@
     "zh": "彩芽"
   },
   "アリシア": {
-    "occurrences": 414,
+    "occurrences": 416,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 385,
+        "n": 387,
         "zh": "艾莉西亚"
       }
     ],
     "zh": "艾莉西亚"
   },
   "アルバ": {
-    "occurrences": 152,
+    "occurrences": 154,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 152,
+        "n": 154,
         "zh": "阿尔巴"
       }
     ],
@@ -338,6 +338,18 @@
     ],
     "zh": "奥蕾莉娜"
   },
+  "カテル": {
+    "occurrences": 147,
+    "source": "names表",
+    "variants": [
+      {
+        "canonical": true,
+        "n": 143,
+        "zh": "卡特尔"
+      }
+    ],
+    "zh": "卡特尔"
+  },
   "カーラ": {
     "occurrences": 72,
     "source": "names表",
@@ -395,24 +407,24 @@
     "zh": "克里斯蒂"
   },
   "クルル": {
-    "occurrences": 781,
+    "occurrences": 782,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 768,
+        "n": 769,
         "zh": "库鲁鲁"
       }
     ],
     "zh": "库鲁鲁"
   },
   "クレハ": {
-    "occurrences": 206,
+    "occurrences": 207,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 202,
+        "n": 203,
         "zh": "红叶"
       }
     ],
@@ -566,17 +578,17 @@
       {
         "canonical": false,
         "n": 2,
+        "zh": "那么"
+      },
+      {
+        "canonical": false,
+        "n": 2,
         "zh": "什么"
       },
       {
         "canonical": false,
         "n": 2,
         "zh": "这种"
-      },
-      {
-        "canonical": false,
-        "n": 2,
-        "zh": "那么"
       },
       {
         "canonical": false,
@@ -652,12 +664,12 @@
     "zh": "朱里"
   },
   "シラエス": {
-    "occurrences": 196,
+    "occurrences": 197,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 196,
+        "n": 197,
         "zh": "希拉艾丝"
       }
     ],
@@ -837,12 +849,12 @@
       {
         "canonical": false,
         "n": 2,
-        "zh": "首领"
+        "zh": "们的"
       },
       {
         "canonical": false,
         "n": 2,
-        "zh": "们的"
+        "zh": "首领"
       }
     ],
     "zh": "驯兽师们"
@@ -960,12 +972,12 @@
       {
         "canonical": false,
         "n": 2,
-        "zh": "的迪亚波罗教信徒"
+        "zh": "迪亚波罗教信徒们"
       },
       {
         "canonical": false,
         "n": 2,
-        "zh": "迪亚波罗教信徒们"
+        "zh": "的迪亚波罗教信徒"
       },
       {
         "canonical": false,
@@ -995,14 +1007,14 @@
         "zh": "安莉"
       },
       {
-        "canonical": false,
-        "n": 2,
-        "zh": "的迪亚波罗教信徒"
-      },
-      {
         "canonical": true,
         "n": 2,
         "zh": "迪亚波罗教信徒们"
+      },
+      {
+        "canonical": false,
+        "n": 2,
+        "zh": "的迪亚波罗教信徒"
       },
       {
         "canonical": false,
@@ -1046,14 +1058,14 @@
     "source": "names表",
     "variants": [
       {
-        "canonical": true,
-        "n": 3,
-        "zh": "德玛卡塞"
-      },
-      {
         "canonical": false,
         "n": 3,
         "zh": "大魔导师"
+      },
+      {
+        "canonical": true,
+        "n": 3,
+        "zh": "德玛卡塞"
       },
       {
         "canonical": false,
@@ -1073,12 +1085,12 @@
       {
         "canonical": false,
         "n": 2,
-        "zh": "传说中"
+        "zh": "在集市"
       },
       {
         "canonical": false,
         "n": 2,
-        "zh": "在集市"
+        "zh": "传说中"
       },
       {
         "canonical": false,
@@ -1135,12 +1147,12 @@
     "zh": "妮娜"
   },
   "ネズミ": {
-    "occurrences": 10,
+    "occurrences": 11,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 8,
+        "n": 9,
         "zh": "老鼠"
       }
     ],
@@ -1398,13 +1410,18 @@
     "zh": "菲尔图娜"
   },
   "フレア": {
-    "occurrences": 263,
+    "occurrences": 266,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 246,
+        "n": 249,
         "zh": "芙蕾尔"
+      },
+      {
+        "canonical": false,
+        "n": 79,
+        "zh": "阿库娅"
       }
     ],
     "zh": "芙蕾尔"
@@ -1536,17 +1553,17 @@
     "zh": "贝丽莎"
   },
   "ペルディオン": {
-    "occurrences": 177,
+    "occurrences": 178,
     "source": "人工指定",
     "variants": [
       {
         "canonical": true,
-        "n": 173,
+        "n": 174,
         "zh": "佩尔迪翁"
       },
       {
         "canonical": false,
-        "n": 53,
+        "n": 54,
         "zh": "佩尔迪翁的"
       }
     ],
@@ -1575,12 +1592,12 @@
     "zh": "佩尔迪翁警察"
   },
   "ホウライ": {
-    "occurrences": 76,
+    "occurrences": 77,
     "source": "人工指定",
     "variants": [
       {
         "canonical": true,
-        "n": 76,
+        "n": 77,
         "zh": "蓬莱"
       }
     ],
@@ -1681,12 +1698,12 @@
     "zh": "玛格丽特"
   },
   "ミコラ": {
-    "occurrences": 145,
+    "occurrences": 147,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 138,
+        "n": 140,
         "zh": "米可拉"
       }
     ],
@@ -1777,6 +1794,18 @@
     ],
     "zh": "梅贝尔"
   },
+  "メモ": {
+    "occurrences": 37,
+    "source": "names表",
+    "variants": [
+      {
+        "canonical": false,
+        "n": 23,
+        "zh": "笔记"
+      }
+    ],
+    "zh": "留言"
+  },
   "メリッサ": {
     "occurrences": 96,
     "source": "names表",
@@ -1802,12 +1831,12 @@
     "zh": "梅蕾姆"
   },
   "モンスター": {
-    "occurrences": 771,
+    "occurrences": 773,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 740,
+        "n": 742,
         "zh": "怪物"
       }
     ],
@@ -1995,12 +2024,12 @@
     "zh": "露西塔"
   },
   "ルディア": {
-    "occurrences": 286,
+    "occurrences": 289,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 283,
+        "n": 286,
         "zh": "露迪亚"
       }
     ],
@@ -2304,12 +2333,12 @@
       {
         "canonical": false,
         "n": 2,
-        "zh": "海兽迷彩"
+        "zh": "使者正在"
       },
       {
         "canonical": false,
         "n": 2,
-        "zh": "使者正在"
+        "zh": "海兽迷彩"
       },
       {
         "canonical": false,
@@ -2340,12 +2369,12 @@
     "zh": "使者"
   },
   "傭兵": {
-    "occurrences": 25,
+    "occurrences": 26,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 24,
+        "n": 25,
         "zh": "佣兵"
       },
       {
@@ -2379,57 +2408,47 @@
     "zh": "佣兵们"
   },
   "兵士": {
-    "occurrences": 379,
+    "occurrences": 392,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 366,
+        "n": 376,
         "zh": "士兵"
       },
       {
         "canonical": false,
-        "n": 135,
+        "n": 142,
         "zh": "士兵们"
       }
     ],
     "zh": "士兵"
   },
   "兵士たち": {
-    "occurrences": 124,
+    "occurrences": 129,
     "source": "names表",
     "variants": [
       {
         "canonical": false,
-        "n": 122,
+        "n": 125,
         "zh": "士兵"
       },
       {
         "canonical": true,
-        "n": 94,
+        "n": 97,
         "zh": "士兵们"
       }
     ],
     "zh": "士兵们"
   },
   "刺客": {
-    "occurrences": 13,
+    "occurrences": 17,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 13,
+        "n": 17,
         "zh": "刺客"
-      },
-      {
-        "canonical": false,
-        "n": 3,
-        "zh": "是刺客"
-      },
-      {
-        "canonical": false,
-        "n": 3,
-        "zh": "米可拉"
       }
     ],
     "zh": "刺客"
@@ -2707,35 +2726,45 @@
     "zh": "大乌鸦"
   },
   "女の子": {
-    "occurrences": 165,
+    "occurrences": 188,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 135,
+        "n": 158,
         "zh": "女孩"
       },
       {
         "canonical": false,
-        "n": 108,
+        "n": 130,
         "zh": "女孩子"
       }
     ],
     "zh": "女孩"
   },
   "女兵士": {
-    "occurrences": 8,
+    "occurrences": 11,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 8,
+        "n": 9,
         "zh": "女士兵"
       },
       {
         "canonical": false,
         "n": 4,
         "zh": "的女士兵"
+      },
+      {
+        "canonical": false,
+        "n": 4,
+        "zh": "兵们"
+      },
+      {
+        "canonical": false,
+        "n": 3,
+        "zh": "卡特尔"
       },
       {
         "canonical": false,
@@ -2746,46 +2775,6 @@
         "canonical": false,
         "n": 3,
         "zh": "尤莉"
-      },
-      {
-        "canonical": false,
-        "n": 2,
-        "zh": "来的女士兵"
-      },
-      {
-        "canonical": false,
-        "n": 2,
-        "zh": "起来的"
-      },
-      {
-        "canonical": false,
-        "n": 2,
-        "zh": "司令官"
-      },
-      {
-        "canonical": false,
-        "n": 2,
-        "zh": "雪的"
-      },
-      {
-        "canonical": false,
-        "n": 2,
-        "zh": "骇人"
-      },
-      {
-        "canonical": false,
-        "n": 2,
-        "zh": "钓起"
-      },
-      {
-        "canonical": false,
-        "n": 2,
-        "zh": "出来"
-      },
-      {
-        "canonical": false,
-        "n": 2,
-        "zh": "说道"
       }
     ],
     "zh": "女士兵"
@@ -2817,12 +2806,12 @@
       {
         "canonical": false,
         "n": 2,
-        "zh": "说的"
+        "zh": "我们"
       },
       {
         "canonical": false,
         "n": 2,
-        "zh": "我们"
+        "zh": "说的"
       },
       {
         "canonical": false,
@@ -2842,13 +2831,25 @@
     ],
     "zh": "女性声音"
   },
-  "娼婦": {
-    "occurrences": 58,
+  "姉": {
+    "occurrences": 393,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 49,
+        "n": 359,
+        "zh": "姐姐"
+      }
+    ],
+    "zh": "姐姐"
+  },
+  "娼婦": {
+    "occurrences": 61,
+    "source": "names表",
+    "variants": [
+      {
+        "canonical": true,
+        "n": 52,
         "zh": "娼妇"
       }
     ],
@@ -2989,12 +2990,12 @@
       {
         "canonical": false,
         "n": 2,
-        "zh": "抱着"
+        "zh": "着一"
       },
       {
         "canonical": false,
         "n": 2,
-        "zh": "着一"
+        "zh": "抱着"
       },
       {
         "canonical": false,
@@ -3004,23 +3005,23 @@
       {
         "canonical": false,
         "n": 2,
-        "zh": "的腿"
+        "zh": "一声"
       },
       {
         "canonical": false,
         "n": 2,
-        "zh": "一声"
+        "zh": "的腿"
       }
     ],
     "zh": "小狗"
   },
   "客": {
-    "occurrences": 1790,
+    "occurrences": 1858,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 1613,
+        "n": 1676,
         "zh": "客人"
       }
     ],
@@ -3081,38 +3082,60 @@
     "zh": "客人的声音"
   },
   "客の男": {
-    "occurrences": 139,
+    "occurrences": 156,
     "source": "names表",
     "variants": [
       {
         "canonical": false,
-        "n": 115,
+        "n": 132,
         "zh": "客人"
       },
       {
         "canonical": false,
-        "n": 45,
-        "zh": "人的"
+        "n": 57,
+        "zh": "男客"
       },
       {
         "canonical": false,
-        "n": 41,
-        "zh": "男客"
+        "n": 49,
+        "zh": "人的"
       }
     ],
     "zh": "男客人"
   },
   "少女": {
-    "occurrences": 201,
+    "occurrences": 204,
     "source": "names表",
     "variants": [
       {
         "canonical": true,
-        "n": 186,
+        "n": 189,
         "zh": "少女"
       }
     ],
     "zh": "少女"
+  },
+  "少年": {
+    "occurrences": 8,
+    "source": "names表",
+    "variants": [
+      {
+        "canonical": true,
+        "n": 8,
+        "zh": "少年"
+      },
+      {
+        "canonical": false,
+        "n": 4,
+        "zh": "少年跳跃"
+      },
+      {
+        "canonical": false,
+        "n": 2,
+        "zh": "昨天的"
+      }
+    ],
+    "zh": "少年"
   },
   "工兵たち": {
     "occurrences": 3,
@@ -3154,7 +3177,7 @@
     "zh": "市民"
   },
   "師匠": {
-    "occurrences": 84,
+    "occurrences": 85,
     "source": "names表",
     "variants": [
       {
@@ -3347,12 +3370,12 @@
       {
         "canonical": false,
         "n": 2,
-        "zh": "的魔石"
+        "zh": "教徒们"
       },
       {
         "canonical": false,
         "n": 2,
-        "zh": "教徒们"
+        "zh": "的魔石"
       },
       {
         "canonical": false,
@@ -3489,12 +3512,12 @@
       {
         "canonical": false,
         "n": 7,
-        "zh": "爆发出"
+        "zh": "的欢呼"
       },
       {
         "canonical": false,
         "n": 7,
-        "zh": "的欢呼"
+        "zh": "爆发出"
       },
       {
         "canonical": false,
@@ -3567,18 +3590,6 @@
     ],
     "zh": "狼群"
   },
-  "猫": {
-    "occurrences": 36,
-    "source": "names表",
-    "variants": [
-      {
-        "canonical": false,
-        "n": 10,
-        "zh": "小猫"
-      }
-    ],
-    "zh": "猫"
-  },
   "男たち": {
     "occurrences": 32,
     "source": "names表",
@@ -3597,22 +3608,22 @@
     "zh": "男人们"
   },
   "男の子": {
-    "occurrences": 7,
+    "occurrences": 9,
     "source": "names表",
     "variants": [
       {
+        "canonical": false,
+        "n": 6,
+        "zh": "孩子"
+      },
+      {
         "canonical": true,
-        "n": 4,
+        "n": 6,
         "zh": "男孩"
       },
       {
         "canonical": false,
-        "n": 4,
-        "zh": "孩子"
-      },
-      {
-        "canonical": false,
-        "n": 3,
+        "n": 5,
         "zh": "男孩子"
       },
       {
@@ -3623,7 +3634,12 @@
       {
         "canonical": false,
         "n": 2,
-        "zh": "能让"
+        "zh": "就是"
+      },
+      {
+        "canonical": false,
+        "n": 2,
+        "zh": "这种"
       },
       {
         "canonical": false,
@@ -3633,10 +3649,32 @@
       {
         "canonical": false,
         "n": 2,
+        "zh": "能让"
+      },
+      {
+        "canonical": false,
+        "n": 2,
         "zh": "胸部"
       }
     ],
     "zh": "男孩"
+  },
+  "男子": {
+    "occurrences": 10,
+    "source": "names表",
+    "variants": [
+      {
+        "canonical": false,
+        "n": 6,
+        "zh": "男孩"
+      },
+      {
+        "canonical": false,
+        "n": 5,
+        "zh": "男孩子"
+      }
+    ],
+    "zh": "男子"
   },
   "男性客": {
     "occurrences": 37,
@@ -3851,12 +3889,12 @@
       {
         "canonical": false,
         "n": 6,
-        "zh": "街上"
+        "zh": "上的"
       },
       {
         "canonical": false,
         "n": 6,
-        "zh": "上的"
+        "zh": "街上"
       }
     ],
     "zh": "镇民"
@@ -3927,12 +3965,12 @@
       {
         "canonical": false,
         "n": 2,
-        "zh": "爆发出"
+        "zh": "的欢呼"
       },
       {
         "canonical": false,
         "n": 2,
-        "zh": "的欢呼"
+        "zh": "爆发出"
       },
       {
         "canonical": false,
@@ -4263,22 +4301,22 @@
     "zh": "黑鸦之刻印"
   },
   "３人": {
-    "occurrences": 68,
+    "occurrences": 74,
     "source": "names表",
     "variants": [
       {
         "canonical": false,
-        "n": 38,
+        "n": 43,
         "zh": "三个"
       },
       {
         "canonical": false,
-        "n": 31,
+        "n": 34,
         "zh": "三个人"
       },
       {
         "canonical": true,
-        "n": 26,
+        "n": 27,
         "zh": "三人"
       }
     ],
