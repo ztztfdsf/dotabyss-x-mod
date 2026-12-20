@@ -112,3 +112,9 @@ translations/             译文数据（云端热更源）
 ## 致谢
 
 翻译框架基于社区 mod 作者 **Jitsu** 的 AbyssMod / Utility 二进制；初始译文来自社区繁中镜像（`0BlueYan0/dotabyss-translation-zh_Hant`），经简繁转换与大量人工重译补全。
+
+## License
+
+MIT + NO CLAUDE License（MITNC-1.0）。完整条款见 [LICENSE](LICENSE)。
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
