@@ -43,7 +43,7 @@
 - 官方每次新包会带回 `armeabi-v7a` 32 位库和 6.7KB 的 `libmain.so` stub；打 mod 要删 32 位库、把 `libmain.so` 换回 LemonLoader 1.27MB 引导库。
 - dex 里 UA 补丁点 `^com\.dmm\.(app\.)*` 是 19 字节（长度前缀 `0x13`），追加 `\.mod$|` 后 26 字节（前缀 `0x1a`）；字符串变长后所有偏移要完整重算。
 
-**出包流程**（1.19.1 / v26 起走这个；`port_1202.py` 是当前版本的入口，下次升级按它改）：
+**出包流程**（1.19.1 / v26 起走这个；`port_1203.py` 是当前版本的入口，下次升级按它改）：
 ```
 py -3 tools/port_1191.py     # 官方包 → 改 manifest 包名/权限/authority → 注入 LemonLoader 树
                              # → 塞译文 + UIDumpMod.dll → 强制 cfg PreferLocalFiles=false
@@ -258,6 +258,7 @@ py -3 tools/build_manifest.py --root trans_latest && py -3 tools/publish_transla
 | v26-zh | 1.19.1 完整汉化，242,913,213 B（V2，修 arsc STORE），`__global__` 18917 条，novels 1537 话；**首次可与官方包共存**（权限/provider 改 `.mod` 命名空间）+ 显示名「ドットアビスX 汉化」 |
 | v27-zh | 1.20.1 完整汉化，243,433,993 B，`__global__` 20188 条，novels 1585 话（1.20.1 新增 static 1417 条 + 剧情 17 话 621 条，译文走云端更新） |
 | v28-zh | 1.20.2 完整汉化，243,600,341 B，随包最新译文（1,589 文件 / novels 1,585 话 / `__global__` 20,188 / static 157 表 / names 559）；1.20.2 仅热修深渊代码弹窗逻辑无新文本 |
+| v29-zh | 1.20.3 完整汉化，243,604,531 B，译文同 v28；1.20.3 仅热修战斗动作结束时的无敌标记清理（`RemoveInvincibleFlags`）无新文本 |
 
 ---
 
@@ -284,8 +285,8 @@ py -3 tools/build_manifest.py --root trans_latest && py -3 tools/publish_transla
 | `build_global_fallback.py` | static + names + 路径表 全量兜底灌进 `__global__`（幂等） |
 | `glossary.py --root trans_latest --report docs` | 专名一致性校验/重建对照表 |
 | `rebake_v25_zh.py` | 只换译文的 zip 层重烤（+ 同步新 DLL、cfg）※ 常量写死 1.19.0 |
-| `port_1202.py` | **当前版本的出包入口**（1.20.2）：改 manifest/注入/塞译文/断言 arsc |
-| `port_1191.py` / `port_1201.py` | 旧版移植脚本（当模板参考） |
+| `port_1203.py` | **当前版本的出包入口**（1.20.3）：改 manifest/注入/塞译文/断言 arsc |
+| `port_1191.py` / `port_1201.py` / `port_1202.py` | 旧版移植脚本（当模板参考） |
 | `port_v25.py` | 上一版移植脚本（当模板参考） |
 | `dl_all.py` / `dl_miss.py` | 按 bundle 名清单从 CDN 拉剧本（经 CF Worker） |
 | `extract_all.py` | UnityPy 抽 TextAsset → 日文原文 txt |
